@@ -34,7 +34,7 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.enterPassword("Tester@123");
         loginPage.clickLogin();
 
-        cy.get('#Email-error').should('contain', 'Please enter your email');
+        cy.get('.validation-summary-errors > span').should('contain', 'Login was unsuccessful');
     });
 
     it('TC_LOGIN_005 - Empty Password', () => {
