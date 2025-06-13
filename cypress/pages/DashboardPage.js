@@ -7,7 +7,14 @@ class DashboardPage {
     static method2() {
 
     }
+    
+    static getEmailHeader() {
+        return cy.get('.header-links');
+    }
 
+    static getLogoutLink() {
+        return cy.get('.ico-logout');
+    }
 }
 
 export default DashboardPage;
