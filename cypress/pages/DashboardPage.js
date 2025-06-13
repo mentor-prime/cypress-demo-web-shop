@@ -15,6 +15,10 @@ class DashboardPage {
     static getLogoutLink() {
         return cy.get('.ico-logout');
     }
+    
+    static getShoppingCartCount() {
+         return cy.get('.cart-qty'); 
+    }
 }
 
 export default DashboardPage;
