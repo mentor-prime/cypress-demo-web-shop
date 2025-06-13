@@ -28,5 +28,9 @@ describe('Demo Web Shop Login Tests', () => {
         dashboardPage.getShoppingCartCount().should('contain', '(1)');
     })
 
+    it("TC_DASHBOARD_004 - verify the count displayed on wishlist",()=>{
+
+        dashboardPage.getWishlistCount().should('contain', '(2)');
+    })
 
 });

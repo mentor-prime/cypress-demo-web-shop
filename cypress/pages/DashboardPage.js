@@ -19,6 +19,10 @@ class DashboardPage {
     static getShoppingCartCount() {
          return cy.get('.cart-qty'); 
     }
+
+     static getWishlistCount() {
+        return cy.get('.wishlist-qty'); 
+     }
 }
 
 export default DashboardPage;
