@@ -13,7 +13,16 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.enterEmail(users.username);
         loginPage.enterPassword(users.password);
         loginPage.clickLogin();
-
         dashboardPage.getEmailHeader(users.username).should('be.visible');
     });
+
+    it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
+
+        loginPage.enterEmail(users.username);
+        loginPage.enterPassword(users.password);
+        loginPage.clickLogin();
+        dashboardPage.getLogoutLink().should('be.visible');
+        dashboardPage.getLogoutLink().click();
+    });
+
 });
