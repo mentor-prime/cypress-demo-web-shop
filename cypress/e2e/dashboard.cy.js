@@ -9,6 +9,13 @@ describe('Demo Web Shop Login Tests', () => {
     it('TC_DASHBOARD_015 - Verify website logo and Title is visible and Clickable.', () => {
         dashboardPage.verifyLogoVisible();
         dashboardPage.verifyTitleIsVisible();
+        dashboardPage.logoTitleClickAble();
  
+    });
+
+    it("TC_DASHBOARD_018 - verify that footer link is working properly",()=>{
+        dashboardPage.getFooterLink();
+        dashboardPage.footerLinkText();
+
     });
 });

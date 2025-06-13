@@ -15,7 +15,24 @@ class DashboardPage {
     static verifyTitleIsVisible() {
         cy.get("[alt='Tricentis Demo Web Shop']").should('be.visible');
     }
- 
+    
+    static logoTitleClickAble(){
+        cy.get("[alt='Tricentis Demo Web Shop']").click();
+        cy.get("[class='header-logo']").click();
+    }
+    static getFooterLink(){
+        cy.get(".customer-service > ul > :nth-child(2) > a").should('be.visible');
+        cy.get('.customer-service > ul > :nth-child(3) > a').should('be.visible');
+       
+
+  }
+    static footerLinkText(text){
+       
+        cy.get(".customer-service > ul > :nth-child(2) > a").click();
+        cy.get('.customer-service > ul > :nth-child(3) > a').click();
+       
+  }
+
 }
  
 export default DashboardPage;
