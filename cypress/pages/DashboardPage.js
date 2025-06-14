@@ -26,7 +26,14 @@
 
 
 
-
+static loginLink = '.ico-login';
+  static emailInput = '#Email';
+  static passwordInput = '#Password';
+  static loginBtn = 'form > .buttons > .button-1';
+  static pollOption = '#pollanswers-1';
+  static voteBtn = '#vote-poll-1';
+  static pollResults = '.poll-results';
+  static pollResultItem = "div[class='block block-poll'] li:nth-child(2)";
 
 
 
@@ -90,4 +97,21 @@
       cy.contains('Computing').should('be.visible');
     });
 }
+ static voteInCommunityPoll() {
+  cy.get('#poll-block-1').then($poll => {
+    if ($poll.text().includes('Excellent') || $poll.text().includes('Good')||$poll.text().includes('Bad')||$poll.text().includes('Very bad')  ) {
+        cy.get(this.pollResults).should('not.be.empty');
+    } else {
+    
+      cy.get(this.pollOption).check();
+      cy.get(this.voteBtn).click();
+    }
+  });
+}
+
+
+  static verifyPollSubmission() {
+    cy.get(this.pollResults).should('not.be.empty');
+    cy.get(this.pollResultItem).should('be.visible');
+  }
 } export default DashboardPage;

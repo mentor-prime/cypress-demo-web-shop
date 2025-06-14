@@ -37,4 +37,16 @@ import loginPage from '../pages/LoginPage';
  
     DashboardPage.verifyRecentlyViewedItems();
   });
+    it('TC_DASHBOARD_008 - Check that the community poll accepts inputs and submits correctly.', () => {
+    
+      
+loginPage.visit();
+loginPage.enterEmail("autester78@gmail.com");
+        loginPage.enterPassword("Tester@123");
+        loginPage.clickLogin();
+    
+    DashboardPage.voteInCommunityPoll();
+
+    DashboardPage.verifyPollSubmission();
+  });
 });
