@@ -17,4 +17,11 @@ import loginPage from '../pages/LoginPage';
   DashboardPage.verifyNavigation(DashboardPage.categoryLinks.giftcards, '/gift-cards');
  
   });
+    it('TC_DASHBOARD_006 - Check the functionality of subscribing to the newsletter.', () => {
+
+ DashboardPage.enterEmail('husnain@gmail.com');   
+    DashboardPage.clickSubscribe();                 
+    DashboardPage.successmsg();
+    
+  });
 });

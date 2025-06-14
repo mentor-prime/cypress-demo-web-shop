@@ -8,8 +8,28 @@
   digital: '.top-menu > :nth-child(5) > a',
   jewelry: '.top-menu > :nth-child(6) > a',
   giftcards: '.top-menu > :nth-child(7) > a'
-  
+
 };
+
+ static newsletterInput = '#newsletter-email';
+  static subscribeButton = '#newsletter-subscribe-button';
+  static resultMessage = '#newsletter-result-block';
+  static booksLink = '.top-menu > :nth-child(1) > a';
+  static firstBookImg = ':nth-child(1) > .product-item > .picture > a > img';
+  static logo = '.header-logo > a > img';
+  static electronicsLink = '.top-menu > :nth-child(3) > [href="/electronics"]';
+  static cameraImage = ':nth-child(2) > .sub-category-item > .picture > a > img';
+  static pcImg = ':nth-child(2) > .product-item > .picture > a > img';
+  static recentlyViewedLink = 'a[href="/recentlyviewedproducts"]';
+  static productGrid = '.product-grid';
+  checkpolloption=false
+
+
+
+
+
+
+
  static visitDashboard() {
     cy.visit('https://demowebshop.tricentis.com/');
   }
@@ -19,4 +39,20 @@
   cy.url().should('include', expectedUrlPart);
   cy.go('back');
 }
+
+
+ static enterEmail(email) {
+    cy.get(this.newsletterInput).should('be.visible').click().type(email);
+  }
+ 
+ 
+  static clickSubscribe() {
+    cy.get(this.subscribeButton).should('be.visible').click();
+  }
+
+  
+  static successmsg() {
+    cy.get(this.resultMessage).should('contain.text', 'Thank you for signing up!');
+  }
+
 } export default DashboardPage;
