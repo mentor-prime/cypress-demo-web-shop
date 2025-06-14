@@ -1,0 +1,20 @@
+
+import DashboardPage from '../pages/DashboardPage';
+import loginPage from '../pages/LoginPage';
+ describe('Dashboard', () => {
+     beforeEach(() => {
+        DashboardPage.visitDashboard();
+    });
+   it('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
+         
+    
+  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.books, '/books');
+  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.computers, '/computers');
+  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.electronics, '/electronics');
+  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.apparel, '/apparel-shoes');
+  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.digital, '/digital-downloads');
+  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.jewelry, '/jewelry');
+  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.giftcards, '/gift-cards');
+ 
+  });
+});
