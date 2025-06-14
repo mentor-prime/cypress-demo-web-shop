@@ -24,4 +24,17 @@ import loginPage from '../pages/LoginPage';
     DashboardPage.successmsg();
     
   });
+  it('TC_DASHBOARD_007 - Verify user is able to view to view recent products they navigated to', () => {
+   
+    DashboardPage.visitDashboard();
+ 
+    DashboardPage.goToBooksAndClickFirstProduct();
+    DashboardPage.clickSecondProductAndBack();
+    DashboardPage.goToElectronicsAndClickSubCategoryProduct();
+    DashboardPage.clickSecondProductAndBack();
+ 
+    DashboardPage.goToRecentlyViewed();
+ 
+    DashboardPage.verifyRecentlyViewedItems();
+  });
 });

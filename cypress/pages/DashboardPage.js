@@ -55,4 +55,39 @@
     cy.get(this.resultMessage).should('contain.text', 'Thank you for signing up!');
   }
 
+
+
+
+
+
+
+   static goToBooksAndClickFirstProduct() {
+    cy.get(this.booksLink).click();
+    cy.get(this.firstBookImg).click();
+    cy.get(this.logo).click();
+  }
+
+  static goToElectronicsAndClickSubCategoryProduct() {
+    cy.get(this.electronicsLink).click();
+    cy.get(this.cameraImage).click();
+    cy.get(this.logo).click();
+  }
+
+  static clickSecondProductAndBack() {
+    cy.get(this.pcImg).click();
+    cy.get(this.logo).click();
+  }
+
+  static goToRecentlyViewed() {
+    cy.get(this.recentlyViewedLink).click();
+  }
+
+ 
+  static verifyRecentlyViewedItems() {
+    cy.get(this.productGrid).within(() => {
+      cy.contains('Virtual').should('be.visible');
+   
+      cy.contains('Computing').should('be.visible');
+    });
+}
 } export default DashboardPage;
