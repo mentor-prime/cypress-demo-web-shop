@@ -21,10 +21,18 @@ class DashboardPage {
   }
 
   verifyEmptyNewsletterValidationMessage() {
-    cy.get('.newsletter-result')
+    cy.get('.newsletter-result-block')
       .should('exist')
       .and('contain.text', 'Enter valid email');
   }
+
+    static method1() {
+
+    }
+
+    static method2() {
+
+    }
 }
 
 export default DashboardPage;
