@@ -16,4 +16,9 @@ describe('Dashboard Tests', () => {
     dashboard.verifyFeaturedProductsVisible();
   });
   
+   it('TC_DASHBOARD_011 - should show validation message when subscribing with empty email', () => {
+    dashboard.subscribeToNewsletterWithoutEmail();
+    dashboard.verifyEmptyNewsletterValidationMessage();
+  });
+
 });
