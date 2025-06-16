@@ -12,5 +12,8 @@ describe('Dashboard Tests', () => {
     dashboard.verifyGiftCardProductsVisible();
   });
 
+   it('TC_DASHBOARD_010 - Verify if featured products are shown', () => {
+    dashboard.verifyFeaturedProductsVisible();
+  });
   
 });
