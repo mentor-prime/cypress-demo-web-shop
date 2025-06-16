@@ -7,10 +7,13 @@ describe('Dashboard Tests', () => {
     dashboard.visitHomePage();
   });
 
-  it('TC_DASHBOARD_009 - should navigate to Gift Cards and show gift card products', () => {
+  it('TC_DASHBOARD_009 -  Verify that clicking the Gift Cards category link correctly displays gift card products.', () => {
     dashboard.clickGiftCardsLink();
     dashboard.verifyGiftCardProductsVisible();
   });
 
+  it('TC_DASHBOARD_010 - Verify if featured products', () => {
+    dashboard.verifyFeaturedProductsVisible();
+  });
 
 });
