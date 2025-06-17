@@ -28,7 +28,7 @@ class LoginPage {
         cy.get('.button-1.password-recovery-button').click();
     }
 
-    static errorMessageonForgetPass(){
+    static MessageonForgetPass(){
         return cy.get('.result');
     }
 }

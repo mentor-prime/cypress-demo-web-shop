@@ -28,11 +28,12 @@ describe('Demo Web Shop Login Tests', () => {
         //npx cypress run --browser firefox
     });
 
-    it('TC_LOGIN_013 - Validate Forget Password with unregistered Email',()=>{
+    it('TC_LOGIN_014 - Verify system sends a reset link for a valid registered email',()=>{
 
         loginPage.clickForgetPassword();
-        loginPage.enterEmail('as_user123@example.com');
+        loginPage.enterEmail(users.username);
         loginPage.RecoverButton();
-        loginPage.MessageonForgetPass().should("be.visible").and('contain', 'Email not found.');
+        loginPage.MessageonForgetPass().should("be.visible").and('contain', 'Email with instructions has been sent to you.');
     });
+
 });
