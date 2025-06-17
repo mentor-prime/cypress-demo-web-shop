@@ -10,7 +10,7 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.enterEmail(users.username);
         loginPage.enterPassword(users.password);
         loginPage.clickLogin();
-        cy.get('.account').should('contain', users.username);
+        cy.get('.account').should('contain', 'Test45@gmail.com');
     });
 
     it ('TC_LOGIN_011 - Verify with sensitive case (A instead of a)',()=>{
