@@ -21,6 +21,15 @@ describe('Demo Web Shop Login Tests', () => {
 
     });
 
+ it('TC_LOGIN_004 -  Verify that login fails if the email field is left empty', ()=>{
+        loginPage.enterEmail(" ");
+        loginPage.enterPassword("SQATester@123");
+        loginPage.clickLogin();
+       cy.get('.validation-summary-errors').should('contain', 'Login was unsuccessful. Please correct the errors and try again.').and('contain', 'No customer account found');
 
-    
+    });
+
+
+
+
 });
