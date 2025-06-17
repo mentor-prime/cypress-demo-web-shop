@@ -4,6 +4,10 @@ static forgetpassword="a[href='/passwordrecovery']"
         cy.visit('https://demowebshop.tricentis.com/login');
     }
   
+    static visitPasswordRecoveryPage() {
+        cy.visit('https://demowebshop.tricentis.com/passwordrecovery');
+    }
+  
     static clickloginbutton() {
         cy.get('.ico-login').click();
     }
@@ -19,12 +23,13 @@ static forgetpassword="a[href='/passwordrecovery']"
     static clickLogin() {
         cy.get('input.button-1.login-button').click();
     }
+  
     static loginMenu(){
         cy.get('.ico-login').click();
     }
 
     static rememberMe(){
-    cy.get('#RememberMe').check();
+        cy.get('#RememberMe').check();
     }
 
     static getErrorMessage() {
@@ -33,6 +38,14 @@ static forgetpassword="a[href='/passwordrecovery']"
 
     static getErrorMessage() {
         return cy.get('.message-error');
+    }
+
+    static ForgotPassword(){
+        return cy.get('.forgot-password').click();
+    }
+
+    static clickrecoverPassword(){
+        return cy.get('input[name="send-email"]').click();
     }
   
     static logout() {
