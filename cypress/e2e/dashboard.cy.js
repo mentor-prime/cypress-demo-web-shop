@@ -1,24 +1,79 @@
-import DashboardPage from '../pages/DashboardPage';
+import loginPage from '../pages/LoginPage';
+import dashboardPage from '../pages/DashboardPage';
+import users from "../fixtures/test_data/users.json";
 
-describe('Dashboard Tests', () => {
-  const dashboard = new DashboardPage();
+ describe('Demo Web Shop Login Tests', () => {
+      beforeEach(() => {
+        loginPage.visit();
+        loginPage.enterEmail(users.username);
+        loginPage.enterPassword(users.password);
+        loginPage.clickLogin();
+      });
+  
+    it('TC_DASHBOARD_001 - Verify that user information is correctly showed', () => {
+        dashboardPage.getEmailHeader(users.username).should('be.visible');
+    });
 
-  beforeEach(() => {
-    dashboard.visitHomePage();
+    it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
+        dashboardPage.getLogoutLink().should('be.visible');
+        dashboardPage.getLogoutLink().click();
+    });
+
+    it("TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.",()=>{
+        dashboardPage.getShoppingCartCount().should('contain', '(1)');
+    });
+
+    it("TC_DASHBOARD_004 - verify the count displayed on wishlist",()=>{
+        dashboardPage.getWishlistCount().should('contain', '(2)');
+    });
+   
+   it('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.books, '/books');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.computers, '/computers');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.electronics, '/electronics');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.apparel, '/apparel-shoes');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.digital, '/digital-downloads');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.jewelry, '/jewelry');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.giftcards, '/gift-cards');
   });
-
-  it('TC_DASHBOARD_009 -  Verify that clicking the Gift Cards category link correctly displays gift card products.', () => {
-    dashboard.clickGiftCardsLink();
-    dashboard.verifyGiftCardProductsVisible();
+   
+    it('TC_DASHBOARD_006 - Check the functionality of subscribing to the newsletter.', () => {
+         dashboardPage.enterEmail('husnain@gmail.com');   
+         dashboardPage.clickSubscribe();                 
+         dashboardPage.successmsg();
+  });
+   
+  it('TC_DASHBOARD_007 - Verify user is able to view to view recent products they navigated to', () => {
+   
+        dashboardPage.visitDashboard();
+        dashboardPage.goToBooksAndClickFirstProduct();
+        dashboardPage.clickSecondProductAndBack();
+        dashboardPage.goToElectronicsAndClickSubCategoryProduct();
+        dashboardPage.clickSecondProductAndBack();
+        dashboardPage.goToRecentlyViewed();
+        dashboardPage.verifyRecentlyViewedItems();
+  });
+   
+    it('TC_DASHBOARD_008 - Check that the community poll accepts inputs and submits correctly.', () => {
+        loginPage.visit();
+        loginPage.enterEmail("autester78@gmail.com");
+        loginPage.enterPassword("Tester@123");
+        loginPage.clickLogin();
+        dashboardPage.voteInCommunityPoll();
+        dashboardPage.verifyPollSubmission();
+  });
+   it('TC_DASHBOARD_009 -  Verify that clicking the Gift Cards category link correctly displays gift card products.', () => {
+        dashboardPage.clickGiftCardsLink();
+        dashboardPage.verifyGiftCardProductsVisible();
   });
 
    it('TC_DASHBOARD_010 - Verify if featured products are shown', () => {
-    dashboard.verifyFeaturedProductsVisible();
+        dashboardPage.verifyFeaturedProductsVisible();
   });
   
    it('TC_DASHBOARD_011 - should show validation message when subscribing with empty email', () => {
-    dashboard.subscribeToNewsletterWithoutEmail();
-    dashboard.verifyEmptyNewsletterValidationMessage();
+        dashboardPage.subscribeToNewsletterWithoutEmail();
+        dashboardPage.verifyEmptyNewsletterValidationMessage();
   });
-
-});
+  
+  });
