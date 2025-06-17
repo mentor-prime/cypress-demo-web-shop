@@ -20,4 +20,11 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickLogin();
         loginPage.getErrorMessage().should("be.visible").and('contain', 'Login was unsuccessful.');
     });
+
+    it('TC_LOGIN_012 - Verify the Login Page works on diffrenet browser(chrome, Microsoft edge, Firefox)',()=>{
+
+        //npx cypress run --browser chrome
+        //npx cypress run --browser edge
+        //npx cypress run --browser firefox
+    });
 });
