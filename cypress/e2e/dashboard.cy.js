@@ -44,7 +44,6 @@ import users from "../fixtures/test_data/users.json";
   });
    
   it('TC_DASHBOARD_007 - Verify user is able to view to view recent products they navigated to', () => {
-   
         dashboardPage.visitDashboard();
         dashboardPage.goToBooksAndClickFirstProduct();
         dashboardPage.clickSecondProductAndBack();
@@ -96,5 +95,16 @@ import users from "../fixtures/test_data/users.json";
         cy.get('.bar-notification.success').should('contain', 'The product has been added');
         cy.get('.cart-qty').should('not.contain', '(0)');
     });
+   it('TC_DASHBOARD_015 - Verify website logo and Title is visible and Clickable.', () => {
+        dashboardPage.verifyLogoVisible();
+        dashboardPage.verifyTitleIsVisible();
+        dashboardPage.logoTitleClickAble();
+    });
+
+    it("TC_DASHBOARD_018 - verify that footer link is working properly",()=>{
+        dashboardPage.getFooterLink();
+        dashboardPage.footerLinkText();
+    });
   
   });
+
