@@ -35,4 +35,12 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.RecoverButton();
         loginPage.errorMessageonForgetPass().should("be.visible").and('contain', 'Email not found.');
     });
+
+    it('TC_LOGIN_014 - Verify system sends a reset link for a valid registered email',()=>{
+
+        loginPage.clickForgetPassword();
+        loginPage.enterEmail(users.username);
+        loginPage.RecoverButton();      
+        loginPage.errorMessageonForgetPass().should("be.visible").and('contain', 'Email with instructions has been sent to you.');  
+    });
 });
