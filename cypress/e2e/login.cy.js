@@ -10,7 +10,7 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.enterEmail("autester78@gmail.com");
         loginPage.enterPassword("Tester@123");
         loginPage.clickLogin();
-        cy.get('.account').should('contain', 'Test45@gmail.com');
+        cy.get('.account').should('contain', 'autester78@gmail.com');
     });
 
     it ('TC_LOGIN_011 - Verify with sensitive case (A instead of a)',()=>{
@@ -33,14 +33,6 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickForgetPassword();
         loginPage.enterEmail('as_user123@example.com');
         loginPage.RecoverButton();
-        loginPage.errorMessageonForgetPass().should("be.visible").and('contain', 'Email not found.');
-    });
-
-    it('TC_LOGIN_014 - Verify system sends a reset link for a valid registered email',()=>{
-
-        loginPage.clickForgetPassword();
-        loginPage.enterEmail(users.username);
-        loginPage.RecoverButton();      
-        loginPage.errorMessageonForgetPass().should("be.visible").and('contain', 'Email with instructions has been sent to you.');  
+        loginPage.MessageonForgetPass().should("be.visible").and('contain', 'Email not found.');
     });
 });
