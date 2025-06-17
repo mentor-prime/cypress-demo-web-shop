@@ -18,4 +18,10 @@ describe('Demo Web Shop Login Tests', () => {
         dashboardPage.footerLinkText();
 
     });
+
+    it("TC_DASHBOARD_016 - Verify manufacturers are visible and clickable",()=>{
+        dashboardPage.visibleManufacturers();
+        dashboardPage.clickManufacturers();
+    });
+
 });

@@ -33,6 +33,14 @@ class DashboardPage {
        
   }
 
+     static visibleManufacturers(){
+        cy.get('.block-manufacturer-navigation > .listbox > .list > .inactive > a').should('be.visible');
+    }
+
+    static clickManufacturers(){
+        cy.get('.block-manufacturer-navigation > .listbox > .list > .inactive > a').click();
+    }
+
 }
  
 export default DashboardPage;
