@@ -3,7 +3,7 @@ class LoginPage {
     static visit() {
         cy.visit('https://demowebshop.tricentis.com/login');
     }
-
+    
     static enterEmail(email) {
         cy.get('#Email').clear().type(email);
     }
