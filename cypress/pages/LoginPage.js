@@ -3,6 +3,10 @@ class LoginPage {
     static visit() {
         cy.visit('https://demowebshop.tricentis.com/login');
     }
+    static visitPasswordRecoveryPage() {
+
+         cy.visit('https://demowebshop.tricentis.com/passwordrecovery');
+        }
 
     static enterEmail(email) {
         cy.get('#Email').clear().type(email);
@@ -18,6 +22,15 @@ class LoginPage {
 
     static getErrorMessage() {
         return cy.get('.message-error');
+    }
+
+    static ForgotPassword(){
+        return cy.get('.forgot-password').click();
+    }
+
+    static clickrecoverPassword(){
+
+        return cy.get('input[name="send-email"]').click();
     }
 }
 

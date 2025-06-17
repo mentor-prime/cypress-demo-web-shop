@@ -13,4 +13,10 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickLogin();
         cy.get('.field-validation-error').should('contain', 'Please enter a valid email address.');
     });
+
+     it('TC_LOGIN_016 - Forgot password without entreing email', () => {
+        loginPage.visitPasswordRecoveryPage();
+        loginPage.clickrecoverPassword();
+        cy.get('.field-validation-error').should('exist').and('contain', 'Enter your email');
+    });
 });
