@@ -1,0 +1,89 @@
+
+class RegisterPage {
+  static visit() {
+    cy.visit('https://demowebshop.tricentis.com/register');
+  }
+
+  static selectGender(gender = 'male') {
+    const genderId = gender.toLowerCase() === 'female' ? '#gender-female' : '#gender-male';
+    cy.get(genderId).check();
+  }
+
+  static enterFirstName(firstName) {
+    cy.get('#FirstName').clear().type(firstName);
+  }
+
+  static enterLastName(lastName) {
+    cy.get('#LastName').clear().type(lastName);
+  }
+
+  static enterEmail(email) {
+    cy.get('#Email').clear().type(email);
+  }
+
+  static enterPassword(password) {
+    cy.get('#Password').clear().type(password);
+  }
+
+  static enterConfirmPassword(password) {
+    cy.get('#ConfirmPassword').clear().type(password);
+  }
+
+  static clickRegister() {
+    cy.get('#register-button').click();
+  }
+
+  static verifyRegistrationSuccess() {
+    cy.get('.result').should('contain.text', 'Your registration completed');
+  }
+  static verifyRegistrationfailed() {
+    cy.get('.field-validation-error').should('contain.text', ' ');
+  }
+
+  static verifyPasswordMissmatch() {
+    cy.get('.field-validation-error').should('contain.text', 'The password and confirmation password do not match.');
+  }
+}
+
+export default RegisterPage;
+
+class RegisterPage{
+    static clickRegister(){
+        return cy.get('.ico-register').click();
+    }
+
+    static selectGender(gender = 'male'){
+        const genderSelector = gender === 'male' ? '#gender-male' : '#gender-female';
+        return cy.get(genderSelector);
+    }
+
+    static enterFirstName(){
+        return cy.get('#FirstName').clear()
+    }
+
+    static enterLastName(){
+        return cy.get('#LastName').clear();
+    }
+
+    static enterEmail(){
+        return cy.get('#Email').clear();
+    }
+
+    static enterPassword(){
+        return cy.get('#Password').clear();
+    }
+
+    static enterConfirmPassword(){
+        return cy.get('#ConfirmPassword').clear();
+    }
+
+    static clickRegisterButton(){
+        return cy.get('.button-1.register-next-step-button').click();
+    }
+
+    static errorMessage() {
+    return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
+}
+}
+export default RegisterPage;
+
