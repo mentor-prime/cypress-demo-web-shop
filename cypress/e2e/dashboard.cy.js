@@ -1,52 +1,69 @@
-
-import DashboardPage from '../pages/DashboardPage';
 import loginPage from '../pages/LoginPage';
- describe('Dashboard', () => {
-     beforeEach(() => {
-        DashboardPage.visitDashboard();
+import dashboardPage from '../pages/DashboardPage';
+import users from "../fixtures/test_data/users.json";
+
+ describe('Demo Web Shop Login Tests', () => {
+      beforeEach(() => {
+        loginPage.visit();
+        loginPage.enterEmail(users.username);
+        loginPage.enterPassword(users.password);
+        loginPage.clickLogin();
     });
+   
+    it('TC_DASHBOARD_001 - Verify that user information is correctly showed', () => {
+
+        
+        dashboardPage.getEmailHeader(users.username).should('be.visible');
+    });
+
+    it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
+
+        dashboardPage.getLogoutLink().should('be.visible');
+        dashboardPage.getLogoutLink().click();
+    });
+
+    it("TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.",()=>{
+
+        dashboardPage.getShoppingCartCount().should('contain', '(1)');
+    });
+
+    it("TC_DASHBOARD_004 - verify the count displayed on wishlist",()=>{
+
+        dashboardPage.getWishlistCount().should('contain', '(2)');
+    });
+   
    it('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
-         
-    
-  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.books, '/books');
-  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.computers, '/computers');
-  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.electronics, '/electronics');
-  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.apparel, '/apparel-shoes');
-  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.digital, '/digital-downloads');
-  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.jewelry, '/jewelry');
-  DashboardPage.verifyNavigation(DashboardPage.categoryLinks.giftcards, '/gift-cards');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.books, '/books');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.computers, '/computers');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.electronics, '/electronics');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.apparel, '/apparel-shoes');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.digital, '/digital-downloads');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.jewelry, '/jewelry');
+        dashboardPage.verifyNavigation(dashboardPage.categoryLinks.giftcards, '/gift-cards');
  
   });
     it('TC_DASHBOARD_006 - Check the functionality of subscribing to the newsletter.', () => {
 
- DashboardPage.enterEmail('husnain@gmail.com');   
-    DashboardPage.clickSubscribe();                 
-    DashboardPage.successmsg();
+         dashboardPage.enterEmail('husnain@gmail.com');   
+         dashboardPage.clickSubscribe();                 
+         dashboardPage.successmsg();
     
   });
   it('TC_DASHBOARD_007 - Verify user is able to view to view recent products they navigated to', () => {
    
-    DashboardPage.visitDashboard();
- 
-    DashboardPage.goToBooksAndClickFirstProduct();
-    DashboardPage.clickSecondProductAndBack();
-    DashboardPage.goToElectronicsAndClickSubCategoryProduct();
-    DashboardPage.clickSecondProductAndBack();
- 
-    DashboardPage.goToRecentlyViewed();
- 
-    DashboardPage.verifyRecentlyViewedItems();
+        dashboardPage.visitDashboard();
+        dashboardPage.goToBooksAndClickFirstProduct();
+        dashboardPage.clickSecondProductAndBack();
+        dashboardPage.goToElectronicsAndClickSubCategoryProduct();
+        dashboardPage.clickSecondProductAndBack();
+        dashboardPage.goToRecentlyViewed();
+        dashboardPage.verifyRecentlyViewedItems();
   });
     it('TC_DASHBOARD_008 - Check that the community poll accepts inputs and submits correctly.', () => {
-    
-      
-loginPage.visit();
-loginPage.enterEmail("autester78@gmail.com");
+        loginPage.visit();
+        loginPage.enterEmail("autester78@gmail.com");
         loginPage.enterPassword("Tester@123");
         loginPage.clickLogin();
-    
-    DashboardPage.voteInCommunityPoll();
-
-    DashboardPage.verifyPollSubmission();
+        dashboardPage.voteInCommunityPoll();
+        dashboardPage.verifyPollSubmission();
   });
-});

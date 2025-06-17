@@ -24,9 +24,7 @@
   static productGrid = '.product-grid';
   checkpolloption=false
 
-
-
-static loginLink = '.ico-login';
+  static loginLink = '.ico-login';
   static emailInput = '#Email';
   static passwordInput = '#Password';
   static loginBtn = 'form > .buttons > .button-1';
@@ -62,12 +60,6 @@ static loginLink = '.ico-login';
     cy.get(this.resultMessage).should('contain.text', 'Thank you for signing up!');
   }
 
-
-
-
-
-
-
    static goToBooksAndClickFirstProduct() {
     cy.get(this.booksLink).click();
     cy.get(this.firstBookImg).click();
@@ -96,7 +88,24 @@ static loginLink = '.ico-login';
    
       cy.contains('Computing').should('be.visible');
     });
-}
+    }
+    
+    static getEmailHeader() {
+        return cy.get('.header-links');
+    }
+
+    static getLogoutLink() {
+        return cy.get('.ico-logout');
+    }
+    
+    static getShoppingCartCount() {
+         return cy.get('.cart-qty'); 
+    }
+
+     static getWishlistCount() {
+        return cy.get('.wishlist-qty'); 
+     }
+
  static voteInCommunityPoll() {
   cy.get('#poll-block-1').then($poll => {
     if ($poll.text().includes('Excellent') || $poll.text().includes('Good')||$poll.text().includes('Bad')||$poll.text().includes('Very bad')  ) {
