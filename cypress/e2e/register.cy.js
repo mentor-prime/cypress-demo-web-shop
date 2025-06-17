@@ -17,4 +17,10 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.clickRegister();
     RegisterPage.verifyRegistrationSuccess();
   });
+
+   it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
+    
+    RegisterPage.clickRegister();
+    RegisterPage.verifyRegistrationfailed();
+  });
 });

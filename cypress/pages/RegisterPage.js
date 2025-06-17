@@ -35,6 +35,9 @@ class RegisterPage {
   static verifyRegistrationSuccess() {
     cy.get('.result').should('contain.text', 'Your registration completed');
   }
+  static verifyRegistrationfailed() {
+    cy.get('.field-validation-error').should('contain.text', ' ');
+  }
 }
 
 export default RegisterPage;
