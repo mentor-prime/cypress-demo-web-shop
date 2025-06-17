@@ -19,6 +19,12 @@ class LoginPage {
     static getErrorMessage() {
         return cy.get('.message-error');
     }
+
+    static loginToDashboard(){
+        LoginPage.enterEmail("autester78@gmail.com");
+        LoginPage.enterPassword("Tester@123");
+        LoginPage.clickLogin();
+    }
 }
 
 export default LoginPage;

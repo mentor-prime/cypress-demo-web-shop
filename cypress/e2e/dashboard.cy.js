@@ -24,4 +24,9 @@ describe('Demo Web Shop Login Tests', () => {
         dashboardPage.clickManufacturers();
     });
 
+    it("TC_DASHBOARD_017 - Verify Popular Tags are visible and clickable",()=>{
+        dashboardPage.visiblePopularTags();
+        dashboardPage.clickVisibleTags();
+        cy.get('h1').should('contain','apparel');
+    });
 });

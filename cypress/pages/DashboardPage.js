@@ -1,3 +1,5 @@
+import LoginPage from "./LoginPage";
+
 class DashboardPage {
  
     static method1() {
@@ -41,6 +43,15 @@ class DashboardPage {
         cy.get('.block-manufacturer-navigation > .listbox > .list > .inactive > a').click();
     }
 
+    static visiblePopularTags(){
+        LoginPage.loginToDashboard();
+        cy.get('.tags > ul > :nth-child(1) > a').should('be.visible');
+        
+    }
+
+    static clickVisibleTags(){
+        cy.get('.tags > ul > :nth-child(1) > a').click();
+    }
 }
  
 export default DashboardPage;
