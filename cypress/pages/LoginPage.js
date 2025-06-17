@@ -19,6 +19,18 @@ class LoginPage {
     static getErrorMessage() {
         return cy.get('.message-error');
     }
+
+    static clickForgetPassword() {
+        cy.get('a[href="/passwordrecovery"]').click();
+    }
+
+    static RecoverButton(){
+        cy.get('.button-1.password-recovery-button').click();
+    }
+
+    static errorMessageonForgetPass(){
+        return cy.get('.result');
+    }
 }
 
 export default LoginPage;
