@@ -5,10 +5,12 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.visit();
     });
 
-    it('TC_LOGIN_001 - Valid Login', () => {
-        loginPage.enterEmail("autester78@gmail.com");
+    
+
+     it('TC_LOGIN_015 - System handles incorrect email format', () => {
+        loginPage.enterEmail("autester78gmail.com");
         loginPage.enterPassword("Tester@123");
         loginPage.clickLogin();
-        cy.get('.account').should('contain', 'autester78@gmail.com');
+        cy.get('.field-validation-error').should('contain', 'Please enter a valid email address.');
     });
 });
