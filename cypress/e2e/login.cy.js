@@ -7,8 +7,8 @@ describe('Demo Web Shop Login Tests', () => {
     });
 
     it('TC_LOGIN_001 - Valid Login', () => {
-        loginPage.enterEmail(users.username);
-        loginPage.enterPassword(users.password);
+        loginPage.enterEmail("autester78@gmail.com");
+        loginPage.enterPassword("Tester@123");
         loginPage.clickLogin();
         cy.get('.account').should('contain', 'Test45@gmail.com');
     });
