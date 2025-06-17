@@ -1,5 +1,5 @@
 import dashboardPage from '../pages/DashboardPage';
-import users from "../fixtures/test_data/users.json"
+import users from "../fixtures/test_data/users.json";
 import loginPage from   "../pages/LoginPage";
  
 describe('Demo Web Shop Login Tests', () => {

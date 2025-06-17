@@ -1,4 +1,5 @@
 import loginPage from '../pages/LoginPage';
+import users from "../fixtures/test_data/users.json";
 
 describe('Demo Web Shop Login Tests', () => {
     beforeEach(() => {
@@ -6,9 +7,17 @@ describe('Demo Web Shop Login Tests', () => {
     });
 
     it('TC_LOGIN_001 - Valid Login', () => {
-        loginPage.enterEmail("autester78@gmail.com");
-        loginPage.enterPassword("Tester@123");
+        loginPage.enterEmail(users.username);
+        loginPage.enterPassword(users.password);
         loginPage.clickLogin();
-        cy.get('.account').should('contain', 'autester78@gmail.com');
+        cy.get('.account').should('contain', users.username);
+    });
+
+    it ('TC_LOGIN_011 - Verify with sensitive case (A instead of a)',()=>{
+
+        loginPage.enterEmail(users.username);
+        loginPage.enterPassword("PAssword123");
+        loginPage.clickLogin();
+        loginPage.getErrorMessage().should("be.visible").and('contain', 'Login was unsuccessful.');
     });
 });
