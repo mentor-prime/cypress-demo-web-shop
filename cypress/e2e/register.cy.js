@@ -23,4 +23,17 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.clickRegister();
     RegisterPage.verifyRegistrationfailed();
   });
+
+   it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
+    const email = `autester${Date.now()}@gmail.com`;
+
+    RegisterPage.selectGender('male');
+    RegisterPage.enterFirstName('Auto');
+    RegisterPage.enterLastName('Tester');
+    RegisterPage.enterEmail(email);
+    RegisterPage.enterPassword('Tester@123');
+    RegisterPage.enterConfirmPassword('Tester123');
+    RegisterPage.clickRegister();
+    RegisterPage. verifyPasswordMissmatch();
+  });
 });

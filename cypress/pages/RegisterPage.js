@@ -38,6 +38,10 @@ class RegisterPage {
   static verifyRegistrationfailed() {
     cy.get('.field-validation-error').should('contain.text', ' ');
   }
+
+  static verifyPasswordMissmatch() {
+    cy.get('.field-validation-error').should('contain.text', 'The password and confirmation password do not match.');
+  }
 }
 
 export default RegisterPage;
