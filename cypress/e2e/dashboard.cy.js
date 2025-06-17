@@ -8,27 +8,22 @@ import users from "../fixtures/test_data/users.json";
         loginPage.enterEmail(users.username);
         loginPage.enterPassword(users.password);
         loginPage.clickLogin();
-    });
-   
+      });
+  
     it('TC_DASHBOARD_001 - Verify that user information is correctly showed', () => {
-
-        
         dashboardPage.getEmailHeader(users.username).should('be.visible');
     });
 
     it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
-
         dashboardPage.getLogoutLink().should('be.visible');
         dashboardPage.getLogoutLink().click();
     });
 
     it("TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.",()=>{
-
         dashboardPage.getShoppingCartCount().should('contain', '(1)');
     });
 
     it("TC_DASHBOARD_004 - verify the count displayed on wishlist",()=>{
-
         dashboardPage.getWishlistCount().should('contain', '(2)');
     });
    
@@ -40,15 +35,14 @@ import users from "../fixtures/test_data/users.json";
         dashboardPage.verifyNavigation(dashboardPage.categoryLinks.digital, '/digital-downloads');
         dashboardPage.verifyNavigation(dashboardPage.categoryLinks.jewelry, '/jewelry');
         dashboardPage.verifyNavigation(dashboardPage.categoryLinks.giftcards, '/gift-cards');
- 
   });
+   
     it('TC_DASHBOARD_006 - Check the functionality of subscribing to the newsletter.', () => {
-
          dashboardPage.enterEmail('husnain@gmail.com');   
          dashboardPage.clickSubscribe();                 
          dashboardPage.successmsg();
-    
   });
+   
   it('TC_DASHBOARD_007 - Verify user is able to view to view recent products they navigated to', () => {
    
         dashboardPage.visitDashboard();
@@ -59,6 +53,7 @@ import users from "../fixtures/test_data/users.json";
         dashboardPage.goToRecentlyViewed();
         dashboardPage.verifyRecentlyViewedItems();
   });
+   
     it('TC_DASHBOARD_008 - Check that the community poll accepts inputs and submits correctly.', () => {
         loginPage.visit();
         loginPage.enterEmail("autester78@gmail.com");
@@ -66,4 +61,19 @@ import users from "../fixtures/test_data/users.json";
         loginPage.clickLogin();
         dashboardPage.voteInCommunityPoll();
         dashboardPage.verifyPollSubmission();
+  });
+   it('TC_DASHBOARD_009 -  Verify that clicking the Gift Cards category link correctly displays gift card products.', () => {
+        dashboardPage.clickGiftCardsLink();
+        dashboardPage.verifyGiftCardProductsVisible();
+  });
+
+   it('TC_DASHBOARD_010 - Verify if featured products are shown', () => {
+        dashboardPage.verifyFeaturedProductsVisible();
+  });
+  
+   it('TC_DASHBOARD_011 - should show validation message when subscribing with empty email', () => {
+        dashboardPage.subscribeToNewsletterWithoutEmail();
+        dashboardPage.verifyEmptyNewsletterValidationMessage();
+  });
+  
   });

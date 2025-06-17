@@ -8,10 +8,8 @@
   digital: '.top-menu > :nth-child(5) > a',
   jewelry: '.top-menu > :nth-child(6) > a',
   giftcards: '.top-menu > :nth-child(7) > a'
-
 };
-
- static newsletterInput = '#newsletter-email';
+  static newsletterInput = '#newsletter-email';
   static subscribeButton = '#newsletter-subscribe-button';
   static resultMessage = '#newsletter-result-block';
   static booksLink = '.top-menu > :nth-child(1) > a';
@@ -22,8 +20,7 @@
   static pcImg = ':nth-child(2) > .product-item > .picture > a > img';
   static recentlyViewedLink = 'a[href="/recentlyviewedproducts"]';
   static productGrid = '.product-grid';
-  checkpolloption=false
-
+  static checkpolloption=false;
   static loginLink = '.ico-login';
   static emailInput = '#Email';
   static passwordInput = '#Password';
@@ -32,8 +29,6 @@
   static voteBtn = '#vote-poll-1';
   static pollResults = '.poll-results';
   static pollResultItem = "div[class='block block-poll'] li:nth-child(2)";
-
-
 
  static visitDashboard() {
     cy.visit('https://demowebshop.tricentis.com/');
@@ -44,18 +39,14 @@
   cy.url().should('include', expectedUrlPart);
   cy.go('back');
 }
-
-
  static enterEmail(email) {
     cy.get(this.newsletterInput).should('be.visible').click().type(email);
   }
- 
  
   static clickSubscribe() {
     cy.get(this.subscribeButton).should('be.visible').click();
   }
 
-  
   static successmsg() {
     cy.get(this.resultMessage).should('contain.text', 'Thank you for signing up!');
   }
@@ -81,7 +72,6 @@
     cy.get(this.recentlyViewedLink).click();
   }
 
- 
   static verifyRecentlyViewedItems() {
     cy.get(this.productGrid).within(() => {
       cy.contains('Virtual').should('be.visible');
@@ -101,8 +91,33 @@
     static getShoppingCartCount() {
          return cy.get('.cart-qty'); 
     }
+    static visitHomePage() {
+    cy.visit('https://demowebshop.tricentis.com/');
+  }
 
-     static getWishlistCount() {
+  static clickGiftCardsLink() {
+    cy.get('ul.top-menu > li > a').contains('Gift Cards').click();
+  }
+
+  static verifyGiftCardProductsVisible() {
+    cy.url().should('include', '/gift-cards');
+    cy.get('.product-item').should('exist');
+  }
+
+  static verifyFeaturedProductsVisible() {
+    cy.get('.product-grid.home-page-product-grid .item-box').should('have.length.greaterThan', 0);
+  }
+
+  static subscribeToNewsletterWithoutEmail() {
+    cy.get('#newsletter-subscribe-button').click();
+  }
+
+  static verifyEmptyNewsletterValidationMessage() {
+    cy.get('.newsletter-result-block')
+      .should('exist')
+      .and('contain.text', 'Enter valid email');
+  }
+  static getWishlistCount() {
         return cy.get('.wishlist-qty'); 
      }
 
@@ -117,8 +132,7 @@
     }
   });
 }
-
-
+   
   static verifyPollSubmission() {
     cy.get(this.pollResults).should('not.be.empty');
     cy.get(this.pollResultItem).should('be.visible');
