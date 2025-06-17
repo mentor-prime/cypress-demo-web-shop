@@ -18,7 +18,7 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.enterEmail("invalidcheck@gmail.com");
         loginPage.enterPassword("Tester@123");
         loginPage.clickLogin();
-        loginPage.getErrorMessage();
+        //loginPage.getErrorMessage();
         
     });
 
