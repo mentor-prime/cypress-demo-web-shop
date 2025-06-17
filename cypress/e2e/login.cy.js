@@ -28,6 +28,14 @@ describe('Demo Web Shop Login Tests', () => {
        cy.get('.validation-summary-errors').should('contain', 'Login was unsuccessful. Please correct the errors and try again.').and('contain', 'No customer account found');
 
     });
+ it('TC_LOGIN_005 - Verify that login fails if the password field is left empty', ()=>{
+        loginPage.enterEmail("autester78@gmail.com");
+        loginPage.enterPassword(" ");
+        loginPage.clickLogin();
+       cy.get('.validation-summary-errors').should('contain', 'Login was unsuccessful. Please correct the errors and try again.').and('contain', 'The credentials provided are incorrect');
+
+    });
+
 
 
 
