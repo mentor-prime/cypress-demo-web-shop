@@ -83,6 +83,9 @@
     static getEmailHeader() {
         return cy.get('.header-links');
     }
+    static clickLogout(){
+        cy.get('.ico-logout').click();
+    }
 
     static getLogoutLink() {
         return cy.get('.ico-logout');

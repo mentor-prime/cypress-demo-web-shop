@@ -19,7 +19,18 @@ static forgetpassword="a[href='/passwordrecovery']"
     static clickLogin() {
         cy.get('input.button-1.login-button').click();
     }
-  
+    static loginMenu(){
+        cy.get('.ico-login').click();
+    }
+
+    static rememberMe(){
+    cy.get('#RememberMe').check();
+    }
+
+    static getErrorMessage() {
+        return cy.get('.message-error');
+    }
+
     static getErrorMessage() {
         return cy.get('.message-error');
     }
