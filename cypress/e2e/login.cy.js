@@ -1,3 +1,4 @@
+// import { it } from 'mocha';
 import loginPage from '../pages/LoginPage';
 
 describe('Demo Web Shop Login Tests', () => {
@@ -11,4 +12,15 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickLogin();
         cy.get('.account').should('contain', 'autester78@gmail.com');
     });
+
+    it('TC_LOGIN_003 - Verify that login fails with an incorrect password', ()=>{
+        loginPage.enterEmail("autester78@gmail.com");
+        loginPage.enterPassword("SQATester@123");
+        loginPage.clickLogin();
+       cy.get('.validation-summary-errors').should('contain', 'Login was unsuccessful. Please correct the errors and try again.').and('contain', 'The credentials provided are incorrect');
+
+    });
+
+
+    
 });
