@@ -15,10 +15,28 @@ class LoginPage {
     static clickLogin() {
         cy.get('input.button-1.login-button').click();
     }
+    static loginMenu(){
+        cy.get('.ico-login').click();
+    }
+
+
+    static rememberMe(){
+    cy.get('#RememberMe').check();
+    }
+
+   
 
     static getErrorMessage() {
         return cy.get('.message-error');
     }
+// static CheckSaveValue(){
+// cy.window().then((win) => {
+//     console.log('localStorage:', win.localStorage);
+// });
+// }
+
+    
+
 }
 
 export default LoginPage;

@@ -7,6 +7,9 @@ class DashboardPage {
     static method2() {
 
     }
+    static clickLogout(){
+        cy.get('.ico-logout').click();
+    }
 
 }
 
