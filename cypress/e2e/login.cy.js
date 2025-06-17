@@ -1,3 +1,4 @@
+
 import loginPage from '../pages/LoginPage';
 import DashboardPage from '../pages/DashboardPage';
 import users from "../fixtures/test_data/users.json";
@@ -111,4 +112,15 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.RecoverButton();
         loginPage.MessageonForgetPass().should("be.visible").and('contain', 'Email with instructions has been sent to you.');
     });
+
+    it('TC_LOGIN_002 Verify that login fails with an incorrect email',()=>{
+
+        loginPage.enterEmail("invalidcheck@gmail.com");
+        loginPage.enterPassword("Tester@123");
+        loginPage.clickLogin();
+        loginPage.getErrorMessage();
+        
+    });
+
+
 });
