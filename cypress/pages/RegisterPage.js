@@ -1,5 +1,5 @@
 
-class registerPage {
+class RegisterPage {
   static visit() {
     cy.visit('https://demowebshop.tricentis.com/register');
   }
@@ -102,5 +102,5 @@ class registerPage {
     cy.get('.field-validation-error > span').should('contain', 'The password should have at least 6 characters.');
   }
 }
-export default registerPage;
 
+export default RegisterPage;

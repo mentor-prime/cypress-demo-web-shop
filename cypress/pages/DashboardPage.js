@@ -31,9 +31,9 @@ class DashboardPage {
   static pollResults = ".poll-results";
   static pollResultItem = "div[class='block block-poll'] li:nth-child(2)";
 
-  static method1() {}
+  static method1() { }
 
-  static method2() {}
+  static method2() { }
 
   static verifyLogoVisible() {
     cy.get("[class='header-logo']").should("be.visible");
