@@ -69,7 +69,7 @@ describe('Demo Web Shop Login Tests', () => {
         registerPage.verifyPasswordMissmatch();
     });
 
-    it.only('TC_REGISTER_015 - Already Registered Email',()=>{
+    it('TC_REGISTER_015 - Already Registered Email',()=>{
       registerPage.clickRegister();  
       registerPage.selectGender().click();
       registerPage.enterFirstName().type('Mah');
