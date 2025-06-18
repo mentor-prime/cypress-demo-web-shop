@@ -1,48 +1,45 @@
 
+import loginPage from '../pages/LoginPage';
+import users from "../fixtures/test_data/users.json";
 import RegisterPage from '../pages/RegisterPage';
 import LoginPage from '../pages/LoginPage';
 
 describe('Demo Web Shop Register Tests', () => {
   beforeEach(() => {
-    RegisterPage.visit();
+    
+    visit();
   });
 
   it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
     const email = `autester${Date.now()}@gmail.com`;
-
-    RegisterPage.selectGender('male');
-    RegisterPage.enterFirstName('Auto');
-    RegisterPage.enterLastName('Tester');
-    RegisterPage.enterEmail(email);
-    RegisterPage.enterPassword('Tester@123');
-    RegisterPage.enterConfirmPassword('Tester@123');
-    RegisterPage.clickRegister();
+    RegisterPage.selectGender('male').click();
+    RegisterPage.enterFirstName().type('Auto');
+    RegisterPage.enterLastName().type('Tester');
+    RegisterPage.enterEmail().type(email);
+    RegisterPage.enterPassword().type('Tester@123');
+    RegisterPage.enterConfirmPassword().type('Tester@123');
+    RegisterPage.clickRegisterButton();
     RegisterPage.verifyRegistrationSuccess();
   });
 
   it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
-
-    RegisterPage.clickRegister();
+    RegisterPage.clickRegisterButton();
     RegisterPage.verifyRegistrationfailed();
   });
 
   it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
     const email = `autester${Date.now()}@gmail.com`;
 
-    RegisterPage.selectGender('male');
-    RegisterPage.enterFirstName('Auto');
-    RegisterPage.enterLastName('Tester');
-    RegisterPage.enterEmail(email);
-    RegisterPage.enterPassword('Tester@123');
-    RegisterPage.enterConfirmPassword('Tester123');
-    RegisterPage.clickRegister();
+    RegisterPage.selectGender().type('male');
+    RegisterPage.enterFirstName().type('Auto');
+    RegisterPage.enterLastName().type('Tester');
+    RegisterPage.enterEmail().type(email);
+    RegisterPage.enterPassword().type('Tester@123');
+    RegisterPage.enterConfirmPassword().type('Tester123');
+    RegisterPage.clickRegisterButton();
     RegisterPage.verifyPasswordMissmatch();
   });
 });
-
-import loginPage from '../pages/LoginPage';
-import registerPage from '../pages/RegisterPage';
-import users from "../fixtures/test_data/users.json";
 
 describe('Demo Web Shop Login Tests', () => {
   beforeEach(() => {
@@ -50,15 +47,66 @@ describe('Demo Web Shop Login Tests', () => {
   });
 
   it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.', () => {
-    registerPage.clickRegister();
-    registerPage.selectGender('male').click();
-    registerPage.enterFirstName().type('John');
-    registerPage.enterLastName().type('Snow');
-    registerPage.enterEmail().type(users.username);
-    registerPage.enterPassword().type('Password');
-    registerPage.enterConfirmPassword().type('Password')
-    registerPage.clickRegisterButton();
-    registerPage.errorMessage().should('be.visible');
+    RegisterPage.clickRegister();
+    RegisterPage.selectGender('male').click();
+    RegisterPage.enterFirstName().type('John');
+    RegisterPage.enterLastName().type('Snow');
+    RegisterPage.enterEmail().type(users.username);
+    RegisterPage.enterPassword().type('Password');
+    RegisterPage.enterConfirmPassword().type('Password');
+    RegisterPage.clickRegisterButton();
+    RegisterPage.errorMessage().should('be.visible');
+  });
+
+  it('TC_REGISTER_014 - Verify Error Messages', () => {
+    RegisterPage.clickRegister();
+    RegisterPage.clickRegisterButton();
+    RegisterPage.emptyFieldErrors();
+    RegisterPage.invalidEmailFormat();
+    RegisterPage.enterPassword().type('123');
+    RegisterPage.enterConfirmPassword().type('456');
+    RegisterPage.verifyPasswordMissmatch();
+  });
+
+  it('TC_REGISTER_015 - Already Registered Email', () => {
+    RegisterPage.clickRegister();
+    RegisterPage.selectGender().click();
+    RegisterPage.enterFirstName().type('Mah');
+    RegisterPage.enterLastName().type('Has');
+    RegisterPage.enterEmail().type('Mahhas@gmail.com');
+    RegisterPage.enterPassword().type('Abc@1234');
+    RegisterPage.enterConfirmPassword().type('Abc@1234');
+    RegisterPage.clickRegisterButton();
+    RegisterPage.emailExistErrorMessage();
+  });
+  it('TC_REGISTER_016 - Verify registration fails when entering short password', () => {
+    RegisterPage.clickRegister();
+    const Email = `Mahhas${Date.now()}@gmail.com`;
+    RegisterPage.selectGender('male').click();
+    RegisterPage.enterFirstName().type('Mah');
+    RegisterPage.enterLastName().type('Has');
+    RegisterPage.enterEmail().type(Email);
+    RegisterPage.enterPassword().type('Pass');
+    RegisterPage.enterConfirmPassword().type('Pass')
+    RegisterPage.clickRegisterButton();
+    RegisterPage.shortPasswordError();
+  });
+  
+  it('TC_REGISTER_017 - Using alphanumeric characters in first and last name',()=>{
+    RegisterPage.clickRegister();
+    const Email = `Mahhas${Date.now()}@gmail.com`;
+    RegisterPage.selectGender('female').click();
+    RegisterPage.enterFirstName().type('123@#%%');
+    RegisterPage.enterLastName().type('345$%^^$');
+    RegisterPage.enterEmail().type(Email);
+    RegisterPage.enterPassword().type('noor123');
+    RegisterPage.enterConfirmPassword().type('noor123');
+    RegisterPage.clickRegisterButton();
+    RegisterPage.verifyRegistrationSuccess();
+    cy.log('There is No Validation on AlphaNumeric Characters In Web register Page!');
+    RegisterPage.enterConfirmPassword().type('Password')
+    RegisterPage.clickRegisterButton();
+    RegisterPage.errorMessage().should('be.visible');
   });
 
   it('TC_REGISTER_010 - Availability of Registration Page from Login Page.', () => {
@@ -108,27 +156,27 @@ describe('Demo Web Shop Login Tests', () => {
   
   it('TC_REGISTER_006 - Verify that registration fails if the password is too short.', () => {
     const Email = `johnsnow${Date.now()}@gmail.com`;
-    registerPage.clickRegister();
-    registerPage.selectGender('male').click();
-    registerPage.enterFirstName().type('John');
-    registerPage.enterLastName().type('Snow');
-    registerPage.enterEmail().type(Email);
-    registerPage.enterPassword().type('Pass');
-    registerPage.enterConfirmPassword().type('Pass')
-    registerPage.clickRegisterButton();
-    registerPage.shortPasswordError().should('be.visible');
+    RegisterPage.clickRegister();
+    RegisterPage.selectGender('male').click();
+    RegisterPage.enterFirstName().type('John');
+    RegisterPage.enterLastName().type('Snow');
+    RegisterPage.enterEmail().type(Email);
+    RegisterPage.enterPassword().type('Pass');
+    RegisterPage.enterConfirmPassword().type('Pass')
+    RegisterPage.clickRegisterButton();
+    RegisterPage.shortPasswordError().should('be.visible');
   });
 
   it('TC_REGISTER_007 - Verify that registration fails if no gender is selected', () => {
     // No Validation on Gender field 
     const Email = `johnsnow${Date.now()}@gmail.com`;
-    registerPage.clickRegister();
-    registerPage.enterFirstName().type('John');
-    registerPage.enterLastName().type('Snow');
-    registerPage.enterEmail().type(Email);
-    registerPage.enterPassword().type('Password');
-    registerPage.enterConfirmPassword().type('Password')
-    registerPage.clickRegisterButton();
+    RegisterPage.clickRegister();
+    RegisterPage.enterFirstName().type('John');
+    RegisterPage.enterLastName().type('Snow');
+    RegisterPage.enterEmail().type(Email);
+    RegisterPage.enterPassword().type('Password');
+    RegisterPage.enterConfirmPassword().type('Password')
+    RegisterPage.clickRegisterButton();
     cy.get('body').then(($body) => {
       if ($body.find('.field-validation-error, .validation-summary-errors').length > 0) {
         cy.log('🛡️ Validation displayed for missing gender.');
@@ -142,14 +190,14 @@ describe('Demo Web Shop Login Tests', () => {
   it('TC_REGISTER_008 - Verify that registration fails if names contain invalid characters', () => {
     // No Validation on Invalid Charaters in First and Last Name.
     const Email = `johnsnow${Date.now()}@gmail.com`;
-    registerPage.clickRegister();
-    registerPage.selectGender('male').click();
-    registerPage.enterFirstName().type('John@');
-    registerPage.enterLastName().type('123Snow');
-    registerPage.enterEmail().type(Email);
-    registerPage.enterPassword().type('Password123');
-    registerPage.enterConfirmPassword().type('Password123');
-    registerPage.clickRegisterButton();
+    RegisterPage.clickRegister();
+    RegisterPage.selectGender('male').click();
+    RegisterPage.enterFirstName().type('John@');
+    RegisterPage.enterLastName().type('123Snow');
+    RegisterPage.enterEmail().type(Email);
+    RegisterPage.enterPassword().type('Password123');
+    RegisterPage.enterConfirmPassword().type('Password123');
+    RegisterPage.clickRegisterButton();
     cy.get('body').then(($body) => {
     if ($body.find('.result:contains("Your registration completed")').length > 0) {
       // No validation triggered
@@ -163,15 +211,15 @@ describe('Demo Web Shop Login Tests', () => {
 
   it('TC_REGISTER_009 - Verify that user can land on registration page from the landing page.', () => {
     const Email = `johnsnow${Date.now()}@gmail.com`;
-    registerPage.clickRegister();
-    registerPage.selectGender('male').click();
-    registerPage.enterFirstName().type('John');
-    registerPage.enterLastName().type('Snow');
-    registerPage.enterEmail().type(Email);
-    registerPage.enterPassword().type('Password');
-    registerPage.enterConfirmPassword().type('Password')
-    registerPage.clickRegisterButton();
-    registerPage.sucessfulRegistration();
+    RegisterPage.clickRegister();
+    RegisterPage.selectGender('male').click();
+    RegisterPage.enterFirstName().type('John');
+    RegisterPage.enterLastName().type('Snow');
+    RegisterPage.enterEmail().type(Email);
+    RegisterPage.enterPassword().type('Password');
+    RegisterPage.enterConfirmPassword().type('Password')
+    RegisterPage.clickRegisterButton();
+    RegisterPage.sucessfulRegistration();
   });
 });
 

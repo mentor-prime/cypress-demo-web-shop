@@ -41,7 +41,7 @@ class RegisterPage {
   }
 
   static verifyPasswordMissmatch() {
-    cy.get('.field-validation-error').should('contain.text', 'The password and confirmation password do not match.');
+    cy.get(':nth-child(3) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain.text', 'The password and confirmation password do not match.');
   }
 
   static clickRegister() {
@@ -77,14 +77,30 @@ class RegisterPage {
     return cy.get('.button-1.register-next-step-button').click();
   }
 
-  static clickRegisterBtn(){
-    cy.get('.new-wrapper > .buttons > .button-1').click();
-
-  }
-
   static errorMessage() {
     return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
   }
 
+  static emailExistErrorMessage() {
+    return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
+  }
+
+  static emptyFieldErrors() {
+    cy.get(':nth-child(2) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain', 'First name is required.');
+    cy.get(':nth-child(3) > .field-validation-error > span').should('contain', 'Last name is required.');
+    cy.get(':nth-child(4) > .field-validation-error > span').should('contain', 'Email is required.');
+    cy.get(':nth-child(1) > .field-validation-error > span').should('contain', 'Password is required.');
+    cy.get(':nth-child(3) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain', 'Password is required.');
+  }
+
+  static invalidEmailFormat() {
+    cy.get('#Email').type('qbc');
+    cy.get(':nth-child(4) > .field-validation-error > span').should('contain', 'Wrong email');
+  }
+
+  static shortPasswordError() {
+    cy.get('.field-validation-error > span').should('contain', 'The password should have at least 6 characters.');
+  }
 }
+
 export default RegisterPage;
