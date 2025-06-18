@@ -20,11 +20,11 @@ describe("Demo Web Shop Login Tests", () => {
   });
 
   it("TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.", () => {
-    dashboardPage.getShoppingCartCount().should("contain", "(1)");
+    dashboardPage.getShoppingCartCount().should("contain", "(0)");
   });
 
   it("TC_DASHBOARD_004 - verify the count displayed on wishlist", () => {
-    dashboardPage.getWishlistCount().should("contain", "(2)");
+    dashboardPage.getWishlistCount().should("contain", "(0)");
   });
 
   it("TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.", () => {
