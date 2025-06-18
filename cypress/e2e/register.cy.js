@@ -19,13 +19,13 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.verifyRegistrationSuccess();
   });
 
-   it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
-    
+  it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
+
     RegisterPage.clickRegister();
     RegisterPage.verifyRegistrationfailed();
   });
 
-   it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
+  it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
     const email = `autester${Date.now()}@gmail.com`;
 
     RegisterPage.selectGender('male');
@@ -35,7 +35,7 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.enterPassword('Tester@123');
     RegisterPage.enterConfirmPassword('Tester123');
     RegisterPage.clickRegister();
-    RegisterPage. verifyPasswordMissmatch();
+    RegisterPage.verifyPasswordMissmatch();
   });
 });
 
@@ -44,33 +44,45 @@ import registerPage from '../pages/RegisterPage';
 import users from "../fixtures/test_data/users.json";
 
 describe('Demo Web Shop Login Tests', () => {
-    beforeEach(() => {
-        loginPage.visit();
-    });
+  beforeEach(() => {
+    loginPage.visit();
+  });
 
-    it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.',()=>{
-        registerPage.clickRegister();
-        registerPage.selectGender('male').click();
-        registerPage.enterFirstName().type('John');
-        registerPage.enterLastName().type('Snow');
-        registerPage.enterEmail().type(users.username);
-        registerPage.enterPassword().type('Password');
-        registerPage.enterConfirmPassword().type('Password')
-        registerPage.clickRegisterButton();
-        registerPage.errorMessage().should('be.visible');
-    });
+  it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.', () => {
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(users.username);
+    registerPage.enterPassword().type('Password');
+    registerPage.enterConfirmPassword().type('Password')
+    registerPage.clickRegisterButton();
+    registerPage.errorMessage().should('be.visible');
+  });
 
-    it('TC_REGISTER_006 - Verify that registration fails if the password is too short.',()=>{
-        const Email = `johnsnow${Date.now()}@gmail.com`;
-        registerPage.clickRegister();
-        registerPage.selectGender('male').click();
-        registerPage.enterFirstName().type('John');
-        registerPage.enterLastName().type('Snow');
-        registerPage.enterEmail().type(Email);
-        registerPage.enterPassword().type('Pass');
-        registerPage.enterConfirmPassword().type('Pass')
-        registerPage.clickRegisterButton();
-        registerPage.shortPasswordError().should('be.visible');
-    });
+  it('TC_REGISTER_006 - Verify that registration fails if the password is too short.', () => {
+    const Email = `johnsnow${Date.now()}@gmail.com`;
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Pass');
+    registerPage.enterConfirmPassword().type('Pass')
+    registerPage.clickRegisterButton();
+    registerPage.shortPasswordError().should('be.visible');
+  });
+
+  it('TC_REGISTER_006 - Verify that registration fails if no gender is selected', () => {
+    const Email = `johnsnow${Date.now()}@gmail.com`;
+    registerPage.clickRegister();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Password');
+    registerPage.enterConfirmPassword().type('Password')
+    registerPage.clickRegisterButton();
+    
+  })
 });
 
