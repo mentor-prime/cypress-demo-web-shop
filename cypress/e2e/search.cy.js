@@ -7,6 +7,13 @@ describe('Demo Web Shop Searchpage Tests', () => {
   it('TC_SEARCH_003 -Check if search works by clicking the search button.', () => {
     searchpage. EnterInputinsearchbar('Computer');
     searchpage.ClickonSearchbutoon();
+    searchpage.VerifysearchResults();
+  });
+
+  it('TC_SEARCH_004 -Check if pressing Enter triggers the search.', () => {
+    searchpage. EnterInputinsearchbar('Computer');
+    searchpage.PressEnter();
+    searchpage.VerifysearchResults();
   });
 
 

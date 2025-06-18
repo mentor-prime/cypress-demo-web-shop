@@ -8,6 +8,12 @@ class SearchPage{
    static ClickonSearchbutoon(){
         cy.get('.buttons input[type="submit"]').click();
    }
+   static VerifysearchResults(){
+        cy.get(".search-results").should('be.visible')
+   }
+   static PressEnter(){
+        cy.get('input[name="q"]').type('{enter}');
+   }
 
 
 
