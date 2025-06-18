@@ -1,44 +1,43 @@
 
-import RegisterPage from '../pages/RegisterPage';
+import registerPage from '../pages/registerPage';
 import loginPage from '../pages/LoginPage';
-import registerPage from '../pages/RegisterPage';
+import registerPage from '../pages/registerPage';
 import users from "../fixtures/test_data/users.json";
 
 describe('Demo Web Shop Register Tests', () => {
   beforeEach(() => {
-    RegisterPage.visit();
+    registerPage.visit();
   });
 
   it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
     const email = `autester${Date.now()}@gmail.com`;
-
-    RegisterPage.selectGender('male').click();
-    RegisterPage.enterFirstName().type('Auto');
-    RegisterPage.enterLastName().type('Tester');
-    RegisterPage.enterEmail().type(email);
-    RegisterPage.enterPassword().type('Tester@123');
-    RegisterPage.enterConfirmPassword().type('Tester@123');
-    RegisterPage.clickRegisterButton();
-    RegisterPage.verifyRegistrationSuccess();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('Auto');
+    registerPage.enterLastName().type('Tester');
+    registerPage.enterEmail().type(email);
+    registerPage.enterPassword().type('Tester@123');
+    registerPage.enterConfirmPassword().type('Tester@123');
+    registerPage.clickRegisterButton();
+    registerPage.verifyRegistrationSuccess();
   });
 
   it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
 
-    RegisterPage.clickRegisterButton();
-    RegisterPage.verifyRegistrationfailed();
+    registerPage.clickRegisterButton();
+    registerPage.verifyRegistrationfailed();
   });
 
   it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
     const email = `autester${Date.now()}@gmail.com`;
 
-    RegisterPage.selectGender().type('male');
-    RegisterPage.enterFirstName().type('Auto');
-    RegisterPage.enterLastName().type('Tester');
-    RegisterPage.enterEmail().type(email);
-    RegisterPage.enterPassword().type('Tester@123');
-    RegisterPage.enterConfirmPassword().type('Tester123');
-    RegisterPage.clickRegisterButton();
-    RegisterPage.verifyPasswordMissmatch();
+    registerPage.selectGender().type('male');
+    registerPage.enterFirstName().type('Auto');
+    registerPage.enterLastName().type('Tester');
+    registerPage.enterEmail().type(email);
+    registerPage.enterPassword().type('Tester@123');
+    registerPage.enterConfirmPassword().type('Tester123');
+    registerPage.clickRegisterButton();
+    registerPage.verifyPasswordMissmatch();
   });
 });
 
