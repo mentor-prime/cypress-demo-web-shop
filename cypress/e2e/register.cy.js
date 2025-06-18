@@ -69,5 +69,17 @@ describe('Demo Web Shop Login Tests', () => {
         registerPage.verifyPasswordMissmatch();
     });
 
+    it.only('TC_REGISTER_015 - Already Registered Email',()=>{
+      registerPage.clickRegister();  
+      registerPage.selectGender().click();
+      registerPage.enterFirstName().type('Mah');
+      registerPage.enterLastName().type('Has');
+      registerPage.enterEmail().type('Mahhas@gmail.com');
+      registerPage.enterPassword().type('Abc@1234');
+      registerPage.enterConfirmPassword().type('Abc@1234');
+      registerPage.clickRegisterButton();
+      registerPage.emailExistErrorMessage();
+    });
+
 });
 

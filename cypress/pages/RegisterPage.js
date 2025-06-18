@@ -81,6 +81,10 @@ class RegisterPage {
     return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
   }
 
+   static emailExistErrorMessage() {
+    return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
+  }
+
   static emptyFieldErrors(){
     cy.get(':nth-child(2) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain', 'First name is required.');
     cy.get(':nth-child(3) > .field-validation-error > span').should('contain', 'Last name is required.');
