@@ -81,11 +81,11 @@ class RegisterPage {
     return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
   }
 
-   static emailExistErrorMessage() {
+  static emailExistErrorMessage() {
     return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
   }
 
-  static emptyFieldErrors(){
+  static emptyFieldErrors() {
     cy.get(':nth-child(2) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain', 'First name is required.');
     cy.get(':nth-child(3) > .field-validation-error > span').should('contain', 'Last name is required.');
     cy.get(':nth-child(4) > .field-validation-error > span').should('contain', 'Email is required.');
@@ -93,9 +93,13 @@ class RegisterPage {
     cy.get(':nth-child(3) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain', 'Password is required.');
   }
 
-  static invalidEmailFormat(){
+  static invalidEmailFormat() {
     cy.get('#Email').type('qbc');
-    cy.get(':nth-child(4) > .field-validation-error > span').should('contain','Wrong email');
+    cy.get(':nth-child(4) > .field-validation-error > span').should('contain', 'Wrong email');
+  }
+
+  static shortPasswordError() {
+    cy.get('.field-validation-error > span').should('contain', 'The password should have at least 6 characters.');
   }
 }
 export default RegisterPage;

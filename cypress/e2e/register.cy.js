@@ -22,13 +22,13 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.verifyRegistrationSuccess();
   });
 
-   it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
-    
+  it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
+
     RegisterPage.clickRegister();
     RegisterPage.verifyRegistrationfailed();
   });
 
-   it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
+  it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
     const email = `autester${Date.now()}@gmail.com`;
 
     RegisterPage.selectGender('male');
@@ -38,48 +38,59 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.enterPassword('Tester@123');
     RegisterPage.enterConfirmPassword('Tester123');
     RegisterPage.clickRegister();
-    RegisterPage. verifyPasswordMissmatch();
+    RegisterPage.verifyPasswordMissmatch();
   });
 });
 
 describe('Demo Web Shop Login Tests', () => {
-    beforeEach(() => {
-        loginPage.visit();
-    });
+  beforeEach(() => {
+    loginPage.visit();
+  });
 
-    it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.',()=>{
-        registerPage.clickRegister();
-        registerPage.selectGender('male').click();
-        registerPage.enterFirstName().type('John');
-        registerPage.enterLastName().type('Snow');
-        registerPage.enterEmail().type(users.username);
-        registerPage.enterPassword().type('Password');
-        registerPage.enterConfirmPassword().type('Password');
-        registerPage.clickRegister();
-        registerPage.errorMessage().should('be.visible');
-    });
+  it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.', () => {
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(users.username);
+    registerPage.enterPassword().type('Password');
+    registerPage.enterConfirmPassword().type('Password');
+    registerPage.clickRegister();
+    registerPage.errorMessage().should('be.visible');
+  });
 
-    it('TC_REGISTER_014 - Verify Error Messages',()=>{
-        registerPage.clickRegister();
-        registerPage.clickRegisterButton();
-        registerPage.emptyFieldErrors();
-        registerPage.invalidEmailFormat();
-        registerPage.enterPassword().type('123');
-        registerPage.enterConfirmPassword().type('456');
-        registerPage.verifyPasswordMissmatch();
-    });
+  it('TC_REGISTER_014 - Verify Error Messages', () => {
+    registerPage.clickRegister();
+    registerPage.clickRegisterButton();
+    registerPage.emptyFieldErrors();
+    registerPage.invalidEmailFormat();
+    registerPage.enterPassword().type('123');
+    registerPage.enterConfirmPassword().type('456');
+    registerPage.verifyPasswordMissmatch();
+  });
 
-    it('TC_REGISTER_015 - Already Registered Email',()=>{
-      registerPage.clickRegister();  
-      registerPage.selectGender().click();
-      registerPage.enterFirstName().type('Mah');
-      registerPage.enterLastName().type('Has');
-      registerPage.enterEmail().type('Mahhas@gmail.com');
-      registerPage.enterPassword().type('Abc@1234');
-      registerPage.enterConfirmPassword().type('Abc@1234');
-      registerPage.clickRegisterButton();
-      registerPage.emailExistErrorMessage();
-    });
-
+  it('TC_REGISTER_015 - Already Registered Email', () => {
+    registerPage.clickRegister();
+    registerPage.selectGender().click();
+    registerPage.enterFirstName().type('Mah');
+    registerPage.enterLastName().type('Has');
+    registerPage.enterEmail().type('Mahhas@gmail.com');
+    registerPage.enterPassword().type('Abc@1234');
+    registerPage.enterConfirmPassword().type('Abc@1234');
+    registerPage.clickRegisterButton();
+    registerPage.emailExistErrorMessage();
+  });
+  it('TC_REGISTER_016 - Verify registration fails when entering short password', () => {
+    registerPage.clickRegister();
+    const Email = `Mahhas${Date.now()}@gmail.com`;
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('Mah');
+    registerPage.enterLastName().type('Has');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Pass');
+    registerPage.enterConfirmPassword().type('Pass')
+    registerPage.clickRegisterButton();
+    registerPage.shortPasswordError();
+  });
 });
 
