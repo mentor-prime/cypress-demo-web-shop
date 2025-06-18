@@ -37,4 +37,15 @@ describe('Demo Web Shop Login Tests', () => {
         cy.url().should('contain', 'https://demowebshop.tricentis.com/passwordrecovery');   
         
     });
+     it("TC_LOGIN_010 - Verify Login Attempt using empty input fields", () => {
+        loginPage.clickloginbutton();
+        loginPage.enterEmail(" ");
+        loginPage.enterPassword(" ");
+        loginPage.clickLogin();
+
+        cy.get('.validation-summary-errors > span').should('contain', 'Login was unsuccessful');
+        cy.get('.validation-summary-errors > span').should('be.visible');
+        cy.url().should('contain', 'https://demowebshop.tricentis.com/login'); 
+        
+    }); 
 });
