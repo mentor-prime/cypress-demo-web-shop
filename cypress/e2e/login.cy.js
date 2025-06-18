@@ -23,4 +23,12 @@ describe('Demo Web Shop Login Tests', () => {
    
 
     })
+    it("Cypress-TC_LOGIN_008 - Verify that login fails if both email and password are incorrect.", () => {
+        loginPage.clickloginbutton();
+        loginPage.enterEmail("invalid_email@example.com");
+        loginPage.enterPassword("invalid_password");
+        loginPage.clickLogin();
+
+        loginPage.getErrorMessage().should('contain', 'Login was unsuccessful.');
+    });
 });
