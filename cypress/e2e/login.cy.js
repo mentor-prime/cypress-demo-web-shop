@@ -8,8 +8,6 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.visit();
     });
 
-    
-
      it('TC_LOGIN_015 - System handles incorrect email format', () => {
         loginPage.enterEmail("autester78gmail.com");
         loginPage.enterPassword("Tester@123");
@@ -59,6 +57,7 @@ describe('Demo Web Shop Login Tests', () => {
         // but the code is working in flow.
         cy.get('#Email').should('have.value', 'autester78@gmail.com');
         cy.get('#Password').should('have.value', 'Tester@123');
+    });
   
     it("TC_LOGIN_007 - Verify that a user can log out and then log in again successfully.", () => {
         loginPage.clickloginbutton();
@@ -106,6 +105,13 @@ describe('Demo Web Shop Login Tests', () => {
         //npx cypress run --browser firefox
     });
 
+    it('TC_LOGIN_013 - Valid Forgot password - unregistered email',()=>{
+        loginPage.clickForgetPassword();
+        loginPage.enterEmail('not_user123@example.com');
+        loginPage.RecoverButton();
+        loginPage.MessageonForgetPass().should("be.visible").and('contain', 'Email not found.');
+    });
+
     it('TC_LOGIN_014 - Verify system sends a reset link for a valid registered email',()=>{
         loginPage.clickForgetPassword();
         loginPage.enterEmail(users.username);
@@ -121,6 +127,5 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.getErrorMessage();
         
     });
-
-
 });
+
