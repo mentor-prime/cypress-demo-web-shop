@@ -60,5 +60,17 @@ describe('Demo Web Shop Login Tests', () => {
         registerPage.errorMessage().should('be.visible');
     });
 
+    it('TC_REGISTER_006 - Verify that registration fails if the password is too short.',()=>{
+        const Email = `johnsnow${Date.now()}@gmail.com`;
+        registerPage.clickRegister();
+        registerPage.selectGender('male').click();
+        registerPage.enterFirstName().type('John');
+        registerPage.enterLastName().type('Snow');
+        registerPage.enterEmail().type(Email);
+        registerPage.enterPassword().type('Pass');
+        registerPage.enterConfirmPassword().type('Pass')
+        registerPage.clickRegisterButton();
+        registerPage.shortPasswordError().should('be.visible');
+    });
 });
 
