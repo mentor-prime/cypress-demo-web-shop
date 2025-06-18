@@ -1,8 +1,13 @@
 class LoginPage {
-
+static forgetpassword="a[href='/passwordrecovery']"
     static visit() {
         cy.visit('https://demowebshop.tricentis.com/login');
     }
+    static clickloginbutton() {
+        cy.get('.ico-login').click();
+    }
+
+     
 
     static enterEmail(email) {
         cy.get('#Email').clear().type(email);
@@ -19,6 +24,16 @@ class LoginPage {
     static getErrorMessage() {
         return cy.get('.message-error');
     }
+        static logout() {
+            cy.get('.ico-logout').should('be.visible');
+        cy.get('.ico-logout').click();
+        cy.url().should('contain', 'https://demowebshop.tricentis.com/');
+        cy.get('.ico-login').should('be.visible');
+    }
+ static clickForgetPassword() {
+        cy.get(this.forgetpassword).should('be.visible').click();
+         
+    }  
 }
 
 export default LoginPage;
