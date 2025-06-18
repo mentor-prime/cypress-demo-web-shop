@@ -43,47 +43,50 @@ class RegisterPage {
   static verifyPasswordMissmatch() {
     cy.get('.field-validation-error').should('contain.text', 'The password and confirmation password do not match.');
   }
-}
+  static clickRegister() {
+    return cy.get('.ico-register').click();
+  }
 
-export default RegisterPage;
+  static selectGender(gender = 'male') {
+    const genderSelector = gender === 'male' ? '#gender-male' : '#gender-female';
+    return cy.get(genderSelector);
+  }
 
-class RegisterPage{
-    static clickRegister(){
-        return cy.get('.ico-register').click();
-    }
+  static enterFirstName() {
+    return cy.get('#FirstName').clear()
+  }
 
-    static selectGender(gender = 'male'){
-        const genderSelector = gender === 'male' ? '#gender-male' : '#gender-female';
-        return cy.get(genderSelector);
-    }
+  static enterLastName() {
+    return cy.get('#LastName').clear();
+  }
 
-    static enterFirstName(){
-        return cy.get('#FirstName').clear()
-    }
+  static enterEmail() {
+    return cy.get('#Email').clear();
+  }
 
-    static enterLastName(){
-        return cy.get('#LastName').clear();
-    }
+  static enterPassword() {
+    return cy.get('#Password').clear();
+  }
 
-    static enterEmail(){
-        return cy.get('#Email').clear();
-    }
+  static enterConfirmPassword() {
+    return cy.get('#ConfirmPassword').clear();
+  }
 
-    static enterPassword(){
-        return cy.get('#Password').clear();
-    }
+  static clickRegisterButton() {
+    return cy.get('.button-1.register-next-step-button').click();
+  }
 
-    static enterConfirmPassword(){
-        return cy.get('#ConfirmPassword').clear();
-    }
-
-    static clickRegisterButton(){
-        return cy.get('.button-1.register-next-step-button').click();
-    }
-
-    static errorMessage() {
+  static errorMessage() {
     return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
-}
+  }
+
+  static shortPasswordError(){
+    return cy.get('.field-validation-error').should('contain', 'The password should have at least 6 characters.');
+  }
+
+  static sucessfulRegistration(){
+    return cy.get('.result').should('contain' , 'Your registration completed');
+  }
 }
 export default RegisterPage;
 

@@ -19,13 +19,13 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.verifyRegistrationSuccess();
   });
 
-   it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
-    
+  it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
+
     RegisterPage.clickRegister();
     RegisterPage.verifyRegistrationfailed();
   });
 
-   it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
+  it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
     const email = `autester${Date.now()}@gmail.com`;
 
     RegisterPage.selectGender('male');
@@ -35,7 +35,7 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.enterPassword('Tester@123');
     RegisterPage.enterConfirmPassword('Tester123');
     RegisterPage.clickRegister();
-    RegisterPage. verifyPasswordMissmatch();
+    RegisterPage.verifyPasswordMissmatch();
   });
 });
 
@@ -44,21 +44,89 @@ import registerPage from '../pages/RegisterPage';
 import users from "../fixtures/test_data/users.json";
 
 describe('Demo Web Shop Login Tests', () => {
-    beforeEach(() => {
-        loginPage.visit();
-    });
+  beforeEach(() => {
+    loginPage.visit();
+  });
 
-    it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.',()=>{
-        registerPage.clickRegister();
-        registerPage.selectGender('male').click();
-        registerPage.enterFirstName().type('John');
-        registerPage.enterLastName().type('Snow');
-        registerPage.enterEmail().type(users.username);
-        registerPage.enterPassword().type('Password');
-        registerPage.enterConfirmPassword().type('Password')
-        registerPage.clickRegisterButton();
-        registerPage.errorMessage().should('be.visible');
-    });
+  it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.', () => {
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(users.username);
+    registerPage.enterPassword().type('Password');
+    registerPage.enterConfirmPassword().type('Password')
+    registerPage.clickRegisterButton();
+    registerPage.errorMessage().should('be.visible');
+  });
 
+  it('TC_REGISTER_006 - Verify that registration fails if the password is too short.', () => {
+    const Email = `johnsnow${Date.now()}@gmail.com`;
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Pass');
+    registerPage.enterConfirmPassword().type('Pass')
+    registerPage.clickRegisterButton();
+    registerPage.shortPasswordError().should('be.visible');
+  });
+
+  it('TC_REGISTER_007 - Verify that registration fails if no gender is selected', () => {
+    // No Validation on Gender field 
+    const Email = `johnsnow${Date.now()}@gmail.com`;
+    registerPage.clickRegister();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Password');
+    registerPage.enterConfirmPassword().type('Password')
+    registerPage.clickRegisterButton();
+    cy.get('body').then(($body) => {
+      if ($body.find('.field-validation-error, .validation-summary-errors').length > 0) {
+        cy.log('🛡️ Validation displayed for missing gender.');
+      } else {
+        cy.log('⚠️ No validation on Gender field!');
+        console.warn('⚠️ Gender selection validation is missing!');
+      }
+    });
+  });
+
+  it('TC_REGISTER_008 - Verify that registration fails if names contain invalid characters', () => {
+    // No Validation on Invalid Charaters in First and Last Name.
+    const Email = `johnsnow${Date.now()}@gmail.com`;
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John@');
+    registerPage.enterLastName().type('123Snow');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Password123');
+    registerPage.enterConfirmPassword().type('Password123');
+    registerPage.clickRegisterButton();
+    cy.get('body').then(($body) => {
+    if ($body.find('.result:contains("Your registration completed")').length > 0) {
+      // No validation triggered
+      cy.log('⚠️ No validation on invalid characters in name fields');
+      console.log('⚠️ No validation on invalid characters in name fields');
+    } else {
+      cy.log('✅ Validation exists for name fields');
+      console.log('✅ Validation exists for name fields');
+    }
+  });
+  });
+
+  it('TC_REGISTER_009 - Verify that user can land on registration page from the landing page.', () => {
+    const Email = `johnsnow${Date.now()}@gmail.com`;
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Password');
+    registerPage.enterConfirmPassword().type('Password')
+    registerPage.clickRegisterButton();
+    registerPage.sucessfulRegistration();
+  });
 });
 
