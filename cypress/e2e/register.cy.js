@@ -96,6 +96,16 @@ describe('Demo Web Shop Login Tests', () => {
     registerPage.enterPassword().type('Password123');
     registerPage.enterConfirmPassword().type('Password123');
     registerPage.clickRegisterButton();
+    cy.get('body').then(($body) => {
+    if ($body.find('.result:contains("Your registration completed")').length > 0) {
+      // No validation triggered
+      cy.log('⚠️ No validation on invalid characters in name fields');
+      console.log('⚠️ No validation on invalid characters in name fields');
+    } else {
+      cy.log('✅ Validation exists for name fields');
+      console.log('✅ Validation exists for name fields');
+    }
+  });
   });
 
 });
