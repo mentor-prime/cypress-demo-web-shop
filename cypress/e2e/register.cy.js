@@ -74,6 +74,7 @@ describe('Demo Web Shop Login Tests', () => {
   });
 
   it('TC_REGISTER_007 - Verify that registration fails if no gender is selected', () => {
+    // No Validation on Gender field 
     const Email = `johnsnow${Date.now()}@gmail.com`;
     registerPage.clickRegister();
     registerPage.enterFirstName().type('John');
@@ -83,5 +84,19 @@ describe('Demo Web Shop Login Tests', () => {
     registerPage.enterConfirmPassword().type('Password')
     registerPage.clickRegisterButton();
   });
+
+  it('TC_REGISTER_008 - Verify that registration fails if names contain invalid characters', () => {
+    // No Validation on Invalid Charaters in First and Last Name.
+    const Email = `johnsnow${Date.now()}@gmail.com`;
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John@');
+    registerPage.enterLastName().type('123Snow');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Password123');
+    registerPage.enterConfirmPassword().type('Password123');
+    registerPage.clickRegisterButton();
+  });
+
 });
 
