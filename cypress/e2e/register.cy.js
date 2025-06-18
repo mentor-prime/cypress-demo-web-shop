@@ -92,5 +92,18 @@ describe('Demo Web Shop Login Tests', () => {
     registerPage.clickRegisterButton();
     registerPage.shortPasswordError();
   });
+  it('TC_REGISTER_017 - Using alphanumeric characters in first and last name',()=>{
+    registerPage.clickRegister();
+    const Email = `Mahhas${Date.now()}@gmail.com`;
+    registerPage.selectGender('female').click();
+    registerPage.enterFirstName().type('123@#%%');
+    registerPage.enterLastName().type('345$%^^$');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('noor123');
+    registerPage.enterConfirmPassword().type('noor123');
+    registerPage.clickRegisterButton();
+    registerPage.verifyRegistrationSuccess();
+    cy.log('There is No Validation on AlphaNumeric Characters In Web register Page!');
+  });
 });
 
