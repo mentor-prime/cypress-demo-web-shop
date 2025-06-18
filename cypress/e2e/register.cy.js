@@ -73,7 +73,7 @@ describe('Demo Web Shop Login Tests', () => {
     registerPage.shortPasswordError().should('be.visible');
   });
 
-  it('TC_REGISTER_006 - Verify that registration fails if no gender is selected', () => {
+  it('TC_REGISTER_007 - Verify that registration fails if no gender is selected', () => {
     const Email = `johnsnow${Date.now()}@gmail.com`;
     registerPage.clickRegister();
     registerPage.enterFirstName().type('John');
@@ -82,7 +82,6 @@ describe('Demo Web Shop Login Tests', () => {
     registerPage.enterPassword().type('Password');
     registerPage.enterConfirmPassword().type('Password')
     registerPage.clickRegisterButton();
-    
-  })
+  });
 });
 
