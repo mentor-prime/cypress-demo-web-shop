@@ -16,6 +16,13 @@ describe('Demo Web Shop Searchpage Tests', () => {
     searchpage.VerifysearchResults();
   });
 
+it('TC_SEARCH_005 -Verify search results for valid queries.', () => {
+    searchpage. EnterInputinsearchbar('Computer');
+    searchpage.ClickonSearchbutoon();
+    searchpage.VerifyValidsearchResults();
+  });
+
+
 
 
 

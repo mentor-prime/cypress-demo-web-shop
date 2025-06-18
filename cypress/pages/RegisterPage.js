@@ -43,18 +43,14 @@ class RegisterPage {
   static verifyPasswordMissmatch() {
     cy.get('.field-validation-error').should('contain.text', 'The password and confirmation password do not match.');
   }
-}
 
-export default RegisterPage;
-
-class RegisterPage{
     static clickRegister(){
         return cy.get('.ico-register').click();
     }
 
     static selectGender(gender = 'male'){
         const genderSelector = gender === 'male' ? '#gender-male' : '#gender-female';
-        return cy.get(genderSelector);
+        return cy.get('.genderSelector');
     }
 
     static enterFirstName(){

@@ -1,10 +1,7 @@
 
 import RegisterPage from '../pages/RegisterPage';
-
-describe('Demo Web Shop Register Tests', () => {
-  beforeEach(() => {
-    RegisterPage.visit();
-  });
+import loginPage from '../pages/LoginPage';
+import users from "../fixtures/test_data/users.json";
 
   it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
     const email = `autester${Date.now()}@gmail.com`;
@@ -37,16 +34,6 @@ describe('Demo Web Shop Register Tests', () => {
     RegisterPage.clickRegister();
     RegisterPage. verifyPasswordMissmatch();
   });
-});
-
-import loginPage from '../pages/LoginPage';
-import registerPage from '../pages/RegisterPage';
-import users from "../fixtures/test_data/users.json";
-
-describe('Demo Web Shop Login Tests', () => {
-    beforeEach(() => {
-        loginPage.visit();
-    });
 
     it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.',()=>{
         registerPage.clickRegister();
@@ -60,5 +47,5 @@ describe('Demo Web Shop Login Tests', () => {
         registerPage.errorMessage().should('be.visible');
     });
 
-});
+
 

@@ -14,6 +14,9 @@ class SearchPage{
    static PressEnter(){
         cy.get('input[name="q"]').type('{enter}');
    }
+   static VerifyValidsearchResults(){
+        cy.get(".search-results").should('have.length.greaterThan',0)
+   }
 
 
 
