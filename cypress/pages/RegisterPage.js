@@ -83,6 +83,10 @@ class RegisterPage {
   static shortPasswordError(){
     return cy.get('.field-validation-error').should('contain', 'The password should have at least 6 characters.');
   }
+
+  static sucessfulRegistration(){
+    return cy.get('.result').should('contain' , 'Your registration completed');
+  }
 }
 export default RegisterPage;
 

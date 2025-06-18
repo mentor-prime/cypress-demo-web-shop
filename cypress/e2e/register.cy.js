@@ -116,5 +116,17 @@ describe('Demo Web Shop Login Tests', () => {
   });
   });
 
+  it('TC_REGISTER_009 - Verify that user can land on registration page from the landing page.', () => {
+    const Email = `johnsnow${Date.now()}@gmail.com`;
+    registerPage.clickRegister();
+    registerPage.selectGender('male').click();
+    registerPage.enterFirstName().type('John');
+    registerPage.enterLastName().type('Snow');
+    registerPage.enterEmail().type(Email);
+    registerPage.enterPassword().type('Password');
+    registerPage.enterConfirmPassword().type('Password')
+    registerPage.clickRegisterButton();
+    registerPage.sucessfulRegistration();
+  });
 });
 
