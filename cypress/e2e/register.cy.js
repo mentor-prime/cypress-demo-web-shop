@@ -99,8 +99,11 @@ describe('Demo Web Shop Login Tests', () => {
     cy.get('#ConfirmPassword').should('have.value', '');
 
   });
-
-
+  it('TC_REGISTER_013 - Password Field Masking.', () => {
+    cy.get('.ico-register').click();
+    cy.get('#Password').type('Abc123@').should('have.attr', 'type', 'password');
+    cy.get('#ConfirmPassword').type('Abc123@').should('have.attr', 'type', 'password');
+  });
 
 });
 
