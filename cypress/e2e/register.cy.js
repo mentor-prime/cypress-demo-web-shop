@@ -12,32 +12,32 @@ describe('Demo Web Shop Register Tests', () => {
   it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
     const email = `autester${Date.now()}@gmail.com`;
 
-    RegisterPage.selectGender('male');
-    RegisterPage.enterFirstName('Auto');
-    RegisterPage.enterLastName('Tester');
-    RegisterPage.enterEmail(email);
-    RegisterPage.enterPassword('Tester@123');
-    RegisterPage.enterConfirmPassword('Tester@123');
-    RegisterPage.clickRegister();
+    RegisterPage.selectGender('male').click();
+    RegisterPage.enterFirstName().type('Auto');
+    RegisterPage.enterLastName().type('Tester');
+    RegisterPage.enterEmail().type(email);
+    RegisterPage.enterPassword().type('Tester@123');
+    RegisterPage.enterConfirmPassword().type('Tester@123');
+    RegisterPage.clickRegisterButton();
     RegisterPage.verifyRegistrationSuccess();
   });
 
   it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty', () => {
 
-    RegisterPage.clickRegister();
+    RegisterPage.clickRegisterButton();
     RegisterPage.verifyRegistrationfailed();
   });
 
   it('TC_REGISTER_003 -Verify that registration fails if passwords do not match.', () => {
     const email = `autester${Date.now()}@gmail.com`;
 
-    RegisterPage.selectGender('male');
-    RegisterPage.enterFirstName('Auto');
-    RegisterPage.enterLastName('Tester');
-    RegisterPage.enterEmail(email);
-    RegisterPage.enterPassword('Tester@123');
-    RegisterPage.enterConfirmPassword('Tester123');
-    RegisterPage.clickRegister();
+    RegisterPage.selectGender().type('male');
+    RegisterPage.enterFirstName().type('Auto');
+    RegisterPage.enterLastName().type('Tester');
+    RegisterPage.enterEmail().type(email);
+    RegisterPage.enterPassword().type('Tester@123');
+    RegisterPage.enterConfirmPassword().type('Tester123');
+    RegisterPage.clickRegisterButton();
     RegisterPage.verifyPasswordMissmatch();
   });
 });
@@ -55,7 +55,7 @@ describe('Demo Web Shop Login Tests', () => {
     registerPage.enterEmail().type(users.username);
     registerPage.enterPassword().type('Password');
     registerPage.enterConfirmPassword().type('Password');
-    registerPage.clickRegister();
+    registerPage.clickRegisterButton();
     registerPage.errorMessage().should('be.visible');
   });
 
