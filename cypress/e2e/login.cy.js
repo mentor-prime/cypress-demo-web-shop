@@ -31,4 +31,10 @@ describe('Demo Web Shop Login Tests', () => {
 
         loginPage.getErrorMessage().should('contain', 'Login was unsuccessful.');
     });
+    it("Cypress-TC_LOGIN_009 - verify whether the forget password button is clickable", () => {
+        loginPage.clickloginbutton();
+        loginPage.clickForgetPassword();
+        cy.url().should('contain', 'https://demowebshop.tricentis.com/passwordrecovery');   
+        
+    });
 });
