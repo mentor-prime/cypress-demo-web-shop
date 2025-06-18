@@ -59,7 +59,7 @@ describe('Demo Web Shop Login Tests', () => {
         registerPage.errorMessage().should('be.visible');
     });
 
-    it.only('TC_REGISTER_014 - Verify Error Messages',()=>{
+    it('TC_REGISTER_014 - Verify Error Messages',()=>{
         registerPage.clickRegister();
         registerPage.clickRegisterButton();
         registerPage.emptyFieldErrors();
