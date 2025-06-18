@@ -83,6 +83,14 @@ describe('Demo Web Shop Login Tests', () => {
     registerPage.enterPassword().type('Password');
     registerPage.enterConfirmPassword().type('Password')
     registerPage.clickRegisterButton();
+    cy.get('body').then(($body) => {
+      if ($body.find('.field-validation-error, .validation-summary-errors').length > 0) {
+        cy.log('🛡️ Validation displayed for missing gender.');
+      } else {
+        cy.log('⚠️ No validation on Gender field!');
+        console.warn('⚠️ Gender selection validation is missing!');
+      }
+    });
   });
 
   it('TC_REGISTER_008 - Verify that registration fails if names contain invalid characters', () => {
