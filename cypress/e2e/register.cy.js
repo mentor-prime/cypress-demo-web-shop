@@ -1,5 +1,6 @@
 
 import RegisterPage from '../pages/RegisterPage';
+import LoginPage from '../pages/LoginPage';
 
 describe('Demo Web Shop Register Tests', () => {
   beforeEach(() => {
@@ -60,6 +61,51 @@ describe('Demo Web Shop Login Tests', () => {
     registerPage.errorMessage().should('be.visible');
   });
 
+  it('TC_REGISTER_010 - Availability of Registration Page from Login Page.', () => {
+    loginPage.clickloginbutton();
+    cy.get('.new-wrapper > .buttons > .button-1').should('be.visible');
+    RegisterPage.clickRegisterBtn();
+    cy.url().should('include', 'https://demowebshop.tricentis.com/register');
+  });
+
+  it('TC_REGISTER_011 - Verify Existence of Clickable Fields and Titles.', () => {
+    cy.get('.ico-register').click();
+    cy.get('h1').should('be.visible');
+    cy.get('.page-body > :nth-child(2) > .title > strong').should('be.visible');
+    cy.get(':nth-child(2) > .form-fields > :nth-child(1) > :nth-child(1)').should('be.visible');
+    cy.get('#gender-female').check();
+    cy.get(':nth-child(2) > .form-fields > :nth-child(2) > label').should('be.visible');
+    cy.get('#FirstName').type('Hajra');
+    cy.get('.form-fields > :nth-child(3) > label').should('be.visible');
+    cy.get('#LastName').type('KB');
+    cy.get(':nth-child(4) > label').should('be.visible');
+    cy.get('#Email').type('HajraBakhs123@gamil.com');
+    cy.get('.page-body > :nth-child(3) > .title > strong').should('be.visible');
+    cy.get(':nth-child(3) > .form-fields > :nth-child(1) > label').should('be.visible');
+    cy.get('#Password').type('Abc123@');
+    cy.get(':nth-child(3) > .form-fields > :nth-child(2) > label').should('be.visible');
+    cy.get('#ConfirmPassword').type('Abc123@');
+    cy.get('#register-button').should('be.visible').and('not.be.disabled').click();
+
+  });
+  it('TC_REGISTER_012 - Verify Fields Are Empty by Default.', () => {
+    cy.get('.ico-register').click();
+    cy.get('#gender-female').should('not.be.checked');
+    cy.get('#gender-male').should('not.be.checked');
+    cy.get('#FirstName').should('have.value', '');
+    cy.get('#LastName').should('have.value', '');
+    cy.get('#Email').should('have.value', '');
+    cy.get('#Password').should('have.value', '');
+    cy.get('#ConfirmPassword').should('have.value', '');
+
+  });
+  it('TC_REGISTER_013 - Password Field Masking.', () => {
+    cy.get('.ico-register').click();
+    cy.get('#Password').type('Abc123@').should('have.attr', 'type', 'password');
+    cy.get('#ConfirmPassword').type('Abc123@').should('have.attr', 'type', 'password');
+
+  });
+  
   it('TC_REGISTER_006 - Verify that registration fails if the password is too short.', () => {
     const Email = `johnsnow${Date.now()}@gmail.com`;
     registerPage.clickRegister();
@@ -113,7 +159,6 @@ describe('Demo Web Shop Login Tests', () => {
       cy.log('✅ Validation exists for name fields');
       console.log('✅ Validation exists for name fields');
     }
-  });
   });
 
   it('TC_REGISTER_009 - Verify that user can land on registration page from the landing page.', () => {

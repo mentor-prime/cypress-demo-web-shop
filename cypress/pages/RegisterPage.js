@@ -43,6 +43,7 @@ class RegisterPage {
   static verifyPasswordMissmatch() {
     cy.get('.field-validation-error').should('contain.text', 'The password and confirmation password do not match.');
   }
+
   static clickRegister() {
     return cy.get('.ico-register').click();
   }
@@ -76,17 +77,14 @@ class RegisterPage {
     return cy.get('.button-1.register-next-step-button').click();
   }
 
+  static clickRegisterBtn(){
+    cy.get('.new-wrapper > .buttons > .button-1').click();
+
+  }
+
   static errorMessage() {
     return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
   }
 
-  static shortPasswordError(){
-    return cy.get('.field-validation-error').should('contain', 'The password should have at least 6 characters.');
-  }
-
-  static sucessfulRegistration(){
-    return cy.get('.result').should('contain' , 'Your registration completed');
-  }
 }
 export default RegisterPage;
-
