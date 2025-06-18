@@ -69,26 +69,26 @@ describe('Demo Web Shop Login Tests', () => {
   });
 
   it('TC_REGISTER_011 - Verify Existence of Clickable Fields and Titles.', () => {
-   cy.get('.ico-register').click();
-   cy.get('h1').should('be.visible');
-   cy.get('.page-body > :nth-child(2) > .title > strong').should('be.visible');
-   cy.get(':nth-child(2) > .form-fields > :nth-child(1) > :nth-child(1)').should('be.visible');
-   cy.get('#gender-female').check();
-   cy.get(':nth-child(2) > .form-fields > :nth-child(2) > label').should('be.visible');
-   cy.get('#FirstName').type('Hajra');
-   cy.get('.form-fields > :nth-child(3) > label').should('be.visible');
-   cy.get('#LastName').type('KB');
-   cy.get(':nth-child(4) > label').should('be.visible');
-   cy.get('#Email').type('HKB@gamil.com');
-   cy.get('.page-body > :nth-child(3) > .title > strong').should('be.visible');
-   cy.get(':nth-child(3) > .form-fields > :nth-child(1) > label').should('be.visible');
-   cy.get('#Password').type('Abc123@');
-   cy.get(':nth-child(3) > .form-fields > :nth-child(2) > label').should('be.visible');
-   cy.get('#ConfirmPassword').type('Abc123@');
-   cy.get('#register-button').should('be.visible').and('not.be.disabled').click();
-   cy.url().should('include', 'https://demowebshop.tricentis.com/registerresult/1');
+    cy.get('.ico-register').click();
+    cy.get('h1').should('be.visible');
+    cy.get('.page-body > :nth-child(2) > .title > strong').should('be.visible');
+    cy.get(':nth-child(2) > .form-fields > :nth-child(1) > :nth-child(1)').should('be.visible');
+    cy.get('#gender-female').check();
+    cy.get(':nth-child(2) > .form-fields > :nth-child(2) > label').should('be.visible');
+    cy.get('#FirstName').type('Hajra');
+    cy.get('.form-fields > :nth-child(3) > label').should('be.visible');
+    cy.get('#LastName').type('KB');
+    cy.get(':nth-child(4) > label').should('be.visible');
+    cy.get('#Email').type('HKB@gamil.com');
+    cy.get('.page-body > :nth-child(3) > .title > strong').should('be.visible');
+    cy.get(':nth-child(3) > .form-fields > :nth-child(1) > label').should('be.visible');
+    cy.get('#Password').type('Abc123@');
+    cy.get(':nth-child(3) > .form-fields > :nth-child(2) > label').should('be.visible');
+    cy.get('#ConfirmPassword').type('Abc123@');
+    cy.get('#register-button').should('be.visible').and('not.be.disabled').click();
+    cy.url().should('include', 'https://demowebshop.tricentis.com/registerresult/1');
 
   });
 
-});
+}); 
 
