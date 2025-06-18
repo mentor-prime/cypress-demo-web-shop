@@ -59,7 +59,7 @@ describe('Demo Web Shop Login Tests', () => {
         // but the code is working in flow.
         cy.get('#Email').should('have.value', 'autester78@gmail.com');
         cy.get('#Password').should('have.value', 'Tester@123');
-  
+    });
     it("TC_LOGIN_007 - Verify that a user can log out and then log in again successfully.", () => {
         loginPage.clickloginbutton();
         loginPage.enterEmail("autester78@gmail.com");

@@ -1,5 +1,8 @@
 
 import RegisterPage from '../pages/RegisterPage';
+import loginPage from '../pages/LoginPage';
+import registerPage from '../pages/RegisterPage';
+import users from "../fixtures/test_data/users.json";
 
 describe('Demo Web Shop Register Tests', () => {
   beforeEach(() => {
@@ -39,10 +42,6 @@ describe('Demo Web Shop Register Tests', () => {
   });
 });
 
-import loginPage from '../pages/LoginPage';
-import registerPage from '../pages/RegisterPage';
-import users from "../fixtures/test_data/users.json";
-
 describe('Demo Web Shop Login Tests', () => {
     beforeEach(() => {
         loginPage.visit();
@@ -55,9 +54,19 @@ describe('Demo Web Shop Login Tests', () => {
         registerPage.enterLastName().type('Snow');
         registerPage.enterEmail().type(users.username);
         registerPage.enterPassword().type('Password');
-        registerPage.enterConfirmPassword().type('Password')
-        registerPage.clickRegisterButton();
+        registerPage.enterConfirmPassword().type('Password');
+        registerPage.clickRegister();
         registerPage.errorMessage().should('be.visible');
+    });
+
+    it.only('TC_REGISTER_014 - Verify Error Messages',()=>{
+        registerPage.clickRegister();
+        registerPage.clickRegisterButton();
+        registerPage.emptyFieldErrors();
+        registerPage.invalidEmailFormat();
+        registerPage.enterPassword().type('123');
+        registerPage.enterConfirmPassword().type('456');
+        registerPage.verifyPasswordMissmatch();
     });
 
 });

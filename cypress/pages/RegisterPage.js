@@ -41,49 +41,58 @@ class RegisterPage {
   }
 
   static verifyPasswordMissmatch() {
-    cy.get('.field-validation-error').should('contain.text', 'The password and confirmation password do not match.');
+    cy.get(':nth-child(3) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain.text', 'The password and confirmation password do not match.');
   }
-}
 
-export default RegisterPage;
+  static clickRegister() {
+    return cy.get('.ico-register').click();
+  }
 
-class RegisterPage{
-    static clickRegister(){
-        return cy.get('.ico-register').click();
-    }
+  static selectGender(gender = 'male') {
+    const genderSelector = gender === 'male' ? '#gender-male' : '#gender-female';
+    return cy.get(genderSelector);
+  }
 
-    static selectGender(gender = 'male'){
-        const genderSelector = gender === 'male' ? '#gender-male' : '#gender-female';
-        return cy.get(genderSelector);
-    }
+  static enterFirstName() {
+    return cy.get('#FirstName').clear()
+  }
 
-    static enterFirstName(){
-        return cy.get('#FirstName').clear()
-    }
+  static enterLastName() {
+    return cy.get('#LastName').clear();
+  }
 
-    static enterLastName(){
-        return cy.get('#LastName').clear();
-    }
+  static enterEmail() {
+    return cy.get('#Email').clear();
+  }
 
-    static enterEmail(){
-        return cy.get('#Email').clear();
-    }
+  static enterPassword() {
+    return cy.get('#Password').clear();
+  }
 
-    static enterPassword(){
-        return cy.get('#Password').clear();
-    }
+  static enterConfirmPassword() {
+    return cy.get('#ConfirmPassword').clear();
+  }
 
-    static enterConfirmPassword(){
-        return cy.get('#ConfirmPassword').clear();
-    }
+  static clickRegisterButton() {
+    return cy.get('.button-1.register-next-step-button').click();
+  }
 
-    static clickRegisterButton(){
-        return cy.get('.button-1.register-next-step-button').click();
-    }
-
-    static errorMessage() {
+  static errorMessage() {
     return cy.get('.validation-summary-errors li').should('contain', 'The specified email already exists');
-}
+  }
+
+  static emptyFieldErrors(){
+    cy.get(':nth-child(2) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain', 'First name is required.');
+    cy.get(':nth-child(3) > .field-validation-error > span').should('contain', 'Last name is required.');
+    cy.get(':nth-child(4) > .field-validation-error > span').should('contain', 'Email is required.');
+    cy.get(':nth-child(1) > .field-validation-error > span').should('contain', 'Password is required.');
+    cy.get(':nth-child(3) > .form-fields > :nth-child(2) > .field-validation-error > span').should('contain', 'Password is required.');
+  }
+
+  static invalidEmailFormat(){
+    cy.get('#Email').type('qbc');
+    cy.get(':nth-child(4) > .field-validation-error > span').should('contain','Wrong email');
+  }
 }
 export default RegisterPage;
 
