@@ -1,0 +1,5 @@
+{
+  "textbox_username": "#Email",
+  "textbox_password": "#Password",
+  "button_login": "form > .buttons > .button-1"
+}

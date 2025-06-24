@@ -1,81 +1,26 @@
+import usersData from '../../cypress/fixtures/test_data/users.json';
+import LoginObjects from '../fixtures/page_objects/login.json';
+
 class LoginPage {
-  static forgetpassword = "a[href='/passwordrecovery']";
-  static visit() {
-    cy.visit("https://demowebshop.tricentis.com/login");
-  }
+    static accessApplication() {
+        cy.visit('/');
+    }
 
-  static visitPasswordRecoveryPage() {
-    cy.visit("https://demowebshop.tricentis.com/passwordrecovery");
-  }
+    static accessLoginPage() {
+        cy.visit('/login');
+    }
 
-  static clickloginbutton() {
-    cy.get(".ico-login").click();
-  }
+    static enterCredentials() {
+        cy.get(LoginObjects.textbox_username).type(usersData.username);
+    }
 
-  static enterEmail(email) {
-    cy.get("#Email").clear().type(email);
-  }
+    static verifyUserLoggedIn() {
+        cy.get(LoginObjects.textbox_password).type(usersData.password);
+    }
 
-  static enterPassword(password) {
-    cy.get("#Password").clear().type(password);
-  }
-
-  static clickLogin() {
-    cy.get("input.button-1.login-button").click();
-  }
-
-  static loginMenu() {
-    cy.get(".ico-login").click();
-  }
-
-  static rememberMe() {
-    cy.get("#RememberMe").check();
-  }
-
-  static getErrorMessage() {
-    return cy.get(".message-error");
-  }
-
-  static loginToDashboard() {
-    LoginPage.enterEmail("autester78@gmail.com");
-    LoginPage.enterPassword("Tester@123");
-    LoginPage.clickLogin();
-  }
-
-  static getErrorMessage() {
-    return cy.get(".message-error");
-  }
-
-  static ForgotPassword() {
-    return cy.get(".forgot-password").click();
-  }
-
-  static clickrecoverPassword() {
-    return cy.get('input[name="send-email"]').click();
-  }
-
-  static logout() {
-    cy.get(".ico-logout").should("be.visible");
-    cy.get(".ico-logout").click();
-    cy.url().should("contain", "https://demowebshop.tricentis.com/");
-    cy.get(".ico-login").should("be.visible");
-  }
-
-  static clickForgetPassword() {
-    cy.get(this.forgetpassword).should("be.visible").click();
-  }
-
-  static clickForgetPassword2() {
-    cy.get('a[href="/passwordrecovery"]').click();
-  }
-
-  static RecoverButton() {
-    cy.get(".button-1.password-recovery-button").click();
-  }
-
-  static MessageonForgetPass() {
-    return cy.get(".result");
-  }
+    static clickOnLoginButton() {
+        cy.get(LoginObjects.button_login).click();
+    }
 }
 
 export default LoginPage;
