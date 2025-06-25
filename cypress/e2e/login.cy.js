@@ -12,10 +12,18 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-it('Demo Web Shop Login Tests', () => {
-    loginPage.accessApplication();
-    loginPage.accessLoginPage();
-    loginPage.enterCredentials();
-    loginPage.verifyUserLoggedIn();
+describe('Demo Web Shop Login Tests', () => {
+    beforeEach(() => {
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+    });
+    it('TC_LOGIN_001 - Verify login with valid credentials', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+    })
 });
-
