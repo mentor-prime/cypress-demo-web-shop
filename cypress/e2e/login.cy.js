@@ -30,7 +30,7 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickOnLoginButton();
     });
 
-    it('TC_LOGIN_006 - Verify that a user can log out and then log in again successfully',()=>{
+    it('TC_LOGIN_007 - Verify that a user can log out and then log in again successfully',()=>{
         loginPage.enterLoginDetails();
         loginPage.clickOnLoginButton();
         loginPage.clickOnLogoutButton();
