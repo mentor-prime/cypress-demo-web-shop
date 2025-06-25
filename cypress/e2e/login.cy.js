@@ -16,8 +16,6 @@ describe('Demo Web Shop Login Tests', () => {
     beforeEach(() => {
         loginPage.accessApplication();
         loginPage.accessLoginPage();
-        loginPage.enterCredentials();
-        loginPage.verifyUserLoggedIn();
     });
 
     it('TC_LOGIN_001 - Verify login with valid credentials', ()=>{
@@ -28,13 +26,22 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickOnLoginButton();
     });
 
-    it('TC_LOGIN_002 - Verify login with Invalid credentials', ()=>{
+    it('TC_LOGIN_002 - Verify that login fails with an incorrect email.', ()=>{
         loginPage.accessApplication();
         loginPage.accessLoginPage();
-        loginPage.enterInValidCredentials();
+        loginPage.enterInValidEmail();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        loginPage.errorMessageInvalidCred();
+        loginPage.errorMessageInvalidEmail();
+    });
+
+    it('TC_LOGIN_003 - Verify that login fails with an incorrect password.', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.enterInValidPass();
+        loginPage.clickOnLoginButton();
+        loginPage.errorMessageInvalidPass();
     });
 
 });
