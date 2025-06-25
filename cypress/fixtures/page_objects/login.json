@@ -4,5 +4,6 @@
   "button_login": "form > .buttons > .button-1",
   "empty_password_error_message": ".validation-summary-errors",
   "remember_me": "#RememberMe",
-  "button_logout": ".ico-logout"
+  "button_logout": ".ico-logout",
+  "invalid_email_error_message": ".field-validation-error > span"
 }

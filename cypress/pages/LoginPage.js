@@ -49,6 +49,15 @@ class LoginPage {
 
     static clickOnLogoutButton() {
         cy.get(LoginObjects.button_logout).click();
-    } 
+    }
+
+    static invalidLoginCredentials() {
+        cy.get(LoginObjects.textbox_username).type(usersData.invalid_username);
+        cy.get(LoginObjects.textbox_password).type(usersData.invalid_password);
+    }
+
+    static invalidEmailErrorMessage() {
+        cy.get(LoginObjects.invalid_email_error_message).should('be.visible');
+    }
 
 } export default LoginPage;

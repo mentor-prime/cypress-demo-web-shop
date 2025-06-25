@@ -30,7 +30,7 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickOnLoginButton();
     });
 
-    it('TC_LOGIN_006 - Verify that a user can log out and then log in again successfully',()=>{
+    it('TC_LOGIN_006 - Verify that a user can log out and then log in again successfully', () => {
         loginPage.enterLoginDetails();
         loginPage.clickOnLoginButton();
         loginPage.clickOnLogoutButton();
@@ -40,6 +40,11 @@ describe('Demo Web Shop Login Tests', () => {
         cy.log(' a user can log out and then log in again successfully');
     });
 
+    it('TC_LOGIN_008 - Verify that login fails if both email and password are incorrect.', () => {
+        loginPage.invalidLoginCredentials();
+        loginPage.clickOnLoginButton();
+        loginPage.invalidEmailErrorMessage();
+    });
 })
 
 
