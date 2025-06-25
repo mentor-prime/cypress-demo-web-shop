@@ -2,5 +2,5 @@
   "textbox_username": "#Email",
   "textbox_password": "#Password",
   "button_login": "form > .buttons > .button-1",
-  "login_errormsg_invalidcred": ".field-validation-error"
+  "email_errormsg_login": ".field-validation-error"
 }

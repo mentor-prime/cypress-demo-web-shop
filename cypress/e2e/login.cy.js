@@ -28,13 +28,13 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickOnLoginButton();
     });
 
-    it('TC_LOGIN_002 - Verify login with Invalid credentials', ()=>{
+    it('TC_LOGIN_002 - Verify that login fails with an incorrect email.', ()=>{
         loginPage.accessApplication();
         loginPage.accessLoginPage();
-        loginPage.enterInValidCredentials();
+        loginPage.enterInValidEmail();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        loginPage.errorMessageInvalidCred();
+        loginPage.errorMessageInvalidEmail();
     });
 
 });
