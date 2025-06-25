@@ -19,11 +19,22 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
     });
+
     it('TC_LOGIN_001 - Verify login with valid credentials', ()=>{
         loginPage.accessApplication();
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-    })
+    });
+
+    it('TC_LOGIN_002 - Verify login with Invalid credentials', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.enterInValidCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        loginPage.errorMessageInvalidCred();
+    });
+
 });

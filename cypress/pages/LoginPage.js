@@ -33,6 +33,13 @@ class LoginPage {
     static clickOnLoginButton() {
         cy.get(LoginObjects.button_login).click();
     }
+    static enterInValidCredentials() {
+        cy.get(LoginObjects.textbox_username).type(usersData.invalid__username);
+    }
+
+    static errorMessageInvalidCred(){
+        cy.get(LoginObjects.login_errormsg_invalidcred).should('be.visible');
+    }
 }
 
 export default LoginPage;
