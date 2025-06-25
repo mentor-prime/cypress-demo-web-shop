@@ -49,6 +49,10 @@ class LoginPage {
     static errorMessageInvalidPass(){
         cy.get(LoginObjects.pass_errormsg_login).should('be.visible');
     }
+
+    static errorMessageInvalidEmpty(){
+        cy.get(LoginObjects.pass_errormsg_login).should('be.visible');
+    }
 }
 
 export default LoginPage;

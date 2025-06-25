@@ -44,4 +44,10 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.errorMessageInvalidPass();
     });
 
+    it('TC_LOGIN_004 - Verify that login fails if the email field is left empty.', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnLoginButton();
+        loginPage.errorMessageInvalidEmpty();
+    });
 });
