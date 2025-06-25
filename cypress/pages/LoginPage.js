@@ -33,6 +33,11 @@ class LoginPage {
     static clickOnLoginButton() {
         cy.get(LoginObjects.button_login).click();
     }
+
+    static emptyPasswordFieldError(){
+        cy.get(LoginObjects.empty_password_error_message).should('be.visible');
+    }
+
 }
 
 export default LoginPage;
