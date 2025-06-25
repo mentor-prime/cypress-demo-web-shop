@@ -2,5 +2,6 @@
   "textbox_username": "#Email",
   "textbox_password": "#Password",
   "button_login": "form > .buttons > .button-1",
-  "empty_password_error_message": ".validation-summary-errors"
+  "empty_password_error_message": ".validation-summary-errors",
+  "remember_me": "#RememberMe"
 }

@@ -12,20 +12,24 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-describe('Demo Web Shop Login Tests',()=>{
-    beforeEach(()=>{
-    loginPage.accessApplication();
-    loginPage.accessLoginPage();
+describe('Demo Web Shop Login Tests', () => {
+    beforeEach(() => {
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
     })
 
     it('TC_LOGIN_005 - Verify that login fails if the password field is left empty.', () => {
-    loginPage.accessApplication();
-    loginPage.accessLoginPage();
-    loginPage.enterCredentials();
-    loginPage.clickOnLoginButton();
-    loginPage.emptyPasswordFieldError();
-});
+        loginPage.enterCredentials();
+        loginPage.clickOnLoginButton();
+        loginPage.emptyPasswordFieldError();
+    });
 
+    it.only('TC_LOGIN_006 - Verify that the Remember me function works as expected.', () => {
+        loginPage.enterEmail();
+        loginPage.enterPassword();
+        loginPage.rememberMeCheckBox();
+        loginPage.clickOnLoginButton();
+    });
 
 })
 

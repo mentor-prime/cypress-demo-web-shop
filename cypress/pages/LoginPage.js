@@ -38,6 +38,16 @@ class LoginPage {
         cy.get(LoginObjects.empty_password_error_message).should('be.visible');
     }
 
+    static enterEmail(){
+        cy.get(LoginObjects.textbox_username).type(usersData.username);
+    }
+
+    static enterPassword(){
+        cy.get(LoginObjects.textbox_password).type(usersData.password);
+    }
+
+    static rememberMeCheckBox(){
+        cy.get(LoginObjects.remember_me).click();
 }
 
-export default LoginPage;
+}export default LoginPage;
