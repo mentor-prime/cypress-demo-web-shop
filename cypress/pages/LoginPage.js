@@ -34,20 +34,21 @@ class LoginPage {
         cy.get(LoginObjects.button_login).click();
     }
 
-    static emptyPasswordFieldError(){
+    static emptyPasswordFieldError() {
         cy.get(LoginObjects.empty_password_error_message).should('be.visible');
     }
 
-    static enterEmail(){
+    static enterLoginDetails() {
         cy.get(LoginObjects.textbox_username).type(usersData.username);
-    }
-
-    static enterPassword(){
         cy.get(LoginObjects.textbox_password).type(usersData.password);
     }
 
-    static rememberMeCheckBox(){
+    static rememberMeCheckBox() {
         cy.get(LoginObjects.remember_me).click();
-}
+    }
 
-}export default LoginPage;
+    static clickOnLogoutButton() {
+        cy.get(LoginObjects.button_logout).click();
+    } 
+
+} export default LoginPage;

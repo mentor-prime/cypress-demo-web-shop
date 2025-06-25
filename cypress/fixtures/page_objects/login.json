@@ -3,5 +3,6 @@
   "textbox_password": "#Password",
   "button_login": "form > .buttons > .button-1",
   "empty_password_error_message": ".validation-summary-errors",
-  "remember_me": "#RememberMe"
+  "remember_me": "#RememberMe",
+  "button_logout": ".ico-logout"
 }

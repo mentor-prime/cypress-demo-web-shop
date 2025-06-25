@@ -24,11 +24,20 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.emptyPasswordFieldError();
     });
 
-    it.only('TC_LOGIN_006 - Verify that the Remember me function works as expected.', () => {
-        loginPage.enterEmail();
-        loginPage.enterPassword();
+    it('TC_LOGIN_006 - Verify that the Remember me function works as expected.', () => {
+        loginPage.enterLoginDetails();
         loginPage.rememberMeCheckBox();
         loginPage.clickOnLoginButton();
+    });
+
+    it('TC_LOGIN_006 - Verify that a user can log out and then log in again successfully',()=>{
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        loginPage.clickOnLogoutButton();
+        loginPage.accessLoginPage();
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        cy.log(' a user can log out and then log in again successfully');
     });
 
 })
