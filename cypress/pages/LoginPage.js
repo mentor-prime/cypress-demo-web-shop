@@ -33,6 +33,10 @@ class LoginPage {
     static clickOnLoginButton() {
         cy.get(LoginObjects.button_login).click();
     }
+
+    static clickOnLoginPageLink(){
+        cy.get(LoginObjects.login_link).click();
+    }
 }
 
 export default LoginPage;

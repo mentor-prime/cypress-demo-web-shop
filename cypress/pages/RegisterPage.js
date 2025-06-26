@@ -62,7 +62,7 @@ class RegisterPage {
         cy.get(RegisterPageObjects.registration_completed_message).and("contain.text", "Your registration completed");
     }
 
-    static gotoRegistrationPage(){
+    static clickOnRegistrationPageLink(){
         cy.get(RegisterPageObjects.registration_page_link).click();
     }
 

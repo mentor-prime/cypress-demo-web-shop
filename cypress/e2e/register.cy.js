@@ -65,9 +65,15 @@ describe("test", () => {
         cy.log("(TEST CASE FAIL) - Error message about invalid characters in names need to be displayed.");
     });
 
-    it('TC_REGISTER_009 - Verify that user can land on registration page from the landing page.',()=>{
+    it('TC_REGISTER_009 - Verify that user can land on registration page from the landing page.', () => {
         loginPage.accessApplication();
-        registerPage.gotoRegistrationPage();
+        registerPage.clickOnRegistrationPageLink();
         registerPage.verifyOnRegistrationPage();
+    });
+
+    it('TC_REGISTER_010 - Verify that user can land on the registration page from the login page.', () => {
+        loginPage.accessApplication();
+        loginPage.clickOnLoginPageLink();
+        registerPage.clickOnRegistrationPageLink();
     });
 });
