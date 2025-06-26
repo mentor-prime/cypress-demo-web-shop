@@ -20,7 +20,7 @@ describe("test", () => {
     })
 
     it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.',()=>{
-        registerPage.selectGender();
+        registerPage.selectGenderMale();
         registerPage.enterFirstName(usersData.registration_firstName);
         registerPage.enterLastName(usersData.registration_lastName);
         registerPage.enterEmailRegistrationPage(usersData.registration_email);

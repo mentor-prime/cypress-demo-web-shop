@@ -17,7 +17,7 @@ class RegisterPage {
     cy.visit("/register");
   }
 
-  static selectGender() {
+  static selectGenderMale() {
     cy.get(RegisterPageObjects.select_gender).click();
   }
 
