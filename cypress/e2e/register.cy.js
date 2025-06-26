@@ -22,8 +22,8 @@ describe("test", () => {
 
     it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
         registerPage.genderMale();
-        registerPage.enterFirstName('John');
-        registerPage.enterLastName('Doe');
+        registerPage.enterFirstName('test');
+        registerPage.enterLastName('qa');
         registerPage.enterEmail(email);
         registerPage.enterPassword('Test1234');
         registerPage.enterConfirmPassword('Test1234');
