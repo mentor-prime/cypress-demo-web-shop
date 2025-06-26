@@ -51,4 +51,14 @@ describe("test", () => {
         registerPage.passwordMismatchError();
 
     })
+    it('TC_REGISTER_004 - Verify that registration fails if the email format is invalid.', () => {
+        registerPage.genderMale();
+        registerPage.enterFirstName('John');
+        registerPage.enterLastName('Doe');
+        registerPage.enterEmail("johndoe");
+        registerPage.enterPassword('Test1234');
+        registerPage.enterConfirmPassword('Test1234');
+        registerPage.clickRegisterButton();
+        registerPage.invalidEmailError();
+    })
 });

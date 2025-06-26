@@ -67,6 +67,10 @@ class RegisterPage {
     static passwordMismatchError() {
         cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'The password and confirmation password do not match.');
     }
+    static invalidEmailError() {
+        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
+    }
+
 }
 
 export default RegisterPage;
