@@ -11,7 +11,7 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
-import usersData from '../../cypress/fixtures/test_data/users.json';
+import register from '../../cypress/fixtures/test_data/register.json';
 
 describe("test", () => {
 
@@ -21,11 +21,11 @@ describe("test", () => {
 
     it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.',()=>{
         registerPage.selectGenderMale();
-        registerPage.enterFirstName(usersData.registration_firstName);
-        registerPage.enterLastName(usersData.registration_lastName);
-        registerPage.enterEmailRegistrationPage(usersData.registration_email);
-        registerPage.enterPassword(usersData.registration_password);
-        registerPage.enterConfirmPassword(usersData.registration_confirm_password);
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
+        registerPage.enterEmailRegistrationPage(register.email);
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegistrationButton();
         registerPage.emailExistErrorMessage();
     });

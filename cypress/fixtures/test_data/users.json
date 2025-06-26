@@ -1,9 +1,4 @@
 {
     "username": "test45@gmail.com",
-    "password": "123456",
-    "registration_firstName": "Danyal",
-    "registration_lastName": "Tester",
-    "registration_email": "danyaltester@gmail.com",
-    "registration_password": "tester123",
-    "registration_confirm_password": "tester123"
+    "password": "123456"
 }
