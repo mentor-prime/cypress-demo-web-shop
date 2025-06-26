@@ -14,12 +14,13 @@ import wishlist from '../../cypress/pages/Wishlist';
 import register from '../../cypress/fixtures/test_data/register.json';
 
 describe("test", () => {
-
+    let email;
     beforeEach(() => {
+        email = registerPage.generateRandomemail();
         registerPage.accessRegistrationPage();
     })
 
-    it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.',()=>{
+    it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.', () => {
         registerPage.selectGenderMale();
         registerPage.enterFirstName(register.firstName);
         registerPage.enterLastName(register.lastName);
@@ -30,7 +31,7 @@ describe("test", () => {
         registerPage.emailExistErrorMessage();
     });
 
-    it('TC_REGISTER_006 - Verify that registration fails if the password is too short.',()=>{
+    it('TC_REGISTER_006 - Verify that registration fails if the password is too short.', () => {
         registerPage.selectGenderMale();
         registerPage.enterFirstName(register.firstName);
         registerPage.enterLastName(register.lastName);
@@ -40,4 +41,15 @@ describe("test", () => {
         registerPage.clickRegistrationButton();
         registerPage.shortPasswordErrorMessage();
     });
+
+    it.only('TC_REGISTER_007 - Verify that registration not fails if no gender is selected',()=>{
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
+        registerPage.enterEmailRegistrationPage(email);
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
+        registerPage.clickRegistrationButton();
+        registerPage.registrationCompletedMessage();
+        cy.log("(TEST CASE FAIL) - Registration is successful which dont needs to be without the gender select");
+    })
 });

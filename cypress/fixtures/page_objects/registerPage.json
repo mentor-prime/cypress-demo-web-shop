@@ -8,5 +8,6 @@
   "confirm_password": "#ConfirmPassword",
   "register_button": "#register-button",
   "email_already_exist_error_message": ".validation-summary-errors > ul > li",
-  "short_password_error_message": ".field-validation-error > span"
+  "short_password_error_message": ".field-validation-error > span",
+  "registration_completed_message":".result"
 }

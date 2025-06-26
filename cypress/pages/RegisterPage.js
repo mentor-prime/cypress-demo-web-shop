@@ -52,6 +52,15 @@ class RegisterPage {
     static shortPasswordErrorMessage() {
         cy.get(RegisterPageObjects.short_password_error_message).and("contain.text", "The password should have at least 6 characters");
     }
+
+    static generateRandomemail(email) {
+        const timestamp = Date.now();
+        return `test_${timestamp}@gmail.com`;
+    }
+
+    static registrationCompletedMessage() {
+        cy.get(RegisterPageObjects.registration_completed_message).and("contain.text", "Your registration completed");
+    }
 }
 
 export default RegisterPage;
