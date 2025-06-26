@@ -14,6 +14,13 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class RegisterPage {
 
+    static accessRegisterPage() {
+        cy.visit('/register');
+    }
+static enterFirstName(firstname) {
+        cy.get(RegisterPageObjects.textbox_firstname).type(firstname); 
+}
+   
 }
 
 export default RegisterPage;

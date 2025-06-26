@@ -14,4 +14,13 @@ import wishlist from '../../cypress/pages/Wishlist';
 
 describe("test", () => {
 
+    beforeEach(() => {
+  
+        registerPage.accessRegisterPage();
+    });
+
+    it('qwdqwdqd', () => {
+        registerPage.enterFirstName('John');
+        
+    });
 });
