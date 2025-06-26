@@ -45,6 +45,20 @@ class LoginPage {
             .should('be.visible')
             .and('have.text', 'Password recovery');
     }
+
+   static emptyfields() {
+        cy.get(LoginObjects.textbox_username)
+            .click();
+        cy.get(LoginObjects.textbox_password)
+            .click();
+
+
+    }
+    static emptyfieldserror() {
+        cy.get(LoginObjects.error_message)
+            .should('contain.text', 'Login was unsuccessful. Please correct the errors and try again.');
+    }
+
 }
 
 export default LoginPage;

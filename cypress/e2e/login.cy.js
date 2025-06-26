@@ -31,5 +31,11 @@ describe('Demo Tricentis Login Tests', () => {
         loginPage.clickForgetPasswordLink();
         loginPage.verifyForgetPasswordPage();
     });
+      it("TC_LOGIN_010 - verify whether the user can login with empty fields", () => {
+        loginPage.emptyfields();
+        loginPage.clickOnLoginButton();
+        loginPage.emptyfieldserror();
+
+    });
 });
 
