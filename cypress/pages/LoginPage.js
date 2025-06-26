@@ -25,7 +25,7 @@ class LoginPage {
     static enterCredentials() {
         cy.get(LoginObjects.textbox_username).type(usersData.username);
     }
-        static enterpassword() {
+    static enterpassword() {
         cy.get(LoginObjects.textbox_password)
             .clear()
             .type(usersData.password);
@@ -39,7 +39,7 @@ class LoginPage {
     static clickOnLoginButton() {
         cy.get(LoginObjects.button_login).click();
     }
-        static clickForgetPasswordLink() {
+    static clickForgetPasswordLink() {
         cy.get(LoginObjects.button_forgetpassword)
             .should('be.visible')
             .click();
@@ -52,7 +52,7 @@ class LoginPage {
             .and('have.text', 'Password recovery');
     }
 
-   static emptyfields() {
+    static emptyfields() {
         cy.get(LoginObjects.textbox_username)
             .click();
         cy.get(LoginObjects.textbox_password)
@@ -64,7 +64,7 @@ class LoginPage {
         cy.get(LoginObjects.error_message)
             .should('contain.text', 'Login was unsuccessful. Please correct the errors and try again.');
     }
-        static insensitveemail() {
+    static insensitveemail() {
         cy.get(LoginObjects.textbox_username)
             .clear()
             .type(usersData.username.toUpperCase());
