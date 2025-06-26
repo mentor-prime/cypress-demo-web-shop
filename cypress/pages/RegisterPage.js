@@ -13,41 +13,45 @@ import ShoppingCartObjects from "../fixtures/page_objects/shoppingCart.json";
 import WishlistObjects from "../fixtures/page_objects/wishlist.json";
 
 class RegisterPage {
-  static accessRegistrationPage() {
-    cy.visit("/register");
-  }
+    static accessRegistrationPage() {
+        cy.visit("/register");
+    }
 
-  static selectGenderMale() {
-    cy.get(RegisterPageObjects.select_gender).click();
-  }
+    static selectGenderMale() {
+        cy.get(RegisterPageObjects.select_gender).click();
+    }
 
-  static enterFirstName(firstName) {
-    cy.get(RegisterPageObjects.first_name).click().type(firstName);
-  }
+    static enterFirstName(firstName) {
+        cy.get(RegisterPageObjects.first_name).click().type(firstName);
+    }
 
-  static enterLastName(lastName) {
-    cy.get(RegisterPageObjects.last_name).click().type(lastName);
-  }
+    static enterLastName(lastName) {
+        cy.get(RegisterPageObjects.last_name).click().type(lastName);
+    }
 
-  static enterEmailRegistrationPage(email) {
-    cy.get(RegisterPageObjects.email).click().type(email);
-  }
+    static enterEmailRegistrationPage(email) {
+        cy.get(RegisterPageObjects.email).click().type(email);
+    }
 
-  static enterPassword(password) {
-    cy.get(RegisterPageObjects.password).click().type(password);
-  }
+    static enterPassword(password) {
+        cy.get(RegisterPageObjects.password).click().type(password);
+    }
 
-  static enterConfirmPassword(confirmPassword) {
-    cy.get(RegisterPageObjects.confirm_password).click().type(confirmPassword);
-  }
+    static enterConfirmPassword(confirmPassword) {
+        cy.get(RegisterPageObjects.confirm_password).click().type(confirmPassword);
+    }
 
-  static clickRegistrationButton() {
-    cy.get(RegisterPageObjects.register_button).click();
-  }
+    static clickRegistrationButton() {
+        cy.get(RegisterPageObjects.register_button).click();
+    }
 
-  static emailExistErrorMessage() {
-    cy.get(RegisterPageObjects.email_already_exist_error_message).and("contain.text","The specified email already exists");
-  }
+    static emailExistErrorMessage() {
+        cy.get(RegisterPageObjects.email_already_exist_error_message).and("contain.text", "The specified email already exists");
+    }
+
+    static shortPasswordErrorMessage() {
+        cy.get(RegisterPageObjects.short_password_error_message).and("contain.text", "The password should have at least 6 characters");
+    }
 }
 
 export default RegisterPage;

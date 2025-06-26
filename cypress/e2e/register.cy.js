@@ -29,4 +29,15 @@ describe("test", () => {
         registerPage.clickRegistrationButton();
         registerPage.emailExistErrorMessage();
     });
+
+    it('TC_REGISTER_006 - Verify that registration fails if the password is too short.',()=>{
+        registerPage.selectGenderMale();
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
+        registerPage.enterEmailRegistrationPage(register.email);
+        registerPage.enterPassword(register.short_password);
+        registerPage.enterConfirmPassword(register.short_password);
+        registerPage.clickRegistrationButton();
+        registerPage.shortPasswordErrorMessage();
+    });
 });

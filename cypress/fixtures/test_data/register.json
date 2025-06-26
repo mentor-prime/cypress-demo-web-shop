@@ -3,5 +3,6 @@
     "lastName": "Tester",
     "email": "danyaltester@gmail.com",
     "password": "tester123",
-    "confirm_password": "tester123"
+    "confirm_password": "tester123",
+    "short_password": "121"
 }
