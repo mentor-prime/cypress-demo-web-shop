@@ -40,4 +40,15 @@ describe("test", () => {
         registerPage.emptyConfirmPasswordError();
 
     })
+    it('TC_REGISTER_003 - Verify that registration fails if passwords do not match.', () => {
+        registerPage.genderMale();
+        registerPage.enterFirstName('John');
+        registerPage.enterLastName('Doe');
+        registerPage.enterEmail(email);
+        registerPage.enterPassword('Test1234');
+        registerPage.enterConfirmPassword('Test4321');
+        registerPage.clickRegisterButton();
+        registerPage.passwordMismatchError();
+
+    })
 });
