@@ -14,6 +14,38 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class RegisterPage {
 
+    static accessRegisterPage() {
+        cy.visit('/register');
+    }
+    static genderMale() {
+        cy.get(RegisterPageObjects.gender_male).check();
+    }
+    static genderFemale() {
+        cy.get(RegisterPageObjects.gender_female).check();
+    }
+    static enterFirstName(firstname) {
+        cy.get(RegisterPageObjects.textbox_firstname).type(firstname);
+    }
+    static enterLastName(lastname) {
+        cy.get(RegisterPageObjects.textbox_lastname).type(lastname);
+    }
+    static enterEmail(email) {
+        cy.get(RegisterPageObjects.textbox_email).type(email);
+    }
+    static enterPassword(password) {
+        cy.get(RegisterPageObjects.textbox_password).type(password);
+
+    }
+    static enterConfirmPassword(confirmPassword) {
+        cy.get(RegisterPageObjects.textbox_confirm_password).type(confirmPassword);
+    }
+    static clickRegisterButton() {
+        cy.get(RegisterPageObjects.button_register).click();
+    }
+    static verifyRegistrationSuccess() {
+        cy.get(RegisterPageObjects.registration_success_message).should('contain', 'Your registration completed');
+        cy.get(RegisterPageObjects.icon_logout).should('be.visible');
+    }
 }
 
 export default RegisterPage;

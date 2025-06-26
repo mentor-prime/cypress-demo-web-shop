@@ -13,5 +13,21 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
 describe("test", () => {
+    let email;
+    beforeEach(() => {
+        const timestamp = Date.now();
+        email = `test_${timestamp}@gmail.com`;
+        registerPage.accessRegisterPage();
+    });
 
+    it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
+        registerPage.genderMale();
+        registerPage.enterFirstName('John');
+        registerPage.enterLastName('Doe');
+        registerPage.enterEmail(email);
+        registerPage.enterPassword('Test1234');
+        registerPage.enterConfirmPassword('Test1234');
+        registerPage.clickRegisterButton();
+        registerPage.verifyRegistrationSuccess();
+    });
 });
