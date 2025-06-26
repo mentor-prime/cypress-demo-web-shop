@@ -46,6 +46,24 @@ class RegisterPage {
         cy.get(RegisterPageObjects.registration_success_message).should('contain', 'Your registration completed');
         cy.get(RegisterPageObjects.icon_logout).should('be.visible');
     }
+
+
+
+    static emptyFirstNameError() {
+        cy.get(RegisterPageObjects.empty_first_name_error).should('have.text', 'First name is required.');
+    }
+    static emptyLastNameError() {
+        cy.get(RegisterPageObjects.empty_last_name_error).should('have.text', 'Last name is required.');
+    }
+    static emptyEmailError() {
+        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Email is required.');
+    }
+    static emptyPasswordError() {
+        cy.get(RegisterPageObjects.empty_password_error).should('have.text', 'Password is required.');
+    }
+    static emptyConfirmPasswordError() {
+        cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'Password is required.');
+    }
 }
 
 export default RegisterPage;

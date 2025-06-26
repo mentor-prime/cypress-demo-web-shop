@@ -30,4 +30,14 @@ describe("test", () => {
         registerPage.clickRegisterButton();
         registerPage.verifyRegistrationSuccess();
     });
+    it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty.', () => {
+        registerPage.genderMale();
+        registerPage.clickRegisterButton();
+        registerPage.emptyFirstNameError();
+        registerPage.emptyLastNameError();
+        registerPage.emptyEmailError();
+        registerPage.emptyPasswordError();
+        registerPage.emptyConfirmPasswordError();
+
+    })
 });

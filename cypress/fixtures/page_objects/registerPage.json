@@ -9,5 +9,10 @@
   "gender_male": "#gender-male",
   "gender_female": "#gender-female",
   "registration_success_message": ".result",
-  "icon_logout": ".ico-logout"
+  "icon_logout": ".ico-logout",
+  "empty_first_name_error": "span[for='FirstName']",
+  "empty_last_name_error": "span[for='LastName']",
+  "empty_email_error": "span[for='Email']",
+  "empty_password_error": "span[for='Password']",
+  "empty_confirm_password_error": "span[for='ConfirmPassword']"
 }
