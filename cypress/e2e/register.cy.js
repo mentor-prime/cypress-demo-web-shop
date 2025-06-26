@@ -42,7 +42,7 @@ describe("test", () => {
         registerPage.shortPasswordErrorMessage();
     });
 
-    it.only('TC_REGISTER_007 - Verify that registration not fails if no gender is selected',()=>{
+    it('TC_REGISTER_007 - Verify that registration not fails if no gender is selected', () => {
         registerPage.enterFirstName(register.firstName);
         registerPage.enterLastName(register.lastName);
         registerPage.enterEmailRegistrationPage(email);
@@ -51,5 +51,5 @@ describe("test", () => {
         registerPage.clickRegistrationButton();
         registerPage.registrationCompletedMessage();
         cy.log("(TEST CASE FAIL) - Registration is successful which dont needs to be without the gender select");
-    })
+    });
 });
