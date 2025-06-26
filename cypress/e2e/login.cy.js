@@ -60,4 +60,13 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickRecoveryButton();
         loginPage.unregisteredEmailError();
     });
+
+    it('TC_LOGIN_014 - Verify system sends a reset link for a valid registered email.', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnForgetPasswordLink();
+        loginPage.enterCredentials();
+        loginPage.clickRecoveryButton();
+        loginPage.registeredEmailMessage();
+    });
 });
