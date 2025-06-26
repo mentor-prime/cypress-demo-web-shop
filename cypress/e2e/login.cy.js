@@ -69,4 +69,13 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickRecoveryButton();
         loginPage.registeredEmailMessage();
     });
+
+    it('TC_LOGIN_015 - Verify system handles incorrect email format', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnForgetPasswordLink();
+        loginPage.enterInValidEmail();
+        loginPage.clickRecoveryButton();
+        loginPage.InvalidEmailMessage();
+    });
 });

@@ -78,6 +78,10 @@ class LoginPage {
     static registeredEmailMessage(){
         cy.get(LoginObjects.errormsg_emailnotfound).should('contain' , "Email with instructions has been sent to you.")
     }
+
+    static InvalidEmailMessage(){
+        cy.get(LoginObjects.invalidemail_recovery).should('contain' , "Wrong email")
+    }
 }
 
 export default LoginPage;

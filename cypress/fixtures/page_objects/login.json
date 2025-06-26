@@ -7,5 +7,6 @@
   "passwoord_recovery_link": "a[href='/passwordrecovery']",
   "passwoord_recovery_textbox": ".email",
   "button_recover": ".button-1.password-recovery-button",
-  "errormsg_emailnotfound": ".result"
+  "errormsg_emailnotfound": ".result",
+  "invalidemail_recovery": "span[for='Email']"
 }
