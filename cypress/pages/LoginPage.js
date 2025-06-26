@@ -26,9 +26,7 @@ class LoginPage {
         cy.get(LoginObjects.textbox_username).type(usersData.username);
     }
     static enterpassword() {
-        cy.get(LoginObjects.textbox_password)
-            .clear()
-            .type(usersData.password);
+        cy.get(LoginObjects.textbox_password).clear().type(usersData.password);
 
     }
 
@@ -40,34 +38,25 @@ class LoginPage {
         cy.get(LoginObjects.button_login).click();
     }
     static clickForgetPasswordLink() {
-        cy.get(LoginObjects.button_forgetpassword)
-            .should('be.visible')
-            .click();
+        cy.get(LoginObjects.button_forgetpassword).should('be.visible').click();
 
     }
 
     static verifyForgetPasswordPage() {
-        cy.get(LoginObjects.password_recovery_msg)
-            .should('be.visible')
-            .and('have.text', 'Password recovery');
+        cy.get(LoginObjects.password_recovery_msg).should('be.visible').and('have.text', 'Password recovery');
     }
 
     static emptyfields() {
-        cy.get(LoginObjects.textbox_username)
-            .click();
-        cy.get(LoginObjects.textbox_password)
-            .click();
+        cy.get(LoginObjects.textbox_username).click();
+        cy.get(LoginObjects.textbox_password).click();
 
 
     }
     static emptyfieldserror() {
-        cy.get(LoginObjects.error_message)
-            .should('contain.text', 'Login was unsuccessful. Please correct the errors and try again.');
+        cy.get(LoginObjects.error_message).should('contain.text', 'Login was unsuccessful. Please correct the errors and try again.');
     }
     static insensitveemail() {
-        cy.get(LoginObjects.textbox_username)
-            .clear()
-            .type(usersData.username.toUpperCase());
+        cy.get(LoginObjects.textbox_username).clear().type(usersData.username.toUpperCase());
 
     }
     static insensitiveemailsuccess() {
@@ -78,8 +67,7 @@ class LoginPage {
 
 
         cy.url().should('be.equal', Cypress.config().baseUrl);
-        cy.get(LoginObjects.icon_logout)
-            .should('be.visible');
+        cy.get(LoginObjects.icon_logout).should('be.visible');
     }
 }
 
