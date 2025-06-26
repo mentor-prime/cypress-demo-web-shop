@@ -50,4 +50,14 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickOnLoginButton();
         loginPage.errorMessageInvalidEmpty();
     });
+
+    it('TC_LOGIN_013 - Validate Forget Password with unregistered Email.', ()=>{
+        const email = loginPage.generateRandomEmail();
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnForgetPasswordLink();
+        loginPage.enterRecoveryPAsswordEmail(email);
+        loginPage.clickRecoveryButton();
+        loginPage.unregisteredEmailError();
+    });
 });

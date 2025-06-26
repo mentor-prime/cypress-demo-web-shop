@@ -42,16 +42,37 @@ class LoginPage {
         cy.get(LoginObjects.textbox_password).type(usersData.invalid_password);
     }
 
-    static errorMessageInvalidEmail(){
+    static errorMessageInvalidEmail() {
         cy.get(LoginObjects.email_errormsg_login).should('be.visible');
     }
 
-    static errorMessageInvalidPass(){
+    static errorMessageInvalidPass() {
         cy.get(LoginObjects.pass_errormsg_login).should('be.visible');
     }
 
-    static errorMessageInvalidEmpty(){
+    static errorMessageInvalidEmpty() {
         cy.get(LoginObjects.pass_errormsg_login).should('be.visible');
+    }
+
+    static clickOnForgetPasswordLink() {
+        cy.get(LoginObjects.passwoord_recovery_link).click();
+    }
+
+    static generateRandomEmail() {
+        const randomString = Math.random().toString(36).substring(2, 12); // shorter, still unique
+        return `user_${randomString}@example.com`; // better domain
+    }
+
+    static enterRecoveryPAsswordEmail(email) {
+        cy.get(LoginObjects.passwoord_recovery_textbox).type(email)
+    }
+
+    static clickRecoveryButton(){
+        cy.get(LoginObjects.button_recover).click();
+    }
+
+    static unregisteredEmailError(){
+        cy.get(LoginObjects.errormsg_emailnotfound).should('contain' , "Email not found.")
     }
 }
 

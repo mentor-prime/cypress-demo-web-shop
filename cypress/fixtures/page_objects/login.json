@@ -3,5 +3,9 @@
   "textbox_password": "#Password",
   "button_login": "form > .buttons > .button-1",
   "email_errormsg_login": ".field-validation-error",
-  "pass_errormsg_login": ".validation-summary-errors"
+  "pass_errormsg_login": ".validation-summary-errors",
+  "passwoord_recovery_link": "a[href='/passwordrecovery']",
+  "passwoord_recovery_textbox": ".email",
+  "button_recover": ".button-1.password-recovery-button",
+  "errormsg_emailnotfound": ".result"
 }
