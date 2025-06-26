@@ -52,4 +52,16 @@ describe("test", () => {
         registerPage.registrationCompletedMessage();
         cy.log("(TEST CASE FAIL) - Registration is successful which dont needs to be without the gender select");
     });
+
+    it('TC_REGISTER_008 - Verify that registration fails if names contain invalid characters.',()=>{
+        registerPage.selectGenderMale();
+        registerPage.enterFirstName(register.invalid_characters_name);
+        registerPage.enterLastName(register.invalid_characters_name);
+        registerPage.enterEmailRegistrationPage(email);
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
+        registerPage.clickRegistrationButton();
+        registerPage.registrationCompletedMessage();
+        cy.log("(TEST CASE FAIL) - Error message about invalid characters in names need to be displayed.");
+    });
 });
