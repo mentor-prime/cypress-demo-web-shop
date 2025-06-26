@@ -45,4 +45,10 @@ describe('Demo Tricentis Login Tests', () => {
         loginPage.insensitiveemailsuccess();
 
     });
+    it("TC_LOGIN_012 - Verify the Login Page works on diffrenet browser(chrome, Microsoft edge, Firefox)", () => {
+        loginPage.enterCredentials();
+        loginPage.enterpassword();
+        loginPage.clickOnLoginButton();
+        loginPage.crossbrowserlogiin();
+    })
 });

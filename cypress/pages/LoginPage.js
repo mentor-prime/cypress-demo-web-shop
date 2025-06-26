@@ -74,7 +74,13 @@ class LoginPage {
         cy.url().should('be.equal', Cypress.config().baseUrl);
         cy.get(LoginObjects.icon_logout).should('be.visible');
     }
+    static crossbrowserlogiin() {
 
+
+        cy.url().should('be.equal', Cypress.config().baseUrl);
+        cy.get(LoginObjects.icon_logout)
+            .should('be.visible');
+    }
 }
 
 export default LoginPage;
