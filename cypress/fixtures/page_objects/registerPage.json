@@ -9,5 +9,7 @@
   "register_button": "#register-button",
   "email_already_exist_error_message": ".validation-summary-errors > ul > li",
   "short_password_error_message": ".field-validation-error > span",
-  "registration_completed_message":".result"
+  "registration_completed_message": ".result",
+  "registration_page_link":".ico-register",
+  "registration-page-url":"https://demowebshop.tricentis.com/register"
 }

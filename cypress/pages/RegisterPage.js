@@ -61,6 +61,14 @@ class RegisterPage {
     static registrationCompletedMessage() {
         cy.get(RegisterPageObjects.registration_completed_message).and("contain.text", "Your registration completed");
     }
+
+    static gotoRegistrationPage(){
+        cy.get(RegisterPageObjects.registration_page_link).click();
+    }
+
+    static verifyOnRegistrationPage(){
+        cy.url().should('eq', 'https://demowebshop.tricentis.com/register');
+    }
 }
 
 export default RegisterPage;
