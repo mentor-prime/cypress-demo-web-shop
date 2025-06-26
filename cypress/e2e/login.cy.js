@@ -12,10 +12,24 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-it('Demo Web Shop Login Tests', () => {
-    loginPage.accessApplication();
-    loginPage.accessLoginPage();
-    loginPage.enterCredentials();
-    loginPage.verifyUserLoggedIn();
+describe('Demo Tricentis Login Tests', () => {
+
+    beforeEach(() => {
+
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+
+
+    });
+    it('Demo Web Shop Login Tests', () => {
+
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+
+    });
+    it("TC_LOGIN_009 - verify whether the forget password button is clickable", () => {
+        loginPage.clickForgetPasswordLink();
+        loginPage.verifyForgetPasswordPage();
+    });
 });
 

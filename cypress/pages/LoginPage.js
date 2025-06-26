@@ -33,6 +33,18 @@ class LoginPage {
     static clickOnLoginButton() {
         cy.get(LoginObjects.button_login).click();
     }
+        static clickForgetPasswordLink() {
+        cy.get(LoginObjects.button_forgetpassword)
+            .should('be.visible')
+            .click();
+
+    }
+
+    static verifyForgetPasswordPage() {
+        cy.get(LoginObjects.password_recovery_msg)
+            .should('be.visible')
+            .and('have.text', 'Password recovery');
+    }
 }
 
 export default LoginPage;

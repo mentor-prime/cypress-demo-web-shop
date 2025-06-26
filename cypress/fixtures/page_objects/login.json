@@ -1,5 +1,9 @@
 {
   "textbox_username": "#Email",
   "textbox_password": "#Password",
-  "button_login": "form > .buttons > .button-1"
+  "button_login": "form > .buttons > .button-1",
+  "button_forgetpassword": "a[href='/passwordrecovery']",
+  "password_recovery_msg":"div[class='page-title'] h1"
+  
+
 }
