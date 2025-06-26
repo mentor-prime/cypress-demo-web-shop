@@ -33,30 +33,23 @@ class LoginPage {
     static clickOnLoginButton() {
         cy.get(LoginObjects.button_login).click();
     }
-        static clickForgetPasswordLink() {
-        cy.get(LoginObjects.button_forgetpassword)
-            .should('be.visible')
-            .click();
+    static clickForgetPasswordLink() {
+        cy.get(LoginObjects.button_forgetpassword).should('be.visible').click();
 
     }
 
     static verifyForgetPasswordPage() {
-        cy.get(LoginObjects.password_recovery_msg)
-            .should('be.visible')
-            .and('have.text', 'Password recovery');
+        cy.get(LoginObjects.password_recovery_msg).should('be.visible').and('have.text', 'Password recovery');
     }
 
-   static emptyfields() {
-        cy.get(LoginObjects.textbox_username)
-            .click();
-        cy.get(LoginObjects.textbox_password)
-            .click();
+    static emptyfields() {
+        cy.get(LoginObjects.textbox_username).click();
+        cy.get(LoginObjects.textbox_password).click();
 
 
     }
     static emptyfieldserror() {
-        cy.get(LoginObjects.error_message)
-            .should('contain.text', 'Login was unsuccessful. Please correct the errors and try again.');
+        cy.get(LoginObjects.error_message).should('contain.text', 'Login was unsuccessful. Please correct the errors and try again.');
     }
 
 }
