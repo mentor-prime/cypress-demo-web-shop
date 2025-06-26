@@ -77,6 +77,13 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.enterInValidEmail();
         loginPage.clickRecoveryButton();
         loginPage.InvalidEmailMessage();
-        loginPage.emptyRecoveryEmail();
+    });
+
+    it('TC_LOGIN_016 - Verify Forgot password without entreing email', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnForgetPasswordLink();
+        loginPage.clickRecoveryButton();
+        loginPage.emptyEmailFieldMessage();
     });
 });
