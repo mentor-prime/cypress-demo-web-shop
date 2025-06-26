@@ -82,6 +82,10 @@ class LoginPage {
     static InvalidEmailMessage(){
         cy.get(LoginObjects.invalidemail_recovery).should('contain' , "Wrong email")
     }
+
+    static emptyRecoveryEmail(){
+        cy.get(LoginObjects.password_recovery_textbox).clear();
+    }
 }
 
 export default LoginPage;

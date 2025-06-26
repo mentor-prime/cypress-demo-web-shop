@@ -77,5 +77,6 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.enterInValidEmail();
         loginPage.clickRecoveryButton();
         loginPage.InvalidEmailMessage();
+        loginPage.emptyRecoveryEmail();
     });
 });
