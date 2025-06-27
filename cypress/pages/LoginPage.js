@@ -34,7 +34,7 @@ class LoginPage {
         cy.get(LoginObjects.button_login).click();
     }
 
-    static enterLoginDetails(){
+    static enterLoginDetails() {
         cy.get(LoginObjects.textbox_username).type(usersData.username);
         cy.get(LoginObjects.textbox_password).type(usersData.password);
     }

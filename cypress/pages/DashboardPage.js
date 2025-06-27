@@ -62,5 +62,45 @@ class DashboardPage {
             cy.log('quantity', quantity);
         });
     }
+
+    static categorySectionVisible() {
+        cy.get(DashboardObjects.category_heading).should('contain.text', "Categories");
+
+    }
+
+    static clickBooks() {
+        cy.get(DashboardObjects.books).click();
+        cy.get('h1').should('contain.text', "Books");
+    }
+
+    static clickComputers() {
+        cy.get(DashboardObjects.computers).click();
+        cy.get('h1').should('contain.text', "Computers");
+    }
+
+    static clickElectronics() {
+        cy.get(DashboardObjects.electronics).click();
+        cy.get('h1').should('contain.text', "Electronics");
+    }
+
+    static clickApparelShoes() {
+        cy.get(DashboardObjects.apparel_shoes).click();
+        cy.get('h1').should('contain.text', "Apparel & Shoes");
+    }
+
+    static clickDigitalDownloads() {
+        cy.get(DashboardObjects.digital_downloads).click();
+        cy.get('h1').should('contain.text', "Digital downloads");
+    }
+
+    static clickJewelry() {
+        cy.get(DashboardObjects.jewelry).click();
+        cy.get('h1').should('contain.text', "Jewelry");
+    }
+
+    static clickGiftCards() {
+        cy.get(DashboardObjects.gift_cards).click();
+        cy.get('h1').should('contain.text', "Gift Cards");
+    }
 }
 export default DashboardPage;
