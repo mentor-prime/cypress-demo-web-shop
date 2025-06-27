@@ -48,7 +48,7 @@ class RegisterPage {
     }
 
     static invalidEmailError() {
-        cy.get(RegisterPageObjects.textbox_email).type(registerData.inalid_email);
+        cy.get(RegisterPageObjects.textbox_email).type(registerData.invalid_email);
         cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
     }
 
