@@ -16,8 +16,18 @@ import wishlist from '../../cypress/pages/Wishlist';
 describe("test", () => {
     let email;
     let password;
+    const categories = [
+        { name: 'Books', selector: '.list > :nth-child(1) > a' },
+        { name: 'Computers', selector: '.list > :nth-child(2) > a' },
+        { name: 'Electronics', selector: '.list > :nth-child(3) > a' },
+        { name: 'Apparel & Shoes', selector: '.list > :nth-child(4) > a' },
+        { name: 'Digital downloads', selector: '.list > :nth-child(5) > a' },
+        { name: 'Jewelry', selector: '.list > :nth-child(6) > a' },
+        { name: 'Gift Cards', selector: '.list > :nth-child(7) > a' }
+    ];
 
     beforeEach(() => {
+        cy.visit('/');
         loginPage.accessLoginPage();
     })
 
@@ -35,11 +45,15 @@ describe("test", () => {
         dashboardPage.itemQuantity();
     });
 
-    it.only('TC_DASHBOARD_004 - verify the count displayed on wishlist ', () => {
+    it('TC_DASHBOARD_004 - verify the count displayed on wishlist ', () => {
         loginPage.enterLoginDetails();
         loginPage.clickOnLoginButton();
         dashboardPage.itemAddToCart();
         dashboardPage.addToWishListbutton();
         dashboardPage.wishListQuantity();
+    });
+
+    it.only('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
+        dashboardPage.visitEachCategory();
     });
 });

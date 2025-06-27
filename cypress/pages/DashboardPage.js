@@ -13,6 +13,16 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 import dashboard from "../fixtures/test_data/dashboard.json";
 
+const categories = [
+    { name: 'Books', selector: '.list > :nth-child(1) > a' },
+    { name: 'Computers', selector: '.list > :nth-child(2) > a' },
+    { name: 'Electronics', selector: '.list > :nth-child(3) > a' },
+    { name: 'Apparel & Shoes', selector: '.list > :nth-child(4) > a' },
+    { name: 'Digital downloads', selector: '.list > :nth-child(5) > a' },
+    { name: 'Jewelry', selector: '.list > :nth-child(6) > a' },
+    { name: 'Gift Cards', selector: '.list > :nth-child(7) > a' }
+];
+
 class DashboardPage {
 
 
@@ -67,6 +77,15 @@ class DashboardPage {
                 const count = parseInt($el.text().replace(/[()]/g, ''));
                 cy.log(`Wishlist Items: ${count}`);
             });
+    }
+
+    static visitEachCategory() {
+        categories.forEach((category) => {
+            cy.visit('/');
+            cy.get(category.selector).first().click();
+            cy.get('h1').should('contain.text', category.name);
+            cy.log(`Verified category: ${category.name}`);
+        });
     }
 }
 export default DashboardPage;
