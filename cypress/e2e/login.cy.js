@@ -15,17 +15,12 @@ import wishlist from '../../cypress/pages/Wishlist';
 describe('Demo Tricentis Login Tests', () => {
 
     beforeEach(() => {
-
         loginPage.accessApplication();
         loginPage.accessLoginPage();
-
-
     });
     it('Demo Web Shop Login Tests', () => {
-
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
-
     });
     it("TC_LOGIN_009 - verify whether the forget password button is clickable", () => {
         loginPage.clickForgetPasswordLink();
@@ -43,7 +38,6 @@ describe('Demo Tricentis Login Tests', () => {
         loginPage.enterpassword();
         loginPage.clickOnLoginButton();
         loginPage.insensitiveemailsuccess();
-
     });
     it("TC_LOGIN_012 - Verify the Login Page works on diffrenet browser(chrome, Microsoft edge, Firefox)", () => {
         loginPage.enterCredentials();
