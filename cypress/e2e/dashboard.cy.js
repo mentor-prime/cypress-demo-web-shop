@@ -12,15 +12,20 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
+
 describe("test", () => {
+    let email;
+    let password;
+
     beforeEach(() => {
         
     })
 
-    it.only('TC_DASHBOARD_002 - Verify that logout link is working properly',()=>{
+    it('TC_DASHBOARD_002 - Verify that logout link is working properly',()=>{
         loginPage.accessLoginPage();
-        dashboardPage.enterEmail();
-        dashboardPage.enterPassword();
+        dashboardPage.enterEmail(email);
+        dashboardPage.enterPassword(password);
         dashboardPage.clickOnLoginButton();
+        dashboardPage.clickOnLogoutButton();
     });
 });

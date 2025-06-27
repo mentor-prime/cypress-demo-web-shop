@@ -11,19 +11,25 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import dashboard from "../fixtures/test_data/dashboard.json";
 
 class DashboardPage {
+    
 
-    static enterEmail(Email) {
-        cy.get(DashboardObjects.enterEmail).click().type(Email);
+    static enterEmail(email) {
+        cy.get(DashboardObjects.login_email).click().type(dashboard.email);
     }
 
-    static enterPassword(Password) {
-        cy.get(DashboardObjects.enterPassword).click().type(Password);
+    static enterPassword(password) {
+        cy.get(DashboardObjects.login_password).click().type(dashboard.password);
     }
 
     static clickOnLoginButton() {
         cy.get(DashboardObjects.button_login).click();
     }
+
+    static clickOnLogoutButton() {
+        cy.get(DashboardObjects.button_logout).click();
+}
 }
 export default DashboardPage;

@@ -1,6 +1,7 @@
 {
   "a": true,
-  "textbox_username": "#Email",
-  "textbox_password": "#Password",
-  "button_login": "form > .buttons > .button-1"
+  "login_email": "#Email",
+  "login_password": "#Password",
+  "button_login": "form > .buttons > .button-1",
+  "button_logout":".ico-logout"
 }
