@@ -13,7 +13,6 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
 describe('Demo Tricentis Login Tests', () => {
-
     beforeEach(() => {
         loginPage.accessApplication();
         loginPage.accessLoginPage();
