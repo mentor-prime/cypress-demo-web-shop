@@ -35,7 +35,7 @@ describe("test", () => {
         dashboardPage.itemQuantity();
     });
 
-    it.only('TC_DASHBOARD_004 - verify the count displayed on wishlist ', () => {
+    it('TC_DASHBOARD_004 - verify the count displayed on wishlist ', () => {
         loginPage.enterLoginDetails();
         loginPage.clickOnLoginButton();
         dashboardPage.itemAddToCart();
