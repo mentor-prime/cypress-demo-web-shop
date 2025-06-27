@@ -27,7 +27,30 @@ class RegisterPage {
     static enterPassword() {
         cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
         cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.confrimPassword);
-    } 
+    }
+
+    static clickRegisterButton() {
+        cy.get(RegisterPageObjects.button_register).click();
+    }
+
+    static emptyFieldError() {
+        cy.get(RegisterPageObjects.empty_first_name_error).should('have.text', 'First name is required.');
+        cy.get(RegisterPageObjects.empty_last_name_error).should('have.text', 'Last name is required.');
+        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Email is required.');
+        cy.get(RegisterPageObjects.empty_password_error).should('have.text', 'Password is required.');
+        cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'Password is required.');
+    }
+
+    static invalidEmailError() {
+        cy.get(RegisterPageObjects.textbox_email).type(registerData.inalid_email);
+        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
+    }
+
+    static MisMatchPasswordError() {
+        cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
+        cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.unmatch_password);
+        cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'The password and confirmation password do not match.');
+    }
 }
 
 export default RegisterPage;

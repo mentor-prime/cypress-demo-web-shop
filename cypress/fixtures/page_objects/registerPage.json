@@ -12,5 +12,6 @@
   "empty_last_name_error": "span[for='LastName']",
   "empty_email_error": "span[for='Email']",
   "empty_password_error": "span[for='Password']",
-  "empty_confirm_password_error": "span[for='ConfirmPassword']"
+  "empty_confirm_password_error": "span[for='ConfirmPassword']",
+  "button_register": "#register-button"
 }

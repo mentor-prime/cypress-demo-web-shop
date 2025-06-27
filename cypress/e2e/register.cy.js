@@ -18,8 +18,16 @@ describe("Demo Web Shop Register Tests", () => {
         email = registerPage.generateRandomemail();
         registerPage.accessRegisterPage();
     });
+
     it('TC_REGISTER_013 - Verify that any text in password and confirm password field should be masked.', () => {
         registerPage.enterPassword();
-        cypress.log('any text in password and confirm password field is masked.')
+        cy.log('any text in password and confirm password field is masked.')
+    });
+
+    it('TC_REGISTER_014 - Verify the error messages for empty fields, wrong input data for email, short password and password & confirm password mismatch.', () => {
+        registerPage.clickRegisterButton();
+        registerPage.emptyFieldError();
+        registerPage.invalidEmailError();
+        registerPage.MisMatchPasswordError();
     });
 });
