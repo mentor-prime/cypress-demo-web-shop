@@ -3,5 +3,13 @@
   "login_email": "#Email",
   "login_password": "#Password",
   "button_login": "form > .buttons > .button-1",
-  "button_logout":".ico-logout"
+  "button_logout":".ico-logout",
+  "add_to_cart_item":":nth-child(2) > .product-item > .details > .add-info > .buttons > .button-2",
+  "recipent_name":"#giftcard_2_RecipientName",
+  "recipent_email":"#giftcard_2_RecipientEmail",
+  "add_to_cart_button":"#add-to-cart-button-2",
+  "sender_name":"#giftcard_2_SenderName",
+  "sender_email":"#giftcard_2_SenderEmail",
+  "shopping_cart_num":"#topcartlink > .ico-cart",
+  "cart_quantity":".cart-qty"
 }

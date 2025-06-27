@@ -14,7 +14,7 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 import dashboard from "../fixtures/test_data/dashboard.json";
 
 class DashboardPage {
-    
+
 
     static enterEmail(email) {
         cy.get(DashboardObjects.login_email).click().type(dashboard.email);
@@ -30,6 +30,26 @@ class DashboardPage {
 
     static clickOnLogoutButton() {
         cy.get(DashboardObjects.button_logout).click();
-}
+    }
+
+    static itemAddToCart() {
+        cy.get(DashboardObjects.add_to_cart_item).click();
+        cy.get(DashboardObjects.recipent_name).type(dashboard.firstName);
+        cy.get(DashboardObjects.recipent_email).type(dashboard.email);
+        cy.get(DashboardObjects.sender_name).type(dashboard.lastName);
+        cy.get(DashboardObjects.sender_email).type(dashboard.email);
+        cy.get(DashboardObjects.add_to_cart_button).click();
+    }
+
+    static itemQuantity() {
+        cy.get(DashboardObjects.cart_quantity, { timeout: 3000 }) 
+            .should('not.have.text', '(0)')
+            .then(($qty) => {
+                const count = parseInt($qty.text().replace(/[()]/g, ''));
+                cy.log(`Items in cart: ${count}`);
+                expect(count).to.be.greaterThan(0);
+            });
+
+    }
 }
 export default DashboardPage;

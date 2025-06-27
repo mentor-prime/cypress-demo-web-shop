@@ -18,14 +18,19 @@ describe("test", () => {
     let password;
 
     beforeEach(() => {
-        
+        loginPage.accessLoginPage();
     })
 
-    it('TC_DASHBOARD_002 - Verify that logout link is working properly',()=>{
-        loginPage.accessLoginPage();
+    it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
         dashboardPage.enterEmail(email);
         dashboardPage.enterPassword(password);
         dashboardPage.clickOnLoginButton();
         dashboardPage.clickOnLogoutButton();
+    });
+
+    it('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', () => {
+        loginPage.accessApplication();
+        dashboardPage.itemAddToCart();
+        dashboardPage.itemQuantity();
     });
 });
