@@ -70,7 +70,6 @@ class RegisterPage {
         const timestamp = Date.now();
         return `test_${timestamp}@gmail.com`;
     }
-
     static enabledfields() {
         cy.get(RegisterPageObjects.gender_male).should('be.visible').and('be.enabled').check().should('be.checked');
         cy.get(RegisterPageObjects.gender_female).should('be.visible').and('be.enabled').check().should('be.checked');
@@ -80,7 +79,13 @@ class RegisterPage {
         cy.get(RegisterPageObjects.textbox_password).should('be.visible').and('be.enabled').click().type('dsfdsf').clear();
         cy.get(RegisterPageObjects.textbox_confirm_password).should('be.visible').and('be.enabled').click().type('dsfdsf').clear();
     }
-
+    static emptyfields() {
+        cy.get(RegisterPageObjects.textbox_firstname).should('be.empty');
+        cy.get(RegisterPageObjects.textbox_lastname).should('be.empty');
+        cy.get(RegisterPageObjects.textbox_email).should('be.empty');
+        cy.get(RegisterPageObjects.textbox_password).should('be.empty');
+        cy.get(RegisterPageObjects.textbox_confirm_password).should('be.empty');
+    }
 }
 
 export default RegisterPage;
