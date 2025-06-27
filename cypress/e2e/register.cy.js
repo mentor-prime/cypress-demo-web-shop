@@ -6,6 +6,7 @@ import myAccount from '../../cypress/pages/MyAccount';
 import passwordRecovery from '../../cypress/pages/PasswordRecovery';
 import pdp from '../../cypress/pages/PDP';
 import plp from '../../cypress/pages/PLP';
+import register from '../../cypress/fixtures/test_data/register.json';
 import registerPage from '../../cypress/pages/RegisterPage';
 import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
@@ -15,18 +16,17 @@ import wishlist from '../../cypress/pages/Wishlist';
 describe("test", () => {
     let email;
     beforeEach(() => {
-        const timestamp = Date.now();
-        email = `test_${timestamp}@gmail.com`;
+        email = registerPage.generateRandomemail();
         registerPage.accessRegisterPage();
     });
 
     it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
         registerPage.genderMale();
-        registerPage.enterFirstName('test');
-        registerPage.enterLastName('qa');
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
         registerPage.enterEmail(email);
-        registerPage.enterPassword('Test1234');
-        registerPage.enterConfirmPassword('Test1234');
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegisterButton();
         registerPage.verifyRegistrationSuccess();
     });
@@ -42,10 +42,10 @@ describe("test", () => {
     })
     it('TC_REGISTER_003 - Verify that registration fails if passwords do not match.', () => {
         registerPage.genderMale();
-        registerPage.enterFirstName('test');
-        registerPage.enterLastName('sqa');
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
         registerPage.enterEmail(email);
-        registerPage.enterPassword('Test1234');
+        registerPage.enterPassword(register.password);
         registerPage.enterConfirmPassword('Test4321');
         registerPage.clickRegisterButton();
         registerPage.passwordMismatchError();
@@ -53,11 +53,11 @@ describe("test", () => {
     })
     it('TC_REGISTER_004 - Verify that registration fails if the email format is invalid.', () => {
         registerPage.genderMale();
-        registerPage.enterFirstName('test');
-        registerPage.enterLastName('sqa1');
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
         registerPage.enterEmail("johndoe");
-        registerPage.enterPassword('Test1234');
-        registerPage.enterConfirmPassword('Test1234');
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegisterButton();
         registerPage.invalidEmailError();
     })

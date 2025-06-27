@@ -70,6 +70,10 @@ class RegisterPage {
     static invalidEmailError() {
         cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
     }
+    static generateRandomemail() {
+        const timestamp = Date.now();
+        return `test_${timestamp}@gmail.com`;
+    }
 
 }
 
