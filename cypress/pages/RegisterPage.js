@@ -25,7 +25,7 @@ class RegisterPage {
         return `test_${timestamp}@gmail.com`;
     }
 
-     static enterNames(){
+    static enterNames() {
         cy.get(RegisterPageObjects.textbox_firstname).type(registerData.first_name);
         cy.get(RegisterPageObjects.textbox_lastname).type(registerData.last_name);
     }
@@ -48,7 +48,7 @@ class RegisterPage {
     }
 
     static invalidEmailError() {
-        cy.get(RegisterPageObjects.textbox_email).type(registerData.inalid_email);
+        cy.get(RegisterPageObjects.textbox_email).type(registerData.invalid_email);
         cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
     }
 
@@ -64,6 +64,15 @@ class RegisterPage {
 
     static emailAreadyExistErrorMessage() {
         cy.get(RegisterPageObjects.email_already_exist_error_message).should("have.text", "The specified email already exists");
+    }
+
+    static enterMisMatchPassword() {
+        cy.get(RegisterPageObjects.textbox_password).type(registerData.unmatch_password);
+        cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.unmatch_password);
+    }
+
+    static shortPassword_ErrorMessage() {
+        cy.get(RegisterPageObjects.short_password_error_message).should("have.text", "The password should have at least 6 characters.");
     }
 }
 

@@ -14,5 +14,6 @@
   "empty_password_error": "span[for='Password']",
   "empty_confirm_password_error": "span[for='ConfirmPassword']",
   "button_register": "#register-button",
-  "email_already_exist_error_message": ".validation-summary-errors > ul > li"
+  "email_already_exist_error_message": ".validation-summary-errors > ul > li",
+  "short_password_error_message": "span[for='Password']"
 }

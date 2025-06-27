@@ -38,4 +38,10 @@ describe("Demo Web Shop Register Tests", () => {
         registerPage.clickRegisterButton();
         registerPage.emailAreadyExistErrorMessage();
     });
+
+    it('TC_REGISTER_016 - Verify registration fails when entering short password', () => {
+        registerPage.enterMisMatchPassword();
+        registerPage.clickRegisterButton();
+        registerPage.shortPassword_ErrorMessage();
+    });
 });
