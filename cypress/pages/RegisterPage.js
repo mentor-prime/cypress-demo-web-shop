@@ -67,6 +67,10 @@ class RegisterPage {
     static passwordMismatchError() {
         cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'The password and confirmation password do not match.');
     }
+     static generateRandomemail() {
+        const timestamp = Date.now();
+        return `test_${timestamp}@gmail.com`;
+    }
 }
 
 export default RegisterPage;
