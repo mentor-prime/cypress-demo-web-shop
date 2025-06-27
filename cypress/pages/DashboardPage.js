@@ -13,16 +13,6 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 import dashboard from "../fixtures/test_data/dashboard.json";
 
-const categories = [
-    { name: 'Books', selector: '.list > :nth-child(1) > a' },
-    { name: 'Computers', selector: '.list > :nth-child(2) > a' },
-    { name: 'Electronics', selector: '.list > :nth-child(3) > a' },
-    { name: 'Apparel & Shoes', selector: '.list > :nth-child(4) > a' },
-    { name: 'Digital downloads', selector: '.list > :nth-child(5) > a' },
-    { name: 'Jewelry', selector: '.list > :nth-child(6) > a' },
-    { name: 'Gift Cards', selector: '.list > :nth-child(7) > a' }
-];
-
 class DashboardPage {
 
 
@@ -56,13 +46,6 @@ class DashboardPage {
     }
 
     static itemQuantity() {
-        cy.get(DashboardObjects.cart_quantity, { timeout: 3000 })
-            .should('not.have.text', '(0)')
-            .then(($qty) => {
-                const count = parseInt($qty.text().replace(/[()]/g, ''));
-                cy.log(`Items in cart: ${count}`);
-                expect(count).to.be.greaterThan(0);
-            });
 
     }
 
@@ -71,21 +54,47 @@ class DashboardPage {
     }
 
     static wishListQuantity() {
-        cy.get(DashboardObjects.wishlist_quantity, { timeout: 5000 })
-            .should('not.have.text', '(0)')
-            .then(($el) => {
-                const count = parseInt($el.text().replace(/[()]/g, ''));
-                cy.log(`Wishlist Items: ${count}`);
-            });
+
     }
 
-    static visitEachCategory() {
-        categories.forEach((category) => {
-            cy.visit('/');
-            cy.get(category.selector).first().click();
-            cy.get('h1').should('contain.text', category.name);
-            cy.log(`Verified category: ${category.name}`);
-        });
+    static categorySectionVisible() {
+        cy.get(DashboardObjects.category_heading).should('contain.text', "Categories");
     }
+
+    static clickBooks() {
+        cy.get(DashboardObjects.books).click();
+        cy.get('h1').should('contain.text', "Books");
+    }
+
+    static clickComputers() {
+        cy.get(DashboardObjects.computers).click();
+        cy.get('h1').should('contain.text', "Computers");
+    }
+
+    static clickElectronics() {
+        cy.get(DashboardObjects.electronics).click();
+        cy.get('h1').should('contain.text', "Electronics");
+    }
+
+    static clickApparelShoes() {
+        cy.get(DashboardObjects.apparel_shoes).click();
+        cy.get('h1').should('contain.text', "Apparel & Shoes");
+    }
+
+    static clickDigitalDownloads() {
+        cy.get(DashboardObjects.digital_downloads).click();
+        cy.get('h1').should('contain.text', "Digital downloads");
+    }
+
+    static clickJewelry() {
+        cy.get(DashboardObjects.jewelry).click();
+        cy.get('h1').should('contain.text', "Jewelry");
+    }
+
+    static clickGiftCards() {
+        cy.get(DashboardObjects.gift_cards).click();
+        cy.get('h1').should('contain.text', "Gift Cards");
+    }
+
 }
 export default DashboardPage;

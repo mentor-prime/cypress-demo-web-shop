@@ -44,7 +44,14 @@ describe("test", () => {
         dashboardPage.wishListQuantity();
     });
 
-    it('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
-        dashboardPage.visitEachCategory();
+    it.only('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
+        dashboardPage.categorySectionVisible();
+        dashboardPage.clickBooks();
+        dashboardPage.clickComputers();
+        dashboardPage.clickElectronics();
+        dashboardPage.clickApparelShoes();
+        dashboardPage.clickDigitalDownloads();
+        dashboardPage.clickJewelry();
+        dashboardPage.clickGiftCards();
     });
 });

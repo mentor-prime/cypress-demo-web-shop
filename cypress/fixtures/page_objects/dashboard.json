@@ -13,5 +13,13 @@
   "shopping_cart_num":"#topcartlink > .ico-cart",
   "cart_quantity":".cart-qty",
   "add_to_wishlist":"#add-to-wishlist-button-2",
-  "wishlist_quantity":".wishlist-qty"
+  "wishlist_quantity":".wishlist-qty",
+  "category_heading":".block-category-navigation > .title > strong",
+  "books":".block-category-navigation > .listbox > .list > :nth-child(1) > a",
+  "computers":".list > :nth-child(2) > a",
+  "electronics":".list > :nth-child(3) > a",
+  "apparel_shoes":".list > :nth-child(4) > a",
+  "digital_downloads":".list > :nth-child(5) > a",
+  "jewelry":".list > :nth-child(6) > a",
+  "gift_cards":".list > :nth-child(7) > a"
 }
