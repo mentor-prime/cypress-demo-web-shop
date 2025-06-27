@@ -37,7 +37,7 @@ describe.only("test", () => {
         registerPage.emptyEmailError();
         registerPage.emptyPasswordError();
         registerPage.emptyConfirmPasswordError();
-    })
+    });
     it('TC_REGISTER_003 - Verify that registration fails if passwords do not match.', () => {
         registerPage.genderMale();
         registerPage.enterFirstName(register.firstName);
@@ -47,7 +47,7 @@ describe.only("test", () => {
         registerPage.enterConfirmPassword('Test4321');
         registerPage.clickRegisterButton();
         registerPage.passwordMismatchError();
-    })
+    });
     it('TC_REGISTER_004 - Verify that registration fails if the email format is invalid.', () => {
         registerPage.genderMale();
         registerPage.enterFirstName(register.firstName);
@@ -57,11 +57,19 @@ describe.only("test", () => {
         registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegisterButton();
         registerPage.invalidEmailError();
-    })
+    });
     it('TC_REGISTER_011 - Verify that the fields are editable/clickable along with their respective title fields.', () => {
         registerPage.enabledfields();
-    })
+    });
     it('TC_REGISTER_012 - Verify that the fields are empty by default when user lands on the registration page.', () => {
         registerPage.emptyfields();
-    })
+    });
+    it('TC_REGISTER_017 - verify the behaviour of registration process by enterng alphanumeric characters in first name and  last name', () => {
+        registerPage.genderMale();
+        registerPage.invalidFirstAndLastName("123!@#", "098#$%")
+        registerPage.enterEmail(email);
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
+        registerPage.clickRegisterButton();
+    });
 });

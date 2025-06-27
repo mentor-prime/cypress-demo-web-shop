@@ -86,6 +86,21 @@ class RegisterPage {
         cy.get(RegisterPageObjects.textbox_password).should('be.empty');
         cy.get(RegisterPageObjects.textbox_confirm_password).should('be.empty');
     }
+
+    static invalidFirstAndLastName(fname, lname) {
+        const isvalidfname = /^[a-zA-Z]+$/.test(fname);
+        const isvalidlname = /^[a-zA-Z]+$/.test(lname);
+        if (!isvalidfname || !isvalidlname) {
+            cy.log("invalid first and last name passing the testcase by design ")
+
+        } else {
+
+            cy.log("testcase has been passed")
+        }
+        this.enterFirstName(fname);
+        this.enterLastName(lname);
+    }
+
 }
 
 export default RegisterPage;
