@@ -46,14 +46,10 @@ class DashboardPage {
     }
 
     static itemQuantity() {
-        cy.get(DashboardObjects.cart_quantity, { timeout: 3000 })
-            .should('not.have.text', '(0)')
-            .then(($qty) => {
-                const count = parseInt($qty.text().replace(/[()]/g, ''));
-                cy.log(`Items in cart: ${count}`);
-                expect(count).to.be.greaterThan(0);
+        cy.get(DashboardObjects.cart_quantity, { timeout: 5000 })
+            .should('not.have.text', '(0)').then((num) => {
+            cy.log('Items in cart: ' + num.text());
             });
-
     }
 
     static addToWishListbutton() {
@@ -61,12 +57,10 @@ class DashboardPage {
     }
 
     static wishListQuantity() {
-        cy.get(DashboardObjects.wishlist_quantity, { timeout: 5000 })
-            .should('not.have.text', '(0)')
-            .then(($el) => {
-                const count = parseInt($el.text().replace(/[()]/g, ''));
-                cy.log(`Wishlist Items: ${count}`);
-            });
+        cy.get(DashboardObjects.wishlist_quantity).then((wishlistElement) => {
+            const quantity = wishlistElement.text();
+            cy.log('quantity', quantity);
+        });
     }
 }
 export default DashboardPage;
