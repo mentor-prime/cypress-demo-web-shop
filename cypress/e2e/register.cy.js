@@ -11,12 +11,11 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
-
+import register from '../../cypress/fixtures/test_data/register.json';
 describe("test", () => {
     let email;
     beforeEach(() => {
-        const timestamp = Date.now();
-        email = `test_${timestamp}@gmail.com`;
+         email = registerPage.generateRandomemail();
         registerPage.accessRegisterPage();
     });
 
