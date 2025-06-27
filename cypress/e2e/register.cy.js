@@ -82,4 +82,14 @@ describe.only("test", () => {
         registerPage.clickRegisterButton();
         registerPage.passwordMismatchError();
     });
+    it.only('Verify  Registration Attempt using email with whitespaces', () => {
+        registerPage.genderMale();
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
+        registerPage.enterEmail("noor12         @gmail.com");
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
+        registerPage.clickRegisterButton();
+        registerPage.invalidEmailError();
+    })
 });
