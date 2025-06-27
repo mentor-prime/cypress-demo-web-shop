@@ -41,6 +41,5 @@ describe("test", () => {
         dashboardPage.itemAddToCart();
         dashboardPage.addToWishListbutton();
         dashboardPage.wishListQuantity();
-
     });
 });
