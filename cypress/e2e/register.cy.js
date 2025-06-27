@@ -13,7 +13,7 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-describe("test", () => {
+describe.only("test", () => {
     let email;
     beforeEach(() => {
         email = registerPage.generateRandomemail();

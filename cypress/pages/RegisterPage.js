@@ -34,7 +34,6 @@ class RegisterPage {
     }
     static enterPassword(password) {
         cy.get(RegisterPageObjects.textbox_password).type(password);
-
     }
     static enterConfirmPassword(confirmPassword) {
         cy.get(RegisterPageObjects.textbox_confirm_password).type(confirmPassword);
@@ -46,9 +45,6 @@ class RegisterPage {
         cy.get(RegisterPageObjects.registration_success_message).should('contain', 'Your registration completed');
         cy.get(RegisterPageObjects.icon_logout).should('be.visible');
     }
-
-
-
     static emptyFirstNameError() {
         cy.get(RegisterPageObjects.empty_first_name_error).should('have.text', 'First name is required.');
     }
