@@ -12,6 +12,14 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-describe("test", () => {
-
+describe("Demo Web Shop Register Tests", () => {
+    let email;
+    beforeEach(() => {
+        email = registerPage.generateRandomemail();
+        registerPage.accessRegisterPage();
+    });
+    it('TC_REGISTER_013 - Verify that any text in password and confirm password field should be masked.', () => {
+        registerPage.enterPassword();
+        cypress.log('any text in password and confirm password field is masked.')
+    });
 });

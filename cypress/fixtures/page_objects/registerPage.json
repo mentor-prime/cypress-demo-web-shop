@@ -1,3 +1,16 @@
 {
-  "a": true
+  "checkbox_male": "#gender-male",
+  "checkbox_female": "#gender-female",
+  "textbox_firstname": "#FirstName",
+  "textbox_lastname": "#LastName",
+  "textbox_email": "#Email",
+  "textbox_password": "#Password",
+  "textbox_confirm_password": "#ConfirmPassword",
+  "registration_success_message": ".result",
+  "icon_logout": ".ico-logout",
+  "empty_first_name_error": "span[for='FirstName']",
+  "empty_last_name_error": "span[for='LastName']",
+  "empty_email_error": "span[for='Email']",
+  "empty_password_error": "span[for='Password']",
+  "empty_confirm_password_error": "span[for='ConfirmPassword']"
 }
