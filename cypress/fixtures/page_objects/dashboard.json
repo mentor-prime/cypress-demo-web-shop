@@ -11,5 +11,7 @@
   "sender_name":"#giftcard_2_SenderName",
   "sender_email":"#giftcard_2_SenderEmail",
   "shopping_cart_num":"#topcartlink > .ico-cart",
-  "cart_quantity":".cart-qty"
+  "cart_quantity":".cart-qty",
+  "add_to_wishlist":"#add-to-wishlist-button-2",
+  "wishlist_quantity":".wishlist-qty"
 }

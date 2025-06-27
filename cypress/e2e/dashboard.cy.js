@@ -31,6 +31,16 @@ describe("test", () => {
     it('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', () => {
         loginPage.accessApplication();
         dashboardPage.itemAddToCart();
+        dashboardPage.clickAddToCartbutton();
         dashboardPage.itemQuantity();
+    });
+
+    it.only('TC_DASHBOARD_004 - verify the count displayed on wishlist ', () => {
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        dashboardPage.itemAddToCart();
+        dashboardPage.addToWishListbutton();
+        dashboardPage.wishListQuantity();
+
     });
 });

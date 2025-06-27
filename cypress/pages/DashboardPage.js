@@ -36,13 +36,17 @@ class DashboardPage {
         cy.get(DashboardObjects.add_to_cart_item).click();
         cy.get(DashboardObjects.recipent_name).type(dashboard.firstName);
         cy.get(DashboardObjects.recipent_email).type(dashboard.email);
-        cy.get(DashboardObjects.sender_name).type(dashboard.lastName);
-        cy.get(DashboardObjects.sender_email).type(dashboard.email);
+        cy.get(DashboardObjects.sender_name).clear().type(dashboard.lastName);
+        cy.get(DashboardObjects.sender_email).clear().type(dashboard.email);
+
+    }
+
+    static clickAddToCartbutton() {
         cy.get(DashboardObjects.add_to_cart_button).click();
     }
 
     static itemQuantity() {
-        cy.get(DashboardObjects.cart_quantity, { timeout: 3000 }) 
+        cy.get(DashboardObjects.cart_quantity, { timeout: 3000 })
             .should('not.have.text', '(0)')
             .then(($qty) => {
                 const count = parseInt($qty.text().replace(/[()]/g, ''));
@@ -50,6 +54,19 @@ class DashboardPage {
                 expect(count).to.be.greaterThan(0);
             });
 
+    }
+
+    static addToWishListbutton() {
+        cy.get(DashboardObjects.add_to_wishlist).click();
+    }
+
+    static wishListQuantity() {
+        cy.get(DashboardObjects.wishlist_quantity, { timeout: 5000 })
+            .should('not.have.text', '(0)')
+            .then(($el) => {
+                const count = parseInt($el.text().replace(/[()]/g, ''));
+                cy.log(`Wishlist Items: ${count}`);
+            });
     }
 }
 export default DashboardPage;
