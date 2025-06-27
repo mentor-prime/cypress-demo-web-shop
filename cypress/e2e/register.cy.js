@@ -15,7 +15,7 @@ import register from '../../cypress/fixtures/test_data/register.json';
 describe("test", () => {
     let email;
     beforeEach(() => {
-         email = registerPage.generateRandomemail();
+        email = registerPage.generateRandomemail();
         registerPage.accessRegisterPage();
     });
 

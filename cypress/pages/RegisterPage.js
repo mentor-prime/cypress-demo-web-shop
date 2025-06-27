@@ -46,9 +46,6 @@ class RegisterPage {
         cy.get(RegisterPageObjects.registration_success_message).should('contain', 'Your registration completed');
         cy.get(RegisterPageObjects.icon_logout).should('be.visible');
     }
-
-
-
     static emptyFirstNameError() {
         cy.get(RegisterPageObjects.empty_first_name_error).should('have.text', 'First name is required.');
     }
@@ -67,7 +64,7 @@ class RegisterPage {
     static passwordMismatchError() {
         cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'The password and confirmation password do not match.');
     }
-     static generateRandomemail() {
+    static generateRandomemail() {
         const timestamp = Date.now();
         return `test_${timestamp}@gmail.com`;
     }
