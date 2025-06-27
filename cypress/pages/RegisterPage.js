@@ -46,7 +46,7 @@ class RegisterPage {
         cy.get(RegisterPageObjects.registration_success_message).should('contain', 'Your registration completed');
         cy.get(RegisterPageObjects.icon_logout).should('be.visible');
     }
-     static generateRandomemail() {
+    static generateRandomemail() {
         const timestamp = Date.now();
         return `test_${timestamp}@gmail.com`;
     }
