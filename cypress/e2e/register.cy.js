@@ -58,4 +58,7 @@ describe.only("test", () => {
         registerPage.clickRegisterButton();
         registerPage.invalidEmailError();
     })
+     it('TC_REGISTER_011 - Verify that the fields are editable/clickable along with their respective title fields.', () => {
+        registerPage.enabledfields();
+    })
 });
