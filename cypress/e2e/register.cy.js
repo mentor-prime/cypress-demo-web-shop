@@ -19,7 +19,6 @@ describe.only("test", () => {
         email = registerPage.generateRandomemail();
         registerPage.accessRegisterPage();
     });
-
     it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
         registerPage.genderMale();
         registerPage.enterFirstName(register.firstName);
@@ -38,7 +37,6 @@ describe.only("test", () => {
         registerPage.emptyEmailError();
         registerPage.emptyPasswordError();
         registerPage.emptyConfirmPasswordError();
-
     })
     it('TC_REGISTER_003 - Verify that registration fails if passwords do not match.', () => {
         registerPage.genderMale();
@@ -49,7 +47,6 @@ describe.only("test", () => {
         registerPage.enterConfirmPassword('Test4321');
         registerPage.clickRegisterButton();
         registerPage.passwordMismatchError();
-
     })
     it('TC_REGISTER_004 - Verify that registration fails if the email format is invalid.', () => {
         registerPage.genderMale();
