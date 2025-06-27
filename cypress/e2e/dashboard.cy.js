@@ -28,7 +28,7 @@ describe("test", () => {
         dashboardPage.clickOnLogoutButton();
     });
 
-    it.only('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', () => {
+    it('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', () => {
         loginPage.accessApplication();
         dashboardPage.itemAddToCart();
         dashboardPage.clickAddToCartbutton();
