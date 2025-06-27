@@ -20,6 +20,6 @@ describe("Demo Web Shop Register Tests", () => {
     });
     it('TC_REGISTER_013 - Verify that any text in password and confirm password field should be masked.', () => {
         registerPage.enterPassword();
-        cypress.log('any text in password and confirm password field is masked.');
+        cy.log('Text in password and confirm password field is masked.');
     });
 });
