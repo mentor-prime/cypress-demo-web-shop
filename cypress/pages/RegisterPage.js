@@ -64,6 +64,10 @@ class RegisterPage {
     static emptyConfirmPasswordError() {
         cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'Password is required.');
     }
+    static generateRandomemail() {
+        const timestamp = Date.now();
+        return `test_${timestamp}@gmail.com`;
+    }
 }
 
 export default RegisterPage;

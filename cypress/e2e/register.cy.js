@@ -11,22 +11,22 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import register from '../../cypress/fixtures/test_data/register.json';
 
 describe("test", () => {
     let email;
     beforeEach(() => {
-        const timestamp = Date.now();
-        email = `test_${timestamp}@gmail.com`;
+        email = registerPage.generateRandomemail();
         registerPage.accessRegisterPage();
     });
 
     it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
         registerPage.genderMale();
-        registerPage.enterFirstName('test');
-        registerPage.enterLastName('qa');
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
         registerPage.enterEmail(email);
-        registerPage.enterPassword('Test1234');
-        registerPage.enterConfirmPassword('Test1234');
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegisterButton();
         registerPage.verifyRegistrationSuccess();
     });
