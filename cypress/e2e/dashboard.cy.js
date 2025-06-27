@@ -44,7 +44,7 @@ describe("test", () => {
         dashboardPage.wishListQuantity();
     });
 
-    it.only('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
+    it('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
         dashboardPage.categorySectionVisible();
         dashboardPage.clickBooks();
         dashboardPage.clickComputers();
