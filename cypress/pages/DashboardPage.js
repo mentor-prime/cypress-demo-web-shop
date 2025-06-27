@@ -14,5 +14,16 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class DashboardPage {
 
+    static enterEmail(Email) {
+        cy.get(DashboardObjects.enterEmail).click().type(Email);
+    }
+
+    static enterPassword(Password) {
+        cy.get(DashboardObjects.enterPassword).click().type(Password);
+    }
+
+    static clickOnLoginButton() {
+        cy.get(DashboardObjects.button_login).click();
+    }
 }
 export default DashboardPage;
