@@ -8,6 +8,7 @@ import PDPObjects from '../fixtures/page_objects/pdp.json';
 import PLPObjects from '../fixtures/page_objects/plp.json';
 import RegisterPageObjects from '../fixtures/page_objects/registerPage.json';
 import registerData from '../../cypress/fixtures/test_data/register.json';
+import userData from '../../cypress/fixtures/test_data/users.json';
 import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
@@ -22,6 +23,11 @@ class RegisterPage {
     static generateRandomemail() {
         const timestamp = Date.now();
         return `test_${timestamp}@gmail.com`;
+    }
+
+     static enterNames(){
+        cy.get(RegisterPageObjects.textbox_firstname).type(registerData.first_name);
+        cy.get(RegisterPageObjects.textbox_lastname).type(registerData.last_name);
     }
 
     static enterPassword() {
@@ -50,6 +56,14 @@ class RegisterPage {
         cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
         cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.unmatch_password);
         cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'The password and confirmation password do not match.');
+    }
+
+    static AlreadyRegisteredEmail() {
+        cy.get(RegisterPageObjects.textbox_email).type(userData.username);
+    }
+
+    static emailAreadyExistErrorMessage() {
+        cy.get(RegisterPageObjects.email_already_exist_error_message).should("have.text", "The specified email already exists");
     }
 }
 
