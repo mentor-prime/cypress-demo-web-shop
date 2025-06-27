@@ -11,7 +11,15 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
-
 describe("test", () => {
-
+    beforeEach('', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+    })
+    it("TC_DASHBOARD_001 - Verify that user information is correctly showed", () => {
+        dashboardPage.clickEmailIcon();
+        dashboardPage.userinfovisibilityverification();
+    })
 });

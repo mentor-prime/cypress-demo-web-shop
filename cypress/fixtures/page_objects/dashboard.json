@@ -1,3 +1,7 @@
 {
-  "a": true
+  "a": true,
+  "firstname": "#FirstName",
+  "lastname": "#LastName",
+  "email": "#Email",
+  "emailIcon": "div[class='header-links'] a[class='account']"
 }

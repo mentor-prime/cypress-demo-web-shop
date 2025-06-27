@@ -11,7 +11,6 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
-
 it('Demo Web Shop Login Tests', () => {
     loginPage.accessApplication();
     loginPage.accessLoginPage();
