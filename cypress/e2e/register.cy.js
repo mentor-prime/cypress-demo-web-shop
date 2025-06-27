@@ -72,4 +72,14 @@ describe.only("test", () => {
         registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegisterButton();
     });
+    it('TC_REGISTER_018 - Verify signup with mismatched passwords', () => {
+        registerPage.genderMale();
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
+        registerPage.enterEmail(email);
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword('Test4321');
+        registerPage.clickRegisterButton();
+        registerPage.passwordMismatchError();
+    });
 });
