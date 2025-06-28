@@ -30,5 +30,17 @@ class DashboardPage {
         cy.get(DashboardObjects.messageID).should('have.text', "Thank you for signing up! A verification email has been sent. We appreciate your interest.")
         cy.log("confirmation email has been sent but not recieved so passing it because the testcase was just to check the working of newsletter")
     }
+    static recentlyviewedrpoductsverfification() {
+        cy.get(DashboardObjects.categoryBooks).click()
+        cy.get(DashboardObjects.bookName).click()
+        //computers 
+        cy.get(DashboardObjects.categoryComputers).click();
+        //notebook
+        cy.get(DashboardObjects.noteBook).click()
+        cy.get(DashboardObjects.firstnotebook).click()
+        cy.get(DashboardObjects.demoTricentisLogo).click();
+        cy.get(DashboardObjects.firstRecentlyViewedProduct).should('have.text', "14.1-inch Laptop")
+        cy.get(DashboardObjects.secondRecentlyViewedProduct).should('have.text', "Computing and Internet")
+    }
 }
 export default DashboardPage;

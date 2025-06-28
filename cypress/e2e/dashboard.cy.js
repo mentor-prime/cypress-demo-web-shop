@@ -26,4 +26,7 @@ describe("test", () => {
         dashboardPage.verifyNewsletterSubscription()
         dashboardPage.newsletterverification()
     })
+    it('TC_DASHBOARD_007 - Verify user is able to view to view recent products they navugated to', () => {
+        dashboardPage.recentlyviewedrpoductsverfification()
+    })
 });

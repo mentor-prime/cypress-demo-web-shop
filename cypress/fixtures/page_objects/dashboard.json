@@ -4,7 +4,15 @@
   "lastname": "#LastName",
   "email": "#Email",
   "emailIcon": "div[class='header-links'] a[class='account']",
-  "newsletter":"#newsletter-email",
-  "newsLetterSubscribeButton":"#newsletter-subscribe-button",
-  "messageID":"#newsletter-result-block"
+  "newsletter": "#newsletter-email",
+  "newsLetterSubscribeButton": "#newsletter-subscribe-button",
+  "messageID": "#newsletter-result-block",
+  "categoryBooks": ".top-menu > :nth-child(1) > a",
+  "bookName": ":nth-child(1) > .product-item > .picture > a > img",
+  "categoryComputers": ".top-menu > :nth-child(2) > [href='/computers']",
+  "noteBook": ":nth-child(2) > .sub-category-item > .picture > a > img",
+  "firstnotebook": ".picture > a > img",
+  "demoTricentisLogo": ".header-logo > a > img",
+  "firstRecentlyViewedProduct": ":nth-child(1) > .product-name",
+  "secondRecentlyViewedProduct": ":nth-child(2) > .product-name"
 }
