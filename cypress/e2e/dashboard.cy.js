@@ -23,10 +23,11 @@ describe("test", () => {
         dashboardPage.userinfovisibilityverification();
     })
     it('TC_DASHBOARD_006 - Check the functionality of subscribing to the newsletter.', () => {
-        dashboardPage.verifyNewsletterSubscription()
-        dashboardPage.newsletterverification()
+        dashboardPage.verifyNewsletterSubscription();
+        dashboardPage.newsletterverification();
     })
     it('TC_DASHBOARD_007 - Verify user is able to view to view recent products they navugated to', () => {
-        dashboardPage.recentlyviewedrpoductsverfification()
+        dashboardPage.visitingProducts();
+        dashboardPage.recentlyviewedrpoductsverfification();
     })
 });
