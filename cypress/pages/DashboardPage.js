@@ -22,5 +22,13 @@ class DashboardPage {
         cy.get(DashboardObjects.lastname).should('have.value', "Test");
         cy.get(DashboardObjects.email).should("have.value", "Test45@gmail.com");
     }
+    static verifyNewsletterSubscription() {
+        cy.get(DashboardObjects.newsletter).type(usersData.username)
+        cy.get(DashboardObjects.newsLetterSubscribeButton).click()
+    }
+    static newsletterverification() {
+        cy.get(DashboardObjects.messageID).should('have.text', "Thank you for signing up! A verification email has been sent. We appreciate your interest.")
+        cy.log("confirmation email has been sent but not recieved so passing it because the testcase was just to check the working of newsletter")
+    }
 }
 export default DashboardPage;

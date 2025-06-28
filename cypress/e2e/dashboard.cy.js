@@ -22,4 +22,8 @@ describe("test", () => {
         dashboardPage.clickEmailIcon();
         dashboardPage.userinfovisibilityverification();
     })
+    it('TC_DASHBOARD_006 - Check the functionality of subscribing to the newsletter.', () => {
+        dashboardPage.verifyNewsletterSubscription()
+        dashboardPage.newsletterverification()
+    })
 });

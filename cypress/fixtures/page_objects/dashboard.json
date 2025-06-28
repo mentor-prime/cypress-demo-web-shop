@@ -3,5 +3,8 @@
   "firstname": "#FirstName",
   "lastname": "#LastName",
   "email": "#Email",
-  "emailIcon": "div[class='header-links'] a[class='account']"
+  "emailIcon": "div[class='header-links'] a[class='account']",
+  "newsletter":"#newsletter-email",
+  "newsLetterSubscribeButton":"#newsletter-subscribe-button",
+  "messageID":"#newsletter-result-block"
 }
