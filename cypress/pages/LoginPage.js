@@ -86,6 +86,31 @@ class LoginPage {
     static emptyEmailFieldMessage(){
         cy.get(LoginObjects.invalidemail_recovery).should('contain' , "Enter your email")
     }
-}
 
-export default LoginPage;
+    static emptyPasswordFieldError() {
+        cy.get(LoginObjects.empty_password_error_message).should('be.visible');
+    }
+
+    static enterLoginDetails() {
+        cy.get(LoginObjects.textbox_username).type(usersData.username);
+        cy.get(LoginObjects.textbox_password).type(usersData.password);
+    }
+
+    static rememberMeCheckBox() {
+        cy.get(LoginObjects.remember_me).click();
+    }
+
+    static clickOnLogoutButton() {
+        cy.get(LoginObjects.button_logout).click();
+    }
+
+    static invalidLoginCredentials() {
+        cy.get(LoginObjects.textbox_username).type(usersData.invalid_username);
+        cy.get(LoginObjects.textbox_password).type(usersData.invalid_password);
+    }
+
+    static invalidEmailErrorMessage() {
+        cy.get(LoginObjects.invalid_email_error_message).should('be.visible');
+    }
+
+} export default LoginPage;
