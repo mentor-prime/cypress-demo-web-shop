@@ -54,4 +54,10 @@ describe("test", () => {
         dashboardPage.clickJewelry();
         dashboardPage.clickGiftCards();
     });
+
+    it('TC_DASHBOARD_012 - Verify if the website logo is clearly visible on the dashboard',()=>{
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        dashboardPage.verifyLogoVisible();
+    });
 });

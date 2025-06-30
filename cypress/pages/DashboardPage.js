@@ -102,5 +102,9 @@ class DashboardPage {
         cy.get(DashboardObjects.gift_cards).click();
         cy.get('h1').should('contain.text', "Gift Cards");
     }
+
+    static verifyLogoVisible(){
+        cy.get(DashboardObjects.header_logo).should('be.visible');
+    }
 }
 export default DashboardPage;
