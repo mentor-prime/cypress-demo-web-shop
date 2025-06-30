@@ -13,6 +13,9 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class SearchPage {
+    static verifySearchVisible() {
+        cy.get(SearchPageObjects.searchbar).should('be.visible')
+    }
 
     static searched_Product(textObject) {
         cy.get(SearchPageObjects.search_textbox).type(textObject);
@@ -34,6 +37,7 @@ class SearchPage {
     static warningMessageonSearchBox(){
         cy.get(SearchPageObjects.warning_message).should('contain.text' , 'Search term minimum length is 3 characters');
     }
+  
     static clickSearchTextBox() {
         cy.get(SearchPageObjects.search_textbox).click();
     }

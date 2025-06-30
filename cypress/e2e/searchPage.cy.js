@@ -18,6 +18,11 @@ describe("Demo Web Shop Search Tests", () => {
     beforeEach('', () => {
         loginPage.accessApplication()
     });
+  
+    it('TC_SEARCH_001 - Verify that the search bar is displayed on the homepage.', () => {
+        loginPage.accessApplication();
+        searchPage.verifySearchVisible()
+    })
 
     it('TC_SEARCH_002 - Check input functionality in the search bar.', () => {
         searchPage.typeInSearchTextBox(users.text);

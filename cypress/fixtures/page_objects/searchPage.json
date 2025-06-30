@@ -1,5 +1,6 @@
 {
   "a": true,
+  "searchbar":"#small-searchterms"
   "search_textbox": ".search-box-text.ui-autocomplete-input",
   "search_button": ".button-1.search-box-button",
   "searched_products": ".search-text",
