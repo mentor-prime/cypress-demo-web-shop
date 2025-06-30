@@ -79,6 +79,31 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.invalidEmailErrorMessage();
     });
 
+    it("TC_LOGIN_009 - verify whether the forget password button is clickable", () => {
+        loginPage.clickForgetPasswordLink();
+        loginPage.verifyForgetPasswordPage();
+    });
+    it("TC_LOGIN_010 - verify whether the user can login with empty fields", () => {
+        loginPage.emptyfields();
+        loginPage.clickOnLoginButton();
+        loginPage.emptyfieldserror();
+    });
+
+    it("TC_LOGIN_011 - verify whether the user can login with insensitive email", () => {
+        loginPage.insensitveemail();
+        //entering the password iin password field
+        loginPage.enterpassword();
+        loginPage.clickOnLoginButton();
+        loginPage.insensitiveemailsuccess();
+    });
+
+    it("TC_LOGIN_012 - Verify the Login Page works on diffrenet browser(chrome, Microsoft edge, Firefox)", () => {
+        loginPage.enterCredentials();
+        loginPage.enterpassword();
+        loginPage.clickOnLoginButton();
+        loginPage.crossbrowserlogiin();
+    });
+
     it('TC_LOGIN_013 - Validate Forget Password with unregistered Email.', ()=>{
         const email = loginPage.generateRandomEmail();
         loginPage.accessApplication();

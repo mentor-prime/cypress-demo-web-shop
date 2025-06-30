@@ -25,7 +25,9 @@ class LoginPage {
     static enterCredentials() {
         cy.get(LoginObjects.textbox_username).type(usersData.username);
     }
-
+    static enterpassword() {
+        cy.get(LoginObjects.textbox_password).clear().type(usersData.password);
+    }
     static verifyUserLoggedIn() {
         cy.get(LoginObjects.textbox_password).type(usersData.password);
     }
@@ -48,6 +50,37 @@ class LoginPage {
 
     static errorMessageInvalidPass() {
         cy.get(LoginObjects.pass_errormsg_login).should('be.visible');
+    }
+
+    static clickForgetPasswordLink() {
+        cy.get(LoginObjects.button_forgetpassword).should('be.visible').click();
+    }
+
+    static verifyForgetPasswordPage() {
+        cy.get(LoginObjects.password_recovery_msg).should('be.visible').and('have.text', 'Password recovery');
+    }
+
+    static emptyfields() {
+        cy.get(LoginObjects.textbox_username).click();
+        cy.get(LoginObjects.textbox_password).click();
+    }
+
+    static emptyfieldserror() {
+        cy.get(LoginObjects.error_message).should('contain.text', 'Login was unsuccessful. Please correct the errors and try again.');
+    }
+
+    static insensitveemail() {
+        cy.get(LoginObjects.textbox_username).clear().type(usersData.username.toUpperCase());
+    }
+
+    static insensitiveemailsuccess() {
+        cy.url().should('be.equal', Cypress.config().baseUrl);
+        cy.get(LoginObjects.icon_logout).should('be.visible');
+    }
+
+    static crossbrowserlogiin() {
+        cy.url().should('be.equal', Cypress.config().baseUrl);
+        cy.get(LoginObjects.icon_logout).should('be.visible');
     }
 
     static errorMessageInvalidEmpty() {
@@ -113,4 +146,6 @@ class LoginPage {
         cy.get(LoginObjects.invalid_email_error_message).should('be.visible');
     }
 
-} export default LoginPage;
+}
+export default LoginPage;
+
