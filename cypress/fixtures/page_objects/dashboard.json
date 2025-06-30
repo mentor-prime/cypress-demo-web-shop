@@ -22,7 +22,7 @@
   "digital_downloads": ".list > :nth-child(5) > a",
   "jewelry": ".list > :nth-child(6) > a",
   "gift_cards": ".list > :nth-child(7) > a",
-  "header_logo":".header-logo > a > img",
-  "banner_ad":"[href=\"https://www.tricentis.com/speed/\"]",
-  "shopping_cart_message":".content"
+  "website_header_logo": ".header-logo > a > img",
+  "banner_ad": "[href=\"https://www.tricentis.com/speed/\"]",
+  "shopping_cart_message": ".content"
 }

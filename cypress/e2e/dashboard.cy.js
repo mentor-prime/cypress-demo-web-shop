@@ -57,7 +57,7 @@ describe("test", () => {
     it('TC_DASHBOARD_012 - Verify if the website logo is clearly visible on the dashboard', () => {
         loginPage.enterLoginDetails();
         loginPage.clickOnLoginButton();
-        dashboardPage.verifyLogoVisible();
+        dashboardPage.verifywebLogoVisible();
     });
 
     it('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown', () => {
@@ -72,5 +72,12 @@ describe("test", () => {
         dashboardPage.itemAddToCart();
         dashboardPage.clickAddToCartbutton();
         dashboardPage.productAddedToCartMessage();
+    });
+
+    it('TC_DASHBOARD_015 - Verify website logo and Title is visible and Clickable.',()=>{
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        dashboardPage.verifywebLogoVisible();
+        dashboardPage.verifywebLogoVisibleClickable();
     });
 });

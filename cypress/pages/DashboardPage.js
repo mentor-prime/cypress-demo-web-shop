@@ -103,8 +103,8 @@ class DashboardPage {
         cy.get('h1').should('contain.text', "Gift Cards");
     }
 
-    static verifyLogoVisible() {
-        cy.get(DashboardObjects.header_logo).should('be.visible');
+    static verifywebLogoVisible() {
+        cy.get(DashboardObjects.website_header_logo).should('be.visible');
         cy.log("HeaderLogo is Visible");
     }
 
@@ -113,9 +113,13 @@ class DashboardPage {
         cy.log("The Banner Ad Is shown");
     }
 
-    static productAddedToCartMessage(){
+    static productAddedToCartMessage() {
         cy.get(DashboardObjects.shopping_cart_message).should('be.visible');
         cy.log("The product has been added to your shopping cart");
+    }
+
+    static verifywebLogoVisibleClickable() {
+        cy.get(DashboardObjects.website_header_logo).click();
     }
 }
 export default DashboardPage;
