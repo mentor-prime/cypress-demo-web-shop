@@ -38,6 +38,10 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_010 - Verify System should handle special characters gracefully.', () => {
         searchPage.searched_Product('Lapt@p#123');
         searchPage.search_ProductErrorMessage();
-        cy.log('System handle special characters gracefully.')
+        cy.log('System handle special characters gracefully.');
+    });
+
+    it('TC_SEARCH_011 - Verify System should return valid results for product numbers.', () => {
+        searchPage.searched_Product('14.1');
     });
 });
