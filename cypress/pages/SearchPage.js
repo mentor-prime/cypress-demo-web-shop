@@ -26,8 +26,13 @@ class SearchPage {
         cy.get(SearchPageObjects.search_button).click();
     }
 
-    static verifySearchResult(){
+    static verifySearchResult() {
         cy.get(SearchPageObjects.searched_product_keyword).should('have.value', 'Smartphone');
+    }
+
+    static searchUsingEnter() {
+        cy.get(SearchPageObjects.search_textbox).type('{enter}');
+        cy.log('ENTER IS PRESSED');
     }
 }
 

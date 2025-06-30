@@ -25,11 +25,16 @@ describe("test", () => {
         cy.log("User should is able to enter text in the search bar ! ");
     });
 
-    it('TC_SEARCH_003 - Clicking the search icon should initiate the search.',()=>{
+    it('TC_SEARCH_003 - Clicking the search icon should initiate the search.', () => {
         searchPage.typeInSearchTextBox("Smartphone");
         searchPage.clickSearchButton();
         searchPage.verifySearchResult();
         cy.log("User should is able to enter text in the search bar ! ");
+    });
+
+    it('TC_SEARCH_004 - Users should be able to press Enter to search.',()=>{
+        searchPage.typeInSearchTextBox("Mouse");
+        searchPage.searchUsingEnter();
     });
 
 });
