@@ -13,31 +13,26 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
 
-describe("test", () => {
-    let email;
-    let password;
-
+describe("Demo Web Shop Dashboard Tests", () => {
     beforeEach(() => {
         loginPage.accessLoginPage();
-    })
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        dashboardPage.DashboardVisit(); // You may replace this with cy.visit('/') if not defined
+    });
 
     it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
-        dashboardPage.enterEmail(email);
-        dashboardPage.enterPassword(password);
-        dashboardPage.clickOnLoginButton();
         dashboardPage.clickOnLogoutButton();
     });
 
     it('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', () => {
-        loginPage.accessApplication();
         dashboardPage.itemAddToCart();
         dashboardPage.clickAddToCartbutton();
         dashboardPage.itemQuantity();
     });
 
-    it('TC_DASHBOARD_004 - verify the count displayed on wishlist ', () => {
-        loginPage.enterLoginDetails();
-        loginPage.clickOnLoginButton();
+    it('TC_DASHBOARD_004 - Verify the count displayed on wishlist.', () => {
         dashboardPage.itemAddToCart();
         dashboardPage.addToWishListbutton();
         dashboardPage.wishListQuantity();
@@ -54,29 +49,21 @@ describe("test", () => {
         dashboardPage.clickGiftCards();
     });
 
-    it('TC_DASHBOARD_012 - Verify if the website logo is clearly visible on the dashboard', () => {
-        loginPage.enterLoginDetails();
-        loginPage.clickOnLoginButton();
+    it('TC_DASHBOARD_012 - Verify if the website logo is clearly visible on the dashboard.', () => {
         dashboardPage.verifywebLogoVisible();
     });
 
-    it('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown', () => {
-        loginPage.enterLoginDetails();
-        loginPage.clickOnLoginButton();
+    it('TC_DASHBOARD_013 - Validate if homepage banner (Tricentis ad) is shown.', () => {
         dashboardPage.verifyBannerAdVisible();
     });
 
-    it('TC_DASHBOARD_014 - Check Add to Cart functionality for featured product', () => {
-        loginPage.enterLoginDetails();
-        loginPage.clickOnLoginButton();
+    it('TC_DASHBOARD_014 - Check Add to Cart functionality for featured product.', () => {
         dashboardPage.itemAddToCart();
         dashboardPage.clickAddToCartbutton();
         dashboardPage.productAddedToCartMessage();
     });
 
-    it('TC_DASHBOARD_015 - Verify website logo and Title is visible and Clickable.',()=>{
-        loginPage.enterLoginDetails();
-        loginPage.clickOnLoginButton();
+    it('TC_DASHBOARD_015 - Verify website logo and Title is visible and clickable.', () => {
         dashboardPage.verifywebLogoVisible();
         dashboardPage.verifywebLogoVisibleClickable();
     });

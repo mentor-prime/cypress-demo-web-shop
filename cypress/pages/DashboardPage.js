@@ -15,6 +15,9 @@ import dashboard from "../fixtures/test_data/dashboard.json";
 
 class DashboardPage {
 
+    static DashboardVisit() {
+        cy.visit('/');
+    }
 
     static enterEmail(email) {
         cy.get(DashboardObjects.login_email).click().type(dashboard.email);
