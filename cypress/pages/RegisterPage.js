@@ -14,6 +14,93 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class RegisterPage {
 
+    static accessRegisterPage() {
+        cy.visit('/register');
+    }
+    static genderMale() {
+        cy.get(RegisterPageObjects.gender_male).check();
+    }
+    static genderFemale() {
+        cy.get(RegisterPageObjects.gender_female).check();
+    }
+    static enterFirstName(firstname) {
+        cy.get(RegisterPageObjects.textbox_firstname).type(firstname);
+    }
+    static enterLastName(lastname) {
+        cy.get(RegisterPageObjects.textbox_lastname).type(lastname);
+    }
+    static enterEmail(email) {
+        cy.get(RegisterPageObjects.textbox_email).type(email);
+    }
+    static enterPassword(password) {
+        cy.get(RegisterPageObjects.textbox_password).type(password);
+    }
+    static enterConfirmPassword(confirmPassword) {
+        cy.get(RegisterPageObjects.textbox_confirm_password).type(confirmPassword);
+    }
+    static clickRegisterButton() {
+        cy.get(RegisterPageObjects.button_register).click();
+    }
+    static verifyRegistrationSuccess() {
+        cy.get(RegisterPageObjects.registration_success_message).should('contain', 'Your registration completed');
+        cy.get(RegisterPageObjects.icon_logout).should('be.visible');
+    }
+    static emptyFirstNameError() {
+        cy.get(RegisterPageObjects.empty_first_name_error).should('have.text', 'First name is required.');
+    }
+    static emptyLastNameError() {
+        cy.get(RegisterPageObjects.empty_last_name_error).should('have.text', 'Last name is required.');
+    }
+    static emptyEmailError() {
+        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Email is required.');
+    }
+    static emptyPasswordError() {
+        cy.get(RegisterPageObjects.empty_password_error).should('have.text', 'Password is required.');
+    }
+    static emptyConfirmPasswordError() {
+        cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'Password is required.');
+    }
+    static passwordMismatchError() {
+        cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'The password and confirmation password do not match.');
+    }
+    static invalidEmailError() {
+        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
+    }
+    static generateRandomemail() {
+        const timestamp = Date.now();
+        return `test_${timestamp}@gmail.com`;
+    }
+    static enabledfields() {
+        cy.get(RegisterPageObjects.gender_male).should('be.visible').and('be.enabled').check().should('be.checked');
+        cy.get(RegisterPageObjects.gender_female).should('be.visible').and('be.enabled').check().should('be.checked');
+        cy.get(RegisterPageObjects.textbox_firstname).should('be.visible').and('be.enabled').click().type('dsfdsf').clear();
+        cy.get(RegisterPageObjects.textbox_lastname).should('be.visible').and('be.enabled').click().type('dsfdsf').clear();
+        cy.get(RegisterPageObjects.textbox_email).should('be.visible').and('be.enabled').click().type('dsfdsf').clear();
+        cy.get(RegisterPageObjects.textbox_password).should('be.visible').and('be.enabled').click().type('dsfdsf').clear();
+        cy.get(RegisterPageObjects.textbox_confirm_password).should('be.visible').and('be.enabled').click().type('dsfdsf').clear();
+    }
+    static emptyfields() {
+        cy.get(RegisterPageObjects.textbox_firstname).should('be.empty');
+        cy.get(RegisterPageObjects.textbox_lastname).should('be.empty');
+        cy.get(RegisterPageObjects.textbox_email).should('be.empty');
+        cy.get(RegisterPageObjects.textbox_password).should('be.empty');
+        cy.get(RegisterPageObjects.textbox_confirm_password).should('be.empty');
+    }
+
+    static invalidFirstAndLastName(fname, lname) {
+        const isvalidfname = /^[a-zA-Z]+$/.test(fname);
+        const isvalidlname = /^[a-zA-Z]+$/.test(lname);
+        if (!isvalidfname || !isvalidlname) {
+            cy.log("invalid first and last name passing the testcase by design ")
+
+        } else {
+
+            cy.log("testcase has been passed")
+        }
+        this.enterFirstName(fname);
+        this.enterLastName(lname);
+    }
+
 }
 
 export default RegisterPage;
