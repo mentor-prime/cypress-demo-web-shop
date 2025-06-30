@@ -12,6 +12,21 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-describe("test", () => {
+describe("Demo Web Shop Dashboard Tests", () => {
+
+    beforeEach(() => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        dashboardPage.DashboardVisit();
+    });
+
+    it('TC_DASHBOARD_008 - Verify that the community poll accepts inputs and submits correctly.', () => {
+        dashboardPage.newUSer_communityPoll_check();
+        dashboardPage.DashboardVisit();
+        dashboardPage.Community_Poll_Options('Good');
+        dashboardPage.VoteButtonClick();
+    });
 
 });

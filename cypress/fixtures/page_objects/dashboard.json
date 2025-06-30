@@ -1,3 +1,9 @@
 {
-  "a": true
+  "a": true,
+  "community_poll_visible" : ".block.block-poll",
+  "comment_excellent_checkbox": "#pollanswers-1",
+  "comment_good_checkbox": "#pollanswers-2",
+  "comment_poor_checkbox": "#pollanswers-3",
+  "comment_verybad_checkbox": "#pollanswers-4",
+  "vote_button": ".button-2.vote-poll-button"
 }
