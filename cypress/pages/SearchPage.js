@@ -13,10 +13,15 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class SearchPage {
-    static searched_Product(textObject){
+
+    static searched_Product(textObject) {
         cy.get(SearchPageObjects.search_textbox).type(textObject);
         cy.get(SearchPageObjects.search_button).click();
-        cy.get(SearchPageObjects.searched_products).should('have.value' , textObject);
+        cy.get(SearchPageObjects.searched_products).should('have.value', textObject);
+    }
+
+    static search_ProductErrorMessage(){
+        cy.get(SearchPageObjects.searched_product_errormessage).should('contain.text' , ' No products were found that matched your criteria.');
     }
 }
 

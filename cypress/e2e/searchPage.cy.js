@@ -21,4 +21,9 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_006 - Verify clicking a search result should navigate to the correct product page.', () => {
         searchPage.searched_Product('laptop');
     });
+
+    it('TC_SEARCH_007 - Verify searching for a non-existent product should return an appropriate message.', () => {
+        searchPage.searched_Product('Xyz');
+        searchPage.search_ProductErrorMessage();
+    });
 });
