@@ -58,5 +58,10 @@ class DashboardPage {
     static featureProduct_visible() {
         cy.get(DashboardObjects.featureproduct_section).should('be.visible');
     }
+
+    static newsletterSubcription() {
+        cy.get(DashboardObjects.newslettersub_button).click();
+        cy.get(DashboardObjects.newsletter_errormessage).should('be.visible');
+    }
 }
 export default DashboardPage;

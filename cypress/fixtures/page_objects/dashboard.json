@@ -11,5 +11,7 @@
   "gift_card_link_2": "a[href='/25-virtual-gift-card']",
   "gift_card_link_3": "a[href='/50-physical-gift-card']",
   "gift_card_link_4": "a[href='/100-physical-gift-card']",
-  "featureproduct_section": ".product-grid.home-page-product-grid"
+  "featureproduct_section": ".product-grid.home-page-product-grid",
+  "newslettersub_button": ".button-1.newsletter-subscribe-button",
+  "newsletter_errormessage": ".newsletter-result-block"
 }

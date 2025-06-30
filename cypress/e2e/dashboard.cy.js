@@ -36,4 +36,8 @@ describe("Demo Web Shop Dashboard Tests", () => {
     it('TC_DASHBOARD_010 - Verify if featured products section is visible.', () => {
         dashboardPage.featureProduct_visible();
     });
+
+    it('TC_DASHBOARD_011 - Verify news letter subscription on empty Box.', () => {
+        dashboardPage.newsletterSubcription();
+    });
 });
