@@ -19,18 +19,6 @@ class DashboardPage {
         cy.visit('/');
     }
 
-    static enterEmail(email) {
-        cy.get(DashboardObjects.login_email).click().type(dashboard.email);
-    }
-
-    static enterPassword(password) {
-        cy.get(DashboardObjects.login_password).click().type(dashboard.password);
-    }
-
-    static clickOnLoginButton() {
-        cy.get(DashboardObjects.button_login).click();
-    }
-
     static clickOnLogoutButton() {
         cy.get(DashboardObjects.button_logout).click();
     }
@@ -41,7 +29,6 @@ class DashboardPage {
         cy.get(DashboardObjects.recipent_email).type(dashboard.email);
         cy.get(DashboardObjects.sender_name).clear().type(dashboard.lastName);
         cy.get(DashboardObjects.sender_email).clear().type(dashboard.email);
-
     }
 
     static clickAddToCartbutton() {
@@ -50,7 +37,8 @@ class DashboardPage {
 
     static itemQuantity() {
         cy.get(DashboardObjects.cart_quantity, { timeout: 5000 })
-            .should('not.have.text', '(0)').then((num) => {
+            .should('not.have.text', '(0)')
+            .then((num) => {
                 cy.log('Items in cart: ' + num.text());
             });
     }
@@ -62,13 +50,12 @@ class DashboardPage {
     static wishListQuantity() {
         cy.get(DashboardObjects.wishlist_quantity).then((wishlistElement) => {
             const quantity = wishlistElement.text();
-            cy.log('quantity', quantity);
+            cy.log('Wishlist quantity: ' + quantity);
         });
     }
 
     static categorySectionVisible() {
         cy.get(DashboardObjects.category_heading).should('contain.text', "Categories");
-
     }
 
     static clickBooks() {
@@ -125,4 +112,6 @@ class DashboardPage {
         cy.get(DashboardObjects.website_header_logo).click();
     }
 }
+
 export default DashboardPage;
+
