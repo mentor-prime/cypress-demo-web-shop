@@ -26,4 +26,8 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.searched_Product('Xyz');
         searchPage.search_ProductErrorMessage();
     });
+
+    it('TC_SEARCH_008 - Verify Search results should be case-sensitive..', () => {
+        searchPage.searched_Product('LAPTOP');
+    });
 });
