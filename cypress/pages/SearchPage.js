@@ -28,7 +28,7 @@ class SearchPage {
         cy.get(SearchPageObjects.search_button).click();
         cy.on('window:alert', (text) => {
         expect(text).to.equal('Please enter some search keyword');
-  });
+        });
     }
 }
 
