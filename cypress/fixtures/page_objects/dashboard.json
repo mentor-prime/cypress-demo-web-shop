@@ -10,5 +10,6 @@
   "gift_card_link_1": "a[href='/5-virtual-gift-card']",
   "gift_card_link_2": "a[href='/25-virtual-gift-card']",
   "gift_card_link_3": "a[href='/50-physical-gift-card']",
-  "gift_card_link_4": "a[href='/100-physical-gift-card']"
+  "gift_card_link_4": "a[href='/100-physical-gift-card']",
+  "featureproduct_section": ".product-grid.home-page-product-grid"
 }

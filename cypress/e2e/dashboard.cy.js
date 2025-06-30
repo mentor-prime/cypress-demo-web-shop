@@ -33,4 +33,7 @@ describe("Demo Web Shop Dashboard Tests", () => {
         dashboardPage.giftCardProduct();
     });
 
+    it('TC_DASHBOARD_010 - Verify if featured products section is visible.', () => {
+        dashboardPage.featureProduct_visible();
+    });
 });

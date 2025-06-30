@@ -54,5 +54,9 @@ class DashboardPage {
         cy.get(DashboardObjects.gift_card_link_3).should('contain', '$50 Physical Gift Card');
         cy.get(DashboardObjects.gift_card_link_4).should('contain', '$100 Physical Gift Card');
     }
+
+    static featureProduct_visible() {
+        cy.get(DashboardObjects.featureproduct_section).should('be.visible');
+    }
 }
 export default DashboardPage;
