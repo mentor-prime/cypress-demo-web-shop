@@ -1,9 +1,14 @@
 {
   "a": true,
-  "community_poll_visible" : ".block.block-poll",
+  "community_poll_visible": ".block.block-poll",
   "comment_excellent_checkbox": "#pollanswers-1",
   "comment_good_checkbox": "#pollanswers-2",
   "comment_poor_checkbox": "#pollanswers-3",
   "comment_verybad_checkbox": "#pollanswers-4",
-  "vote_button": ".button-2.vote-poll-button"
+  "vote_button": ".button-2.vote-poll-button",
+  "gift_card_link": ".list > :nth-child(7) > a",
+  "gift_card_link_1": "a[href='/5-virtual-gift-card']",
+  "gift_card_link_2": "a[href='/25-virtual-gift-card']",
+  "gift_card_link_3": "a[href='/50-physical-gift-card']",
+  "gift_card_link_4": "a[href='/100-physical-gift-card']"
 }

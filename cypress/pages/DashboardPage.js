@@ -15,11 +15,11 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class DashboardPage {
 
-    static DashboardVisit(){
+    static DashboardVisit() {
         cy.visit('/');
     }
 
-    static newUSer_communityPoll_check(){
+    static newUSer_communityPoll_check() {
         registerPage.accessRegisterPage();
         registerPage.enterNames();
         const new_email = registerPage.generateRandomemail();
@@ -43,8 +43,16 @@ class DashboardPage {
         }
     }
 
-    static VoteButtonClick(){
+    static VoteButtonClick() {
         cy.get(DashboardObjects.vote_button).click();
+    }
+
+    static giftCardProduct() {
+        cy.get(DashboardObjects.gift_card_link).click();
+        cy.get(DashboardObjects.gift_card_link_1).should('contain', '$5 Virtual Gift Card');
+        cy.get(DashboardObjects.gift_card_link_2).should('contain', '$25 Virtual Gift Card');
+        cy.get(DashboardObjects.gift_card_link_3).should('contain', '$50 Physical Gift Card');
+        cy.get(DashboardObjects.gift_card_link_4).should('contain', '$100 Physical Gift Card');
     }
 }
 export default DashboardPage;

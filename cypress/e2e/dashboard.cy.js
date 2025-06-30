@@ -29,4 +29,8 @@ describe("Demo Web Shop Dashboard Tests", () => {
         dashboardPage.VoteButtonClick();
     });
 
+    it('TC_DASHBOARD_009 - Verify that clicking the Gift Cards category link correctly displays gift card products.', () => {
+        dashboardPage.giftCardProduct();
+    });
+
 });
