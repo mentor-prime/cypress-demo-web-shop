@@ -12,10 +12,78 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-it('Demo Web Shop Login Tests', () => {
-    loginPage.accessApplication();
-    loginPage.accessLoginPage();
-    loginPage.enterCredentials();
-    loginPage.verifyUserLoggedIn();
-});
+describe('Demo Web Shop Login Tests', () => {
+    beforeEach(() => {
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+    });
 
+    it('TC_LOGIN_001 - Verify login with valid credentials', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+    });
+
+    it('TC_LOGIN_002 - Verify that login fails with an incorrect email.', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.enterInValidEmail();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        loginPage.errorMessageInvalidEmail();
+    });
+
+    it('TC_LOGIN_003 - Verify that login fails with an incorrect password.', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.enterInValidPass();
+        loginPage.clickOnLoginButton();
+        loginPage.errorMessageInvalidPass();
+    });
+
+    it('TC_LOGIN_004 - Verify that login fails if the email field is left empty.', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnLoginButton();
+        loginPage.errorMessageInvalidEmpty();
+    });
+
+    it('TC_LOGIN_013 - Validate Forget Password with unregistered Email.', ()=>{
+        const email = loginPage.generateRandomEmail();
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnForgetPasswordLink();
+        loginPage.enterRecoveryPAsswordEmail(email);
+        loginPage.clickRecoveryButton();
+        loginPage.unregisteredEmailError();
+    });
+
+    it('TC_LOGIN_014 - Verify system sends a reset link for a valid registered email.', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnForgetPasswordLink();
+        loginPage.enterCredentials();
+        loginPage.clickRecoveryButton();
+        loginPage.registeredEmailMessage();
+    });
+
+    it('TC_LOGIN_015 - Verify system handles incorrect email format', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnForgetPasswordLink();
+        loginPage.enterInValidEmail();
+        loginPage.clickRecoveryButton();
+        loginPage.InvalidEmailMessage();
+    });
+
+    it('TC_LOGIN_016 - Verify Forgot password without entreing email', ()=>{
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.clickOnForgetPasswordLink();
+        loginPage.clickRecoveryButton();
+        loginPage.emptyEmailFieldMessage();
+    });
+});

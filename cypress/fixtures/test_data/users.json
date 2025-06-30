@@ -1,4 +1,6 @@
 {
     "username": "test45@gmail.com",
-    "password": "123456"
+    "password": "123456",
+    "invalid__username": "test45#gmail.com",
+    "invalid_password": "12345"
 }

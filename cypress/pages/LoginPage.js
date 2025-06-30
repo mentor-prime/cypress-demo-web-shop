@@ -33,6 +33,59 @@ class LoginPage {
     static clickOnLoginButton() {
         cy.get(LoginObjects.button_login).click();
     }
+
+    static enterInValidEmail() {
+        cy.get(LoginObjects.textbox_username).type(usersData.invalid__username);
+    }
+
+    static enterInValidPass() {
+        cy.get(LoginObjects.textbox_password).type(usersData.invalid_password);
+    }
+
+    static errorMessageInvalidEmail() {
+        cy.get(LoginObjects.email_errormsg_login).should('be.visible');
+    }
+
+    static errorMessageInvalidPass() {
+        cy.get(LoginObjects.pass_errormsg_login).should('be.visible');
+    }
+
+    static errorMessageInvalidEmpty() {
+        cy.get(LoginObjects.pass_errormsg_login).should('be.visible');
+    }
+
+    static clickOnForgetPasswordLink() {
+        cy.get(LoginObjects.passwoord_recovery_link).click();
+    }
+
+    static generateRandomEmail() {
+        const randomString = Math.random().toString(36).substring(2, 12); // shorter, still unique
+        return `user_${randomString}@example.com`; // better domain
+    }
+
+    static enterRecoveryPAsswordEmail(email) {
+        cy.get(LoginObjects.passwoord_recovery_textbox).type(email)
+    }
+
+    static clickRecoveryButton(){
+        cy.get(LoginObjects.button_recover).click();
+    }
+
+    static unregisteredEmailError(){
+        cy.get(LoginObjects.errormsg_emailnotfound).should('contain' , "Email not found.")
+    }
+
+    static registeredEmailMessage(){
+        cy.get(LoginObjects.errormsg_emailnotfound).should('contain' , "Email with instructions has been sent to you.")
+    }
+
+    static InvalidEmailMessage(){
+        cy.get(LoginObjects.invalidemail_recovery).should('contain' , "Wrong email")
+    }
+
+    static emptyEmailFieldMessage(){
+        cy.get(LoginObjects.invalidemail_recovery).should('contain' , "Enter your email")
+    }
 }
 
 export default LoginPage;
