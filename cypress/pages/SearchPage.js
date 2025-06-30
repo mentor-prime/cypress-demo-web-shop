@@ -20,8 +20,15 @@ class SearchPage {
         cy.get(SearchPageObjects.searched_products).should('have.value', textObject);
     }
 
-    static search_ProductErrorMessage(){
-        cy.get(SearchPageObjects.searched_product_errormessage).should('contain.text' , ' No products were found that matched your criteria.');
+    static search_ProductErrorMessage() {
+        cy.get(SearchPageObjects.searched_product_errormessage).should('contain.text', ' No products were found that matched your criteria.');
+    }
+
+    static emptySearchField(){
+        cy.get(SearchPageObjects.search_button).click();
+        cy.on('window:alert', (text) => {
+        expect(text).to.equal('Please enter some search keyword');
+  });
     }
 }
 

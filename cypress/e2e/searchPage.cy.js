@@ -44,4 +44,8 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_011 - Verify System should return valid results for product numbers.', () => {
         searchPage.searched_Product('14.1');
     });
+
+    it.only('TC_SEARCH_012 - Verify clicking search without input should not break the system.', () => {
+        searchPage.emptySearchField();
+    });
 });
