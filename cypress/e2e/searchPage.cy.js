@@ -34,4 +34,10 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_009 - Verify Search should return results even with partial keywords.', () => {
         searchPage.searched_Product('lap');
     });
+
+    it('TC_SEARCH_010 - Verify System should handle special characters gracefully.', () => {
+        searchPage.searched_Product('Lapt@p#123');
+        searchPage.search_ProductErrorMessage();
+        cy.log('System handle special characters gracefully.')
+    });
 });
