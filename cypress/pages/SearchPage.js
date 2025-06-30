@@ -14,6 +14,17 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class SearchPage {
 
+    static clickSearchTextBox(){
+        cy.get(SearchPageObjects.search_textbox).click();
+    }
+
+    static typeInSearchTextBox(text){
+        cy.get(SearchPageObjects.search_textbox).type(text);
+    }
+
+    static clickSearchButton(){
+        cy.get(SearchPageObjects.search_button).click();
+    }
 }
 
 export default SearchPage;

@@ -11,7 +11,18 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import users from '../fixtures/test_data/users.json';
 
 describe("test", () => {
+
+    beforeEach('', () => {
+        loginPage.accessApplication()
+    });
+
+    it.only('TC_SEARCH_002 - Users should be able to enter text in the search bar.',()=>{
+        searchPage.typeInSearchTextBox(users.text);
+        searchPage.clickSearchButton();
+        cy.log("User should is able to enter text in the search bar ! ");
+    });
 
 });
