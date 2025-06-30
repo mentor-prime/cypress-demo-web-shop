@@ -1,5 +1,21 @@
 {
   "textbox_username": "#Email",
   "textbox_password": "#Password",
-  "button_login": "form > .buttons > .button-1"
+  "button_login": "form > .buttons > .button-1",
+  "email_errormsg_login": ".field-validation-error",
+  "pass_errormsg_login": ".validation-summary-errors",
+  "passwoord_recovery_link": "a[href='/passwordrecovery']",
+  "passwoord_recovery_textbox": ".email",
+  "button_recover": ".button-1.password-recovery-button",
+  "errormsg_emailnotfound": ".result",
+  "invalidemail_recovery": "span[for='Email']",
+  "empty_password_error_message": ".validation-summary-errors",
+  "remember_me": "#RememberMe",
+  "button_logout": ".ico-logout",
+  "invalid_email_error_message": ".field-validation-error > span",
+  "button_forgetpassword": "a[href='/passwordrecovery']",
+  "password_recovery_msg": "div[class='page-title'] h1",
+  "error_message": ".validation-summary-errors",
+  "icon_logout": ".ico-logout",
+  "login_link":".ico-login"
 }
