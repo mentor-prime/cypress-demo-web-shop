@@ -36,6 +36,10 @@ class LoginPage {
         cy.get(LoginObjects.button_login).click();
     }
 
+    static clickOnLoginPageLink(){
+        cy.get(LoginObjects.login_link).click();
+    }
+
     static enterInValidEmail() {
         cy.get(LoginObjects.textbox_username).type(usersData.invalid__username);
     }
@@ -148,4 +152,3 @@ class LoginPage {
 
 }
 export default LoginPage;
-

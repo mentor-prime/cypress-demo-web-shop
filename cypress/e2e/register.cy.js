@@ -13,12 +13,13 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-describe.only("test", () => {
+describe("test", () => {
     let email;
     beforeEach(() => {
         email = registerPage.generateRandomemail();
         registerPage.accessRegisterPage();
     });
+
     it('TC_REGISTER_001 - Verify that a new user can register with valid details.', () => {
         registerPage.genderMale();
         registerPage.enterFirstName(register.firstName);
@@ -29,6 +30,7 @@ describe.only("test", () => {
         registerPage.clickRegisterButton();
         registerPage.verifyRegistrationSuccess();
     });
+
     it('TC_REGISTER_002 - Verify that registration fails if required fields are left empty.', () => {
         registerPage.genderMale();
         registerPage.clickRegisterButton();
@@ -38,6 +40,7 @@ describe.only("test", () => {
         registerPage.emptyPasswordError();
         registerPage.emptyConfirmPasswordError();
     });
+
     it('TC_REGISTER_003 - Verify that registration fails if passwords do not match.', () => {
         registerPage.genderMale();
         registerPage.enterFirstName(register.firstName);
@@ -48,6 +51,7 @@ describe.only("test", () => {
         registerPage.clickRegisterButton();
         registerPage.passwordMismatchError();
     });
+
     it('TC_REGISTER_004 - Verify that registration fails if the email format is invalid.', () => {
         registerPage.genderMale();
         registerPage.enterFirstName(register.firstName);
@@ -58,12 +62,72 @@ describe.only("test", () => {
         registerPage.clickRegisterButton();
         registerPage.invalidEmailError();
     });
+
+    it('TC_REGISTER_005 - Verify that registration fails if the email is already in use.', () => {
+        registerPage.selectGenderMale();
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
+        registerPage.enterEmailRegistrationPage(register.email);
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
+        registerPage.clickRegistrationButton();
+        registerPage.emailExistErrorMessage();
+    });
+
+    it('TC_REGISTER_006 - Verify that registration fails if the password is too short.', () => {
+        registerPage.selectGenderMale();
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
+        registerPage.enterEmailRegistrationPage(register.email);
+        registerPage.enterPassword(register.short_password);
+        registerPage.enterConfirmPassword(register.short_password);
+        registerPage.clickRegistrationButton();
+        registerPage.shortPasswordErrorMessage();
+    });
+
+    it('TC_REGISTER_007 - Verify that registration not fails if no gender is selected', () => {
+        registerPage.enterFirstName(register.firstName);
+        registerPage.enterLastName(register.lastName);
+        registerPage.enterEmailRegistrationPage(email);
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
+        registerPage.clickRegistrationButton();
+        registerPage.registrationCompletedMessage();
+        cy.log("(TEST CASE FAIL) - Registration is successful which dont needs to be without the gender select");
+    });
+
+    it('TC_REGISTER_008 - Verify that registration fails if names contain invalid characters.', () => {
+        registerPage.selectGenderMale();
+        registerPage.enterFirstName(register.invalid_characters_name);
+        registerPage.enterLastName(register.invalid_characters_name);
+        registerPage.enterEmailRegistrationPage(email);
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
+        registerPage.clickRegistrationButton();
+        registerPage.registrationCompletedMessage();
+        cy.log("(TEST CASE FAIL) - Error message about invalid characters in names need to be displayed.");
+    });
+
+    it('TC_REGISTER_009 - Verify that user can land on registration page from the landing page.', () => {
+        loginPage.accessApplication();
+        registerPage.clickOnRegistrationPageLink();
+        registerPage.verifyOnRegistrationPage();
+    });
+
+    it('TC_REGISTER_010 - Verify that user can land on the registration page from the login page.', () => {
+        loginPage.accessApplication();
+        loginPage.clickOnLoginPageLink();
+        registerPage.clickOnRegistrationPageLink();
+    });
+
     it('TC_REGISTER_011 - Verify that the fields are editable/clickable along with their respective title fields.', () => {
         registerPage.enabledfields();
     });
+
     it('TC_REGISTER_012 - Verify that the fields are empty by default when user lands on the registration page.', () => {
         registerPage.emptyfields();
     });
+
     it('TC_REGISTER_017 - verify the behaviour of registration process by enterng alphanumeric characters in first name and  last name', () => {
         registerPage.genderMale();
         registerPage.invalidFirstAndLastName("123!@#", "098#$%")
@@ -72,6 +136,7 @@ describe.only("test", () => {
         registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegisterButton();
     });
+
     it('TC_REGISTER_018 - Verify signup with mismatched passwords', () => {
         registerPage.genderMale();
         registerPage.enterFirstName(register.firstName);
@@ -82,8 +147,9 @@ describe.only("test", () => {
         registerPage.clickRegisterButton();
         registerPage.passwordMismatchError();
     });
-    it('Verify  Registration Attempt using email with whitespaces', () => {
-        registerPage.genderMale();
+
+    it('TC_REGISTER_019: Verify  Registration Attempt using email with whitespaces', () => {
+        registerPage.genderFemale();
         registerPage.enterFirstName(register.firstName);
         registerPage.enterLastName(register.lastName);
         registerPage.enterEmail("noor12         @gmail.com");

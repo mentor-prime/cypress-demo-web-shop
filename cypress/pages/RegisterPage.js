@@ -13,16 +13,66 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class RegisterPage {
+    static accessRegistrationPage() {
+        cy.visit("/register");
+    }
+
+    // static selectGenderMale() {
+    //     cy.get(RegisterPageObjects.select_gender).click();
+    // }
+
+    // static enterFirstName(firstName) {
+    //     cy.get(RegisterPageObjects.first_name).click().type(firstName);
+    // }
+
+    // static enterLastName(lastName) {
+    //     cy.get(RegisterPageObjects.last_name).click().type(lastName);
+    // }
+
+    static enterEmailRegistrationPage(email) {
+        cy.get(RegisterPageObjects.email).click().type(email);
+    }
+
+    // static enterPassword(password) {
+    //     cy.get(RegisterPageObjects.password).click().type(password);
+    // }
+
+    // static enterConfirmPassword(confirmPassword) {
+    //     cy.get(RegisterPageObjects.confirm_password).click().type(confirmPassword);
+    // }
+
+    static clickRegistrationButton() {
+        cy.get(RegisterPageObjects.register_button).click();
+    }
+
+    static emailExistErrorMessage() {
+        cy.get(RegisterPageObjects.email_already_exist_error_message).and("contain.text", "The specified email already exists");
+    }
+
+    static shortPasswordErrorMessage() {
+        cy.get(RegisterPageObjects.short_password_error_message).and("contain.text", "The password should have at least 6 characters");
+    }
+
+    // static generateRandomemail(email) {
+    //     const timestamp = Date.now();
+    //     return `test_${timestamp}@gmail.com`;
+    // }
 
     static accessRegisterPage() {
         cy.visit('/register');
     }
+
     static genderMale() {
         cy.get(RegisterPageObjects.gender_male).check();
     }
+
     static genderFemale() {
         cy.get(RegisterPageObjects.gender_female).check();
     }
+    static selectGenderMale() {
+        cy.get(RegisterPageObjects.select_gender).click();
+    }
+
     static enterFirstName(firstname) {
         cy.get(RegisterPageObjects.textbox_firstname).type(firstname);
     }
@@ -101,6 +151,17 @@ class RegisterPage {
         this.enterLastName(lname);
     }
 
+    static registrationCompletedMessage() {
+        cy.get(RegisterPageObjects.registration_completed_message).and("contain.text", "Your registration completed");
+    }
+
+    static clickOnRegistrationPageLink(){
+        cy.get(RegisterPageObjects.registration_page_link).click();
+    }
+
+    static verifyOnRegistrationPage(){
+        cy.url().should('eq', 'https://demowebshop.tricentis.com/register');
+    }
 }
 
 export default RegisterPage;
