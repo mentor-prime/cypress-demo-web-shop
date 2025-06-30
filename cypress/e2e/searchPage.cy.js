@@ -19,22 +19,28 @@ describe("test", () => {
         loginPage.accessApplication()
     });
 
-    it('TC_SEARCH_002 - Users should be able to enter text in the search bar.', () => {
+    it('TC_SEARCH_002 - Check input functionality in the search bar.', () => {
         searchPage.typeInSearchTextBox(users.text);
         searchPage.clickSearchButton();
         cy.log("User should is able to enter text in the search bar ! ");
     });
 
-    it('TC_SEARCH_003 - Clicking the search icon should initiate the search.', () => {
+    it('TC_SEARCH_003 - Check if search works by clicking the search button.', () => {
         searchPage.typeInSearchTextBox("Smartphone");
         searchPage.clickSearchButton();
-        searchPage.verifySearchResult();
+        searchPage.verifySearchResult("Smartphone");
         cy.log("User should is able to enter text in the search bar ! ");
     });
 
-    it('TC_SEARCH_004 - Users should be able to press Enter to search.',()=>{
+    it('TC_SEARCH_004 - Users should be able to press Enter to search.', () => {
         searchPage.typeInSearchTextBox("Mouse");
         searchPage.searchUsingEnter();
+    });
+
+    it('TC_SEARCH_005- Verify search results for valid queries.',()=>{
+        searchPage.typeInSearchTextBox("Laptop");
+        searchPage.clickSearchButton();
+        searchPage.verifySearchResult('Laptop');
     });
 
 });
