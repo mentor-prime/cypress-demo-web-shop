@@ -6,4 +6,9 @@
     "confirm_password": "tester123",
     "short_password": "121",
     "invalid_characters_name":"U$@*()$"
+    "first_name": "Test",
+    "last_name": "Data",
+    "confrimPassword": "tester123",
+    "invalid_email": "test@S",
+    "unmatch_password": "1234"
 }

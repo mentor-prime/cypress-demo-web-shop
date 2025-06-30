@@ -7,6 +7,8 @@ import PRObjects from '../fixtures/page_objects/passwordRecovery.json';
 import PDPObjects from '../fixtures/page_objects/pdp.json';
 import PLPObjects from '../fixtures/page_objects/plp.json';
 import RegisterPageObjects from '../fixtures/page_objects/registerPage.json';
+import registerData from '../../cypress/fixtures/test_data/register.json';
+import userData from '../../cypress/fixtures/test_data/users.json';
 import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
@@ -41,6 +43,64 @@ class RegisterPage {
     //     cy.get(RegisterPageObjects.confirm_password).click().type(confirmPassword);
     // }
 
+    static accessRegisterPage() {
+        cy.visit('/register');
+    }
+
+    static generateRandomemail() {
+        const timestamp = Date.now();
+        return `test_${timestamp}@gmail.com`;
+    }
+
+    static enterNames() {
+        cy.get(RegisterPageObjects.textbox_firstname).type(registerData.first_name);
+        cy.get(RegisterPageObjects.textbox_lastname).type(registerData.last_name);
+    }
+
+    static enterPassword() {
+        cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
+        cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.confrimPassword);
+    }
+
+    static clickRegisterButton() {
+        cy.get(RegisterPageObjects.button_register).click();
+    }
+
+    static emptyFieldError() {
+        cy.get(RegisterPageObjects.empty_first_name_error).should('have.text', 'First name is required.');
+        cy.get(RegisterPageObjects.empty_last_name_error).should('have.text', 'Last name is required.');
+        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Email is required.');
+        cy.get(RegisterPageObjects.empty_password_error).should('have.text', 'Password is required.');
+        cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'Password is required.');
+    }
+
+    static invalidEmailError() {
+        cy.get(RegisterPageObjects.textbox_email).type(registerData.invalid_email);
+        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
+    }
+
+    static MisMatchPasswordError() {
+        cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
+        cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.unmatch_password);
+        cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'The password and confirmation password do not match.');
+    }
+
+    static AlreadyRegisteredEmail() {
+        cy.get(RegisterPageObjects.textbox_email).type(userData.username);
+    }
+
+    static emailAreadyExistErrorMessage() {
+        cy.get(RegisterPageObjects.email_already_exist_error_message).should("have.text", "The specified email already exists");
+    }
+
+    static enterMisMatchPassword() {
+        cy.get(RegisterPageObjects.textbox_password).type(registerData.unmatch_password);
+        cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.unmatch_password);
+    }
+
+    static shortPassword_ErrorMessage() {
+        cy.get(RegisterPageObjects.short_password_error_message).should("have.text", "The password should have at least 6 characters.");
+    }
     static clickRegistrationButton() {
         cy.get(RegisterPageObjects.register_button).click();
     }
@@ -58,9 +118,9 @@ class RegisterPage {
     //     return `test_${timestamp}@gmail.com`;
     // }
 
-    static accessRegisterPage() {
-        cy.visit('/register');
-    }
+    // static accessRegisterPage() {
+    //     cy.visit('/register');
+    // }
 
     static genderMale() {
         cy.get(RegisterPageObjects.gender_male).check();
@@ -82,15 +142,15 @@ class RegisterPage {
     static enterEmail(email) {
         cy.get(RegisterPageObjects.textbox_email).type(email);
     }
-    static enterPassword(password) {
-        cy.get(RegisterPageObjects.textbox_password).type(password);
-    }
+    // static enterPassword(password) {
+    //     cy.get(RegisterPageObjects.textbox_password).type(password);
+    // }
     static enterConfirmPassword(confirmPassword) {
         cy.get(RegisterPageObjects.textbox_confirm_password).type(confirmPassword);
     }
-    static clickRegisterButton() {
-        cy.get(RegisterPageObjects.button_register).click();
-    }
+    // static clickRegisterButton() {
+    //     cy.get(RegisterPageObjects.button_register).click();
+    // }
     static verifyRegistrationSuccess() {
         cy.get(RegisterPageObjects.registration_success_message).should('contain', 'Your registration completed');
         cy.get(RegisterPageObjects.icon_logout).should('be.visible');
@@ -113,13 +173,13 @@ class RegisterPage {
     static passwordMismatchError() {
         cy.get(RegisterPageObjects.empty_confirm_password_error).should('have.text', 'The password and confirmation password do not match.');
     }
-    static invalidEmailError() {
-        cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
-    }
-    static generateRandomemail() {
-        const timestamp = Date.now();
-        return `test_${timestamp}@gmail.com`;
-    }
+    // static invalidEmailError() {
+    //     cy.get(RegisterPageObjects.empty_email_error).should('have.text', 'Wrong email');
+    // }
+    // static generateRandomemail() {
+    //     const timestamp = Date.now();
+    //     return `test_${timestamp}@gmail.com`;
+    // }
     static enabledfields() {
         cy.get(RegisterPageObjects.gender_male).should('be.visible').and('be.enabled').check().should('be.checked');
         cy.get(RegisterPageObjects.gender_female).should('be.visible').and('be.enabled').check().should('be.checked');

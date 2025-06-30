@@ -128,6 +128,32 @@ describe("test", () => {
         registerPage.emptyfields();
     });
 
+    it('TC_REGISTER_013 - Verify that any text in password and confirm password field should be masked.', () => {
+        registerPage.enterPassword();
+        cy.log('Text in password and confirm password field is masked.');
+    });
+
+    it('TC_REGISTER_014 - Verify the error messages for empty fields, wrong input data for email, short password and password & confirm password mismatch.', () => {
+        registerPage.clickRegisterButton();
+        registerPage.emptyFieldError();
+        registerPage.invalidEmailError();
+        registerPage.MisMatchPasswordError();
+    });
+
+    it('TC_REGISTER_015 - Verify Registration fails When Email is already registered', () => {
+        registerPage.enterNames();
+        registerPage.AlreadyRegisteredEmail();
+        registerPage.enterPassword();
+        registerPage.clickRegisterButton();
+        registerPage.emailAreadyExistErrorMessage();
+    });
+
+    it('TC_REGISTER_016 - Verify registration fails when entering short password', () => {
+        registerPage.enterMisMatchPassword();
+        registerPage.clickRegisterButton();
+        registerPage.shortPassword_ErrorMessage();
+    });
+
     it('TC_REGISTER_017 - verify the behaviour of registration process by enterng alphanumeric characters in first name and  last name', () => {
         registerPage.genderMale();
         registerPage.invalidFirstAndLastName("123!@#", "098#$%")

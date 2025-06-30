@@ -26,5 +26,7 @@
   "short_password_error_message": ".field-validation-error > span",
   "registration_completed_message": ".result",
   "registration_page_link":".ico-register",
-  "registration-page-url":"https://demowebshop.tricentis.com/register"
+  "registration-page-url":"https://demowebshop.tricentis.com/register",
+  "checkbox_male": "#gender-male",
+  "checkbox_female": "#gender-female"
 }
