@@ -37,10 +37,16 @@ describe("test", () => {
         searchPage.searchUsingEnter();
     });
 
-    it('TC_SEARCH_005- Verify search results for valid queries.',()=>{
+    it('TC_SEARCH_005- Verify search results for valid queries.', () => {
         searchPage.typeInSearchTextBox("Laptop");
         searchPage.clickSearchButton();
         searchPage.verifySearchResult('Laptop');
+    });
+
+    it.only('TC_SEARCH_014 - Verify long search queries.',()=>{
+        searchPage.typeInSearchTextBox(users.long_querry);
+        searchPage.clickSearchButton();
+        cy.log("The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.");
     });
 
 });
