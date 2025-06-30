@@ -48,4 +48,9 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_012 - Verify clicking search without input should not break the system.', () => {
         searchPage.emptySearchField();
     });
+
+    it('TC_SEARCH_013 - Verify search queries less than 3 characters.', () => {
+        searchPage.searched_Product('12');
+        searchPage.warningMessageonSearchBox();
+    });
 });

@@ -28,7 +28,11 @@ class SearchPage {
         cy.get(SearchPageObjects.search_button).click();
         cy.on('window:alert', (text) => {
         expect(text).to.equal('Please enter some search keyword');
-  });
+        });
+    }
+
+    static warningMessageonSearchBox(){
+        cy.get(SearchPageObjects.warning_message).should('contain.text' , 'Search term minimum length is 3 characters');
     }
 }
 
