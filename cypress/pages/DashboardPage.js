@@ -103,8 +103,14 @@ class DashboardPage {
         cy.get('h1').should('contain.text', "Gift Cards");
     }
 
-    static verifyLogoVisible(){
+    static verifyLogoVisible() {
         cy.get(DashboardObjects.header_logo).should('be.visible');
+        cy.log("HeaderLogo is Visible");
+    }
+
+    static verifyBannerAdVisible(){
+        cy.get(DashboardObjects.banner_ad).should('exist');
+        cy.log("The Banner Ad Is shown");
     }
 }
 export default DashboardPage;

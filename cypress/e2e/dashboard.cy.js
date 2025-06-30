@@ -18,7 +18,6 @@ describe("test", () => {
     let password;
 
     beforeEach(() => {
-        cy.visit('/');
         loginPage.accessLoginPage();
     })
 
@@ -55,9 +54,15 @@ describe("test", () => {
         dashboardPage.clickGiftCards();
     });
 
-    it('TC_DASHBOARD_012 - Verify if the website logo is clearly visible on the dashboard',()=>{
+    it('TC_DASHBOARD_012 - Verify if the website logo is clearly visible on the dashboard', () => {
         loginPage.enterLoginDetails();
         loginPage.clickOnLoginButton();
         dashboardPage.verifyLogoVisible();
+    });
+
+    it('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown',()=>{
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        dashboardPage.verifyBannerAdVisible();
     });
 });
