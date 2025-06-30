@@ -14,16 +14,20 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class SearchPage {
 
-    static clickSearchTextBox(){
+    static clickSearchTextBox() {
         cy.get(SearchPageObjects.search_textbox).click();
     }
 
-    static typeInSearchTextBox(text){
+    static typeInSearchTextBox(text) {
         cy.get(SearchPageObjects.search_textbox).type(text);
     }
 
-    static clickSearchButton(){
+    static clickSearchButton() {
         cy.get(SearchPageObjects.search_button).click();
+    }
+
+    static verifySearchResult(){
+        cy.get(SearchPageObjects.searched_product_keyword).should('have.value', 'Smartphone');
     }
 }
 

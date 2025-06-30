@@ -19,9 +19,16 @@ describe("test", () => {
         loginPage.accessApplication()
     });
 
-    it.only('TC_SEARCH_002 - Users should be able to enter text in the search bar.',()=>{
+    it('TC_SEARCH_002 - Users should be able to enter text in the search bar.', () => {
         searchPage.typeInSearchTextBox(users.text);
         searchPage.clickSearchButton();
+        cy.log("User should is able to enter text in the search bar ! ");
+    });
+
+    it('TC_SEARCH_003 - Clicking the search icon should initiate the search.',()=>{
+        searchPage.typeInSearchTextBox("Smartphone");
+        searchPage.clickSearchButton();
+        searchPage.verifySearchResult();
         cy.log("User should is able to enter text in the search bar ! ");
     });
 

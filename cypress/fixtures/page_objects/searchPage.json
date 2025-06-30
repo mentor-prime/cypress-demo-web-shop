@@ -3,5 +3,6 @@
   "search_textbox": "#small-searchterms",
   "search_button": "form > .button-1",
   "searched_products": ".search-text",
-  "searched_product_errormessage": ".result"
+  "searched_product_errormessage": ".result",
+  "searched_product_keyword":"#Q"
 }
