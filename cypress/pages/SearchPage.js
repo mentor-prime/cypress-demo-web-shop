@@ -14,6 +14,26 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class SearchPage {
 
+    static clickSearchTextBox() {
+        cy.get(SearchPageObjects.search_textbox).click();
+    }
+
+    static typeInSearchTextBox(text) {
+        cy.get(SearchPageObjects.search_textbox).type(text);
+    }
+
+    static clickSearchButton() {
+        cy.get(SearchPageObjects.search_button).click();
+    }
+
+    static verifySearchResult(expectedValue) {
+        cy.get(SearchPageObjects.searched_product_keyword).should('have.value', expectedValue);
+    }
+
+    static searchUsingEnter() {
+        cy.get(SearchPageObjects.search_textbox).type('{enter}');
+        cy.log('ENTER IS PRESSED');
+    }
 }
 
 export default SearchPage;
