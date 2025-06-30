@@ -60,9 +60,17 @@ describe("test", () => {
         dashboardPage.verifyLogoVisible();
     });
 
-    it('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown',()=>{
+    it('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown', () => {
         loginPage.enterLoginDetails();
         loginPage.clickOnLoginButton();
         dashboardPage.verifyBannerAdVisible();
+    });
+
+    it('TC_DASHBOARD_014 - Check Add to Cart functionality for featured product', () => {
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        dashboardPage.itemAddToCart();
+        dashboardPage.clickAddToCartbutton();
+        dashboardPage.productAddedToCartMessage();
     });
 });

@@ -108,9 +108,14 @@ class DashboardPage {
         cy.log("HeaderLogo is Visible");
     }
 
-    static verifyBannerAdVisible(){
+    static verifyBannerAdVisible() {
         cy.get(DashboardObjects.banner_ad).should('exist');
         cy.log("The Banner Ad Is shown");
+    }
+
+    static productAddedToCartMessage(){
+        cy.get(DashboardObjects.shopping_cart_message).should('be.visible');
+        cy.log("The product has been added to your shopping cart");
     }
 }
 export default DashboardPage;
