@@ -13,7 +13,11 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class SearchPage {
-
+    static searched_Product(textObject){
+        cy.get(SearchPageObjects.search_textbox).type(textObject);
+        cy.get(SearchPageObjects.search_button).click();
+        cy.get(SearchPageObjects.searched_products).should('have.value' , textObject);
+    }
 }
 
 export default SearchPage;

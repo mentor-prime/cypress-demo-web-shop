@@ -12,6 +12,13 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-describe("test", () => {
+describe("Demo Web Shop Search Tests", () => {
 
+    beforeEach('', () => {
+        loginPage.accessApplication()
+    });
+
+    it('TC_SEARCH_006 - Verify clicking a search result should navigate to the correct product page.', () => {
+        searchPage.searched_Product('laptop');
+    });
 });
