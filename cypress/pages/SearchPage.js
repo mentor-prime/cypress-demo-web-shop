@@ -16,6 +16,48 @@ class SearchPage {
     static verifySearchVisible() {
         cy.get(SearchPageObjects.searchbar).should('be.visible')
     }
+
+    static searched_Product(textObject) {
+        cy.get(SearchPageObjects.search_textbox).type(textObject);
+        cy.get(SearchPageObjects.search_button).click();
+        cy.get(SearchPageObjects.searched_products).should('have.value', textObject);
+    }
+
+    static search_ProductErrorMessage() {
+        cy.get(SearchPageObjects.searched_product_errormessage).should('contain.text', ' No products were found that matched your criteria.');
+    }
+
+    static emptySearchField(){
+        cy.get(SearchPageObjects.search_button).click();
+        cy.on('window:alert', (text) => {
+        expect(text).to.equal('Please enter some search keyword');
+        });
+    }
+
+    static warningMessageonSearchBox(){
+        cy.get(SearchPageObjects.warning_message).should('contain.text' , 'Search term minimum length is 3 characters');
+    }
+  
+    static clickSearchTextBox() {
+        cy.get(SearchPageObjects.search_textbox).click();
+    }
+
+    static typeInSearchTextBox(text) {
+        cy.get(SearchPageObjects.search_textbox).type(text);
+    }
+
+    static clickSearchButton() {
+        cy.get(SearchPageObjects.search_button).click();
+    }
+
+    static verifySearchResult(expectedValue) {
+        cy.get(SearchPageObjects.searched_product_keyword).should('have.value', expectedValue);
+    }
+
+    static searchUsingEnter() {
+        cy.get(SearchPageObjects.search_textbox).type('{enter}');
+        cy.log('ENTER IS PRESSED');
+    }
 }
 
 export default SearchPage;
