@@ -32,10 +32,16 @@ describe("test", () => {
         dashboardPage.visitingProducts();
         dashboardPage.recentlyviewedrpoductsverfification();
     })
-     it('TC_DASHBOARD_016-Verify manufacturers are visible and clickable', () => {
+    it('TC_DASHBOARD_016-Verify manufacturers are visible and clickable', () => {
         dashboardPage.verifymanufacturerdetails()
     })
-      it('TC_DASHBOARD_017 - Verify Popular Tags are visible and clickable', () => {
+    it('TC_DASHBOARD_017 - Verify Popular Tags are visible and clickable', () => {
         DashboardPage.verifypopulartags()
+    })
+    it('TC_DASHBOARD_018 - Verify footer links are visible and clickable', () => {
+        DashboardPage.verifyInformationfooterlink()
+        DashboardPage.verifyCustomerServicefooterlink()
+        // DashboardPage.verifyfollowusFooterLink()
+        DashboardPage.verifymyAccountFooterLink()
     })
 });

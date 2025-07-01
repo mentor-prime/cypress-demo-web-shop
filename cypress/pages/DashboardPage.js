@@ -68,6 +68,79 @@ class DashboardPage {
         cy.url().should('include', 'producttag')
         cy.go('back');
     }
+    static verifyInformationfooterlink() {
+        cy.get(DashboardObjects.informationboxonfooter).first().click()
+        cy.url().should('include', '/sitemap')
+        cy.go('back');
+        cy.get(DashboardObjects.informationboxonfooter).eq(1).click()
+        cy.url().should('include', '/shipping-returns')
+        cy.go('back');
+        cy.get(DashboardObjects.informationboxonfooter).eq(2).click()
+        cy.url().should('include', '/privacy-policy')
+        cy.go('back');
+        cy.get(DashboardObjects.informationboxonfooter).eq(3).click()
+        cy.url().should('include', '/conditions-of-use')
+        cy.go('back');
+        cy.get(DashboardObjects.informationboxonfooter).eq(4).click()
+        cy.url().should('include', '/about-us')
+        cy.go('back');
+        cy.get(DashboardObjects.informationboxonfooter).eq(5).click()
+        cy.url().should('include', '/contactus')
+        cy.go('back');
+    }
+    static verifyCustomerServicefooterlink() {
+        cy.get(DashboardObjects.customerServiceFooterLink).eq(0).should('be.visible').click()
+        cy.url().should('include', '/search')
+        cy.go('back');
+        cy.get(DashboardObjects.customerServiceFooterLink).eq(1).should('be.visible').click()
+        cy.url().should('include', '/news')
+        cy.go('back');
+        cy.get(DashboardObjects.customerServiceFooterLink).eq(2).should('be.visible').click()
+        cy.url().should('include', '/blog')
+        cy.go('back');
+        cy.get(DashboardObjects.customerServiceFooterLink).eq(3).should('be.visible').click()
+        cy.url().should('include', '/recentlyviewedproducts')
+        cy.go('back');
+        cy.get(DashboardObjects.customerServiceFooterLink).eq(4).should('be.visible').click()
+        cy.url().should('include', '/compareproducts')
+        cy.go('back');
+        cy.get(DashboardObjects.customerServiceFooterLink).eq(5).should('be.visible').click()
+        cy.url().should('include', '/newproducts')
+        cy.go('back');
+    }
+    static verifymyAccountFooterLink() {
+        cy.get(DashboardObjects.myAccountFooterLink).eq(0).should('be.visible').click()
+        cy.url().should('include', '/info')
+        cy.go('back');
+        cy.get(DashboardObjects.myAccountFooterLink).eq(1).should('be.visible').click()
+        cy.url().should('include', '/orders')
+        cy.go('back');
+        cy.get(DashboardObjects.myAccountFooterLink).eq(2).should('be.visible').click()
+        cy.url().should('include', '/addresses')
+        cy.go('back');
+        cy.get(DashboardObjects.myAccountFooterLink).eq(3).should('be.visible').click()
+        cy.url().should('include', '/cart')
+        cy.go('back');
+        cy.get(DashboardObjects.myAccountFooterLink).eq(4).should('be.visible').click()
+        cy.url().should('include', '/wishlist')
+        cy.go('back');
+    }
+    static verifyfollowusFooterLink() {
+        cy.get(DashboardObjects.followUsFooterLink).eq(0).should('be.visible').click()
+        cy.url().should('include', 'facebook')
+        cy.go('back');
+        cy.get(DashboardObjects.followUsFooterLink).eq(1).should('be.visible').click()
+        cy.url().should('include', 'twitter')
+        cy.go('back');
+        cy.get(DashboardObjects.followUsFooterLink).eq(2).should('be.visible').click()
+        cy.url().should('include', 'rss')
+        cy.go('back');
+        cy.get(DashboardObjects.followUsFooterLink).eq(3).should('be.visible').click()
+        cy.url().should('include', 'youtube')
+        cy.go('back');
+        cy.get(DashboardObjects.followUsFooterLink).eq(4).should('be.visible').click()
+        cy.url().should('include', 'plus.google')
+        cy.go('back');
+    }
 }
-
 export default DashboardPage;
