@@ -5,6 +5,7 @@ import CheckoutObjects from '../fixtures/page_objects/checkout.json';
 import MyAccountObjects from '../fixtures/page_objects/myAccount.json';
 import PRObjects from '../fixtures/page_objects/passwordRecovery.json';
 import PDPObjects from '../fixtures/page_objects/pdp.json';
+import register from '../fixtures/test_data/register.json';
 import PLPObjects from '../fixtures/page_objects/plp.json';
 import RegisterPageObjects from '../fixtures/page_objects/registerPage.json';
 import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
@@ -16,6 +17,13 @@ class PDP {
     
     static productDetailsVisible(){
         cy.get(PDPObjects.product_details).should('be.visible');
+    }
+
+    static addToCartFunctionality(){
+        cy.get(PDPObjects.addToCart_button).first().click();
+        cy.get(PDPObjects.recipient_name).type(register.first_name);
+        cy.get(PDPObjects.recipient_email).type(register.email);
+        cy.get(PDPObjects.productATC_button).click();
     }
 }
 

@@ -1,4 +1,8 @@
 {
   "a": true,
-  "product_details": ".details"
+  "product_details": ".details",
+  "addToCart_button":".button-2.product-box-add-to-cart-button",
+  "recipient_name": ".recipient-name",
+  "recipient_email": ".recipient-email",
+  "productATC_button": ".button-1.add-to-cart-button"
 }

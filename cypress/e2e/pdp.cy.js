@@ -20,4 +20,12 @@ describe("test", () => {
     it('TC_PDP_001 - Verify that product details are displayed correctly', ()=>{
         pdp.productDetailsVisible();
     });
+
+    it('TC_PDP_002 - Verify that product can be added to the cart', ()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        pdp.addToCartFunctionality();
+    });
 });
