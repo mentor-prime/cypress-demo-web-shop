@@ -13,7 +13,6 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class SearchPage {
-
 }
 
 export default SearchPage;

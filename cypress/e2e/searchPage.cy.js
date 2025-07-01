@@ -13,5 +13,4 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
 describe("test", () => {
-
 });

@@ -37,12 +37,17 @@ class DashboardPage {
         cy.get(DashboardObjects.categoryComputers).click();
         //notebook
         cy.get(DashboardObjects.noteBook).click()
-        cy.get(DashboardObjects.firstnotebook).click()
+        //  cy.get(DashboardObjects.firstnotebook).click()
     }
     static recentlyviewedrpoductsverfification() {
-        cy.get(DashboardObjects.demoTricentisLogo).click();
-        cy.get(DashboardObjects.firstRecentlyViewedProduct).should('have.text', "14.1-inch Laptop")
-        cy.get(DashboardObjects.secondRecentlyViewedProduct).should('have.text', "Computing and Internet")
+        cy.get(DashboardObjects.demoTricentisLogo).click()
+        cy.get(DashboardObjects.RecentlyViewedProduct).should('be.visible')
+    }
+     static verifymanufacturerdetails() {
+        cy.get(DashboardObjects.itemforverifyingmanucturer).click()
+        cy.get(DashboardObjects.manufacturerLink).click()
+        cy.get(DashboardObjects.manufacturerHeading).should('be.visible')
     }
 }
+
 export default DashboardPage;

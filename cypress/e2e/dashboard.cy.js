@@ -11,12 +11,14 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import DashboardPage from '../../cypress/pages/DashboardPage';
 describe("test", () => {
     beforeEach('', () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
+
     })
     it("TC_DASHBOARD_001 - Verify that user information is correctly showed", () => {
         dashboardPage.clickEmailIcon();
@@ -30,4 +32,8 @@ describe("test", () => {
         dashboardPage.visitingProducts();
         dashboardPage.recentlyviewedrpoductsverfification();
     })
+     it('TC_DASHBOARD_016-Verify manufacturers are visible and clickable', () => {
+        dashboardPage.verifymanufacturerdetails()
+    })
+
 });
