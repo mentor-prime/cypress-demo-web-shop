@@ -13,5 +13,8 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
 describe("test", () => {
-
+    it('TC_SEARCH_001 - Verify that the search bar is displayed on the homepage.', () => {
+        loginPage.accessApplication();
+        searchPage.verifySearchVisible()
+    })
 });

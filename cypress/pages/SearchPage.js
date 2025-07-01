@@ -13,7 +13,9 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class SearchPage {
-
+    static verifySearchVisible() {
+        cy.get(SearchPageObjects.searchbar).should('be.visible')
+    }
 }
 
 export default SearchPage;
