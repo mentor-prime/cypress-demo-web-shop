@@ -5,5 +5,7 @@
   "recipient_name": ".recipient-name",
   "recipient_email": ".recipient-email",
   "productATC_button": ".button-1.add-to-cart-button",
-  "product_prices" : ".prices"
+  "product_prices" : ".prices",
+  "product_availability" : ".stock",
+  "laptop_click" : ":nth-child(3) > .product-item > .details > .product-title > a"
 }

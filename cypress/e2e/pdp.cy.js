@@ -32,4 +32,8 @@ describe("test", () => {
     it('TC_PDP_005 - Verify that price tags are displayed correctly', () => {
         pdp.productPriceVisible();
     });
+
+    it('TC_PDP_006 - Verify the availability status of the product', () => {
+        pdp.productAvailability();
+    });
 });

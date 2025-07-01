@@ -29,6 +29,11 @@ class PDP {
     static productPriceVisible(){
         cy.get(PDPObjects.product_prices).should('be.visible');
     }
+
+    static productAvailability(){
+        cy.get(PDPObjects.laptop_click).click();
+        cy.get(PDPObjects.product_availability).should('contain.text', 'In stock');
+    }
 }
 
 export default PDP;
