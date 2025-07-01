@@ -27,17 +27,17 @@ class SearchPage {
         cy.get(SearchPageObjects.searched_product_errormessage).should('contain.text', ' No products were found that matched your criteria.');
     }
 
-    static emptySearchField(){
+    static emptySearchField() {
         cy.get(SearchPageObjects.search_button).click();
         cy.on('window:alert', (text) => {
-        expect(text).to.equal('Please enter some search keyword');
+            expect(text).to.equal('Please enter some search keyword');
         });
     }
 
-    static warningMessageonSearchBox(){
-        cy.get(SearchPageObjects.warning_message).should('contain.text' , 'Search term minimum length is 3 characters');
+    static warningMessageonSearchBox() {
+        cy.get(SearchPageObjects.warning_message).should('contain.text', 'Search term minimum length is 3 characters');
     }
-  
+
     static clickSearchTextBox() {
         cy.get(SearchPageObjects.search_textbox).click();
     }
@@ -58,6 +58,27 @@ class SearchPage {
         cy.get(SearchPageObjects.search_textbox).type('{enter}');
         cy.log('ENTER IS PRESSED');
     }
+
+    static advancedSearchCheckBox() {
+        cy.get(SearchPageObjects.advanced_search).click();
+    }
+
+    static selectCategoryDropDown(categoryValue) {
+        cy.get(SearchPageObjects.select_category).select(categoryValue);
+    }
+
+    static clickAutomaticallySearchSubCategory() {
+        cy.get(SearchPageObjects.automatically_search_sub_category).click();
+    }
+
+    static clickAdvanceSearchButton() {
+        cy.get(SearchPageObjects.advance_search_button).click();
+    }
+
+    static verifyAdvanceSearchProductVisible() {
+        cy.get(SearchPageObjects.advance_search_product_title).should('be.visible');
+    }
+
 }
 
 export default SearchPage;
