@@ -1,8 +1,9 @@
 {
   "a": true,
-  "searchbar":"#small-searchterms",
+  "searchbar": "#small-searchterms",
   "search_textbox": ".search-box-text.ui-autocomplete-input",
   "search_button": ".button-1.search-box-button",
+  "advance_search_button": "form > .buttons > .button-1",
   "searched_products": ".search-text",
   "searched_product_errormessage": ".result",
   "auto_sugguestion": "ul.ui-autocomplete",
@@ -11,7 +12,6 @@
   "priceRange_TO": "#Pt",
   "advance_SearchButton": ".button-1.search-button",
   "categorySelection": "#Cid",
-  "warning_message": ".warning",
   "prductViewmode": "#products-viewmode",
   "productGrid": ".product-grid",
   "productList": ".product-list",
@@ -19,5 +19,13 @@
   "selectPageSize": "#products-pagesize",
   "countverify": ".product-item",
   "priceFilter": "select[name=\"products-orderby\"]",
-  "prizeLocator": ".actual-prize"
+  "prizeLocator": ".actual-prize",
+  "warning_message": ".warning",
+  "searched_product_keyword": "#Q",
+  "advanced_search": ".basic-search > .reversed > label",
+  "select_category": "#Cid",
+  "automatically_search_sub_category": "#advanced-search-block > :nth-child(2) > label",
+  "advance_search_product_title": ".product-title > a",
+  "search_in_product_description": ":nth-child(5) > label",
+  "manufacturer":"#Mid"
 }

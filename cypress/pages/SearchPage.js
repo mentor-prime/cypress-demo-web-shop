@@ -80,18 +80,22 @@ class SearchPage {
     static categoryselection(Url) {
         cy.visit(`//${Url}`);
     }
+
     static selectListIcon() {
         cy.get(SearchPageObjects.prductViewmode).should('be.visible').select("List")
         cy.get(SearchPageObjects.productList).should('be.visible')
     }
+
     static selectGridIcon() {
         cy.get(SearchPageObjects.prductViewmode).should('be.visible').select("Grid")
         cy.get(SearchPageObjects.productGrid).should('be.visible')
     }
+
     static countverification(count) {
         cy.get(SearchPageObjects.selectPageSize).select(count.toString());
         cy.get(SearchPageObjects.countverify).should('have.length.lte', count);
     }
+
     static priceFilterVerify() {
         let p = ''
         cy.get(SearchPageObjects.priceFilter).select('Price: Low to High');
@@ -103,6 +107,34 @@ class SearchPage {
             const sorted = [...priceArray].sort((a, b) => a - b);
             expect(priceArray).to.deep.equal(sorted);
         });
+    }
+
+    static advancedSearchCheckBox() {
+        cy.get(SearchPageObjects.advanced_search).click();
+    }
+
+    static selectCategoryDropDown(categoryValue) {
+        cy.get(SearchPageObjects.select_category).select(categoryValue);
+    }
+
+    static clickAutomaticallySearchSubCategory() {
+        cy.get(SearchPageObjects.automatically_search_sub_category).click();
+    }
+
+    static clickAdvanceSearchButton() {
+        cy.get(SearchPageObjects.advance_search_button).click();
+    }
+
+    static verifyAdvanceSearchProductVisible() {
+        cy.get(SearchPageObjects.advance_search_product_title).should('be.visible');
+    }
+
+    static SearchInProductDescriptionsCheckBox() {
+        cy.get(SearchPageObjects.search_in_product_description).click();
+    }
+
+    static selectManufacturerDropDown(categoryValue) {
+        cy.get(SearchPageObjects.manufacturer).select(categoryValue);
     }
 }
 

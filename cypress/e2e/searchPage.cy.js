@@ -89,26 +89,6 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.clickSearchButton();
         cy.log("The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.");
     });
-    it('TC_SEARCH_023 - Sort results by price (low to high)	', () => {
-        searchPage.categoryselection('books');
-        searchPage.priceFilterVerify();
-    });
-    it('TC_SEARCH_024 - Change display count from 4 to 8 or 10 items', () => {
-        searchPage.categoryselection('books');
-        searchPage.countverification(8);
-        searchPage.categoryselection('apparel-shoes');
-        searchPage.countverification(12);
-    });
-    it('TC_SEARCH_025 - Check if results can be viewed as grid', () => {
-        searchPage.categoryselection('books');
-        searchPage.selectGridIcon();
-    });
-    it('TC_SEARCH_026 - Check if results can be viewed as List', () => {
-        searchPage.categoryselection('apparel-shoes');
-        searchPage.selectListIcon();
-        searchPage.categoryselection('camera-photo');
-        searchPage.selectListIcon();
-    });
 
     it('TC_SEARCH_015 - Verify system should handle repeated queries properly.', () => {
         searchPage.searched_Product('lap');
@@ -128,4 +108,68 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.searched_Product('lap');
         searchPage.advanceSearched_categorySelection('Books');
     });
+
+    it('TC_SEARCH_019 - Verify functionality of "Automatically search sub categories"', () => {
+        searchPage.typeInSearchTextBox("Laptop");
+        searchPage.clickSearchButton();
+        searchPage.advancedSearchCheckBox();
+        searchPage.selectCategoryDropDown("Computers");
+        searchPage.clickAutomaticallySearchSubCategory();
+        searchPage.clickAdvanceSearchButton();
+        searchPage.verifyAdvanceSearchProductVisible();
+    });
+
+    it('TC_SEARCH_020 - Verify functionality of "Search in product descriptions"', () => {
+        searchPage.typeInSearchTextBox("computer");
+        searchPage.clickSearchButton();
+        searchPage.advancedSearchCheckBox();
+        searchPage.selectCategoryDropDown("Computers");
+        searchPage.clickAutomaticallySearchSubCategory();
+        searchPage.SearchInProductDescriptionsCheckBox();
+        searchPage.clickAdvanceSearchButton();
+        searchPage.verifyAdvanceSearchProductVisible();
+    });
+
+    it('TC_SEARCH_021 - Valid Search', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        searchPage.typeInSearchTextBox("computer");
+        searchPage.clickSearchButton();
+        cy.log(" CYPRESS DOESNT ALLOW MULTIPLE BROWSERS SO CAN OPEN MULTIPLE AT SAME TIME");
+    });
+
+    it('TC_SEARCH_022 - Verify results are filtered by manufacturers by selecting a manufacturer',()=>{
+        searchPage.typeInSearchTextBox("Desktop");
+        searchPage.clickSearchButton();
+        searchPage.advancedSearchCheckBox();
+        searchPage.clickAdvanceSearchButton();
+        searchPage.selectManufacturerDropDown("Tricentis");
+        searchPage.verifyAdvanceSearchProductVisible();
+    });
+
+    it('TC_SEARCH_023 - Sort results by price (low to high)	', () => {
+        searchPage.categoryselection('books');
+        searchPage.priceFilterVerify();
+    });
+
+    it('TC_SEARCH_024 - Change display count from 4 to 8 or 10 items', () => {
+        searchPage.categoryselection('books');
+        searchPage.countverification(8);
+        searchPage.categoryselection('apparel-shoes');
+        searchPage.countverification(12);
+    });
+
+    it('TC_SEARCH_025 - Check if results can be viewed as grid', () => {
+        searchPage.categoryselection('books');
+        searchPage.selectGridIcon();
+    });
+
+    it('TC_SEARCH_026 - Check if results can be viewed as List', () => {
+        searchPage.categoryselection('apparel-shoes');
+        searchPage.selectListIcon();
+        searchPage.categoryselection('camera-photo');
+        searchPage.selectListIcon();
+    });
+
 });
