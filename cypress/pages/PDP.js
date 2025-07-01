@@ -53,6 +53,18 @@ class PDP {
         });
     }
 
+    static addToCompareList(productName) {
+        cy.get(SearchPageObjects.searchbar).type(productName);
+        cy.get(SearchPageObjects.search_button).click();
+        cy.get(PDPObjects.product_title).click();
+        cy.get(PDPObjects.compare_list_button).click();
+    }
+
+    static verifyProductsInCompareList(product1, product2) {
+        cy.contains(product1).should('be.visible');
+        cy.contains(product2).should('be.visible');
+    }
+
 }
 
 export default PDP;

@@ -11,5 +11,8 @@
   "update_shoppping_cart_button": ".update-cart-button",
   "item_quantity": ".qty-input",
   "product_total_value": ".product-subtotal",
-  "product_reviews":".product-review-links > :nth-child(1)"
+  "product_reviews":".product-review-links > :nth-child(1)",
+  "product_name":".product-item",
+  "product_title":".product-title > a",
+  "compare_list_button":".compare-products > .button-2"
 }

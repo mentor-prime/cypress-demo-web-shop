@@ -19,7 +19,7 @@ describe("test", () => {
     });
 
     it('TC_PDP_003 - Verify Quantity Update in Cart', () => {
-        PDP.addToCartFunctionality();
+        PDP.addToCartFunctionality("Gift Card");
         PDP.goToShoppingCartPage();
         PDP.enterQuantity(5); // max 5 allowed for this product 
         PDP.updateShoppingCartButton();
@@ -29,5 +29,11 @@ describe("test", () => {
     it("TC_PDP_004 - Verify that product reviews are visible", () => {
         PDP.addToCartFunctionality();
         PDP.getProductReviews();
+    });
+
+    it('TC_PDP_007 - Compare Product', () => {
+        PDP.addToCompareList("Build your own cheap computer");
+        PDP.addToCompareList("Elite Desktop PC");
+        PDP.verifyProductsInCompareList("Build your own cheap computer", "Elite Desktop PC");
     });
 });
