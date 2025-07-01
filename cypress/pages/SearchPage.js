@@ -58,6 +58,11 @@ class SearchPage {
         cy.get(SearchPageObjects.search_textbox).type('{enter}');
         cy.log('ENTER IS PRESSED');
     }
+
+    static autoSugguestion_OptionVisible(textObject){
+        cy.get(SearchPageObjects.search_textbox).type(textObject);
+        cy.get(SearchPageObjects.auto_sugguestion).should('be.visible');
+    }
 }
 
 export default SearchPage;

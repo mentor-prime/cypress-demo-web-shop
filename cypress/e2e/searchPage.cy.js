@@ -94,4 +94,8 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.searched_Product('lap');
         searchPage.searched_Product('lap');
     });
+
+    it('TC_SEARCH_016 - Verify System should suggest products as the user types.', () => {
+        searchPage.autoSugguestion_OptionVisible('lap');
+    });
 });
