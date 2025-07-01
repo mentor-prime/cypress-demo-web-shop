@@ -12,19 +12,9 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import users from '../fixtures/test_data/users.json';
 
 class PDP {
-
-    static productDetailsVisible() {
-        cy.get(PDPObjects.product_details).should('be.visible');
-    }
-
-    static addToCartFunctionality() {
-        cy.get(PDPObjects.addToCart_button).first().click();
-        cy.get(PDPObjects.recipient_name).type(register.first_name);
-        cy.get(PDPObjects.recipient_email).type(register.email);
-        cy.get(PDPObjects.productATC_button).click();
-    }
 
     static productPriceVisible(){
         cy.get(PDPObjects.product_prices).should('be.visible');
@@ -34,6 +24,65 @@ class PDP {
         cy.get(PDPObjects.laptop_click).click();
         cy.get(PDPObjects.product_availability).should('contain.text', 'In stock');
     }
+    static productDetailsVisible() {
+        cy.get(PDPObjects.product_details).should('be.visible');
+    }
+
+    static addToCartFunctionality() {
+        cy.get(PDPObjects.addToCart_button).first().click();
+        cy.get(PDPObjects.recipient_name).type(register.first_name);
+        cy.get(PDPObjects.recipient_email).type(register.email);
+        cy.get(PDPObjects.sender_name).type(register.first_name);
+        cy.get(PDPObjects.sender_email).type(register.email);
+        cy.get(PDPObjects.productATC_button).click();
+    }
+
+    static goToShoppingCartPage() {
+        cy.get(PDPObjects.shopping_cart_link).click();
+    }
+
+    static updateShoppingCartButton() {
+        cy.get(PDPObjects.update_shoppping_cart_button).click();
+    }
+
+    static getTotalPrice() {
+        cy.get(PDPObjects.product_total_value).then((priceElement) => {
+            const totalPrice = priceElement.text();
+            cy.log('Total Price:', totalPrice);
+        });
+    }
+
+    static enterQuantity(value) {
+        cy.get(PDPObjects.item_quantity).clear().type(value);
+    }
+
+    static getProductReviews() {
+        cy.get(PDPObjects.product_reviews).first().then(review => {
+            cy.log("Reviews: " + review.text())
+        });
+    }
+
+    static addToCompareList(productName) {
+        cy.get(SearchPageObjects.searchbar).type(productName);
+        cy.get(SearchPageObjects.search_button).click();
+        cy.get(PDPObjects.product_title).click();
+        cy.get(PDPObjects.compare_list_button).click();
+    }
+
+    static verifyProductsInCompareList(product1, product2) {
+        cy.contains(product1).should('be.visible');
+        cy.contains(product2).should('be.visible');
+    }
+
+    static emailFriend(){
+        cy.get(PDPObjects.email_friend_button).click();
+        cy.get(PDPObjects.friend_email_textbox).type(register.email);
+        cy.get(PDPObjects.your_emailtextbox).clear().type(users.username);
+        cy.get(PDPObjects.personal_message).type("check out this product");
+        cy.get(PDPObjects.send_email_friend).click();
+        cy.get(PDPObjects.email_friend_succes_message).should('be.visible');
+    }
+
 }
 
 export default PDP;

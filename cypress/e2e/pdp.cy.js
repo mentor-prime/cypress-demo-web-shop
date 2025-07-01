@@ -11,6 +11,7 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import PDP from '../../cypress/pages/PDP';
 
 describe("test", () => {
     beforeEach('', () => {
@@ -29,11 +30,39 @@ describe("test", () => {
         pdp.addToCartFunctionality();
     });
 
+    it('TC_PDP_003 - Verify Quantity Update in Cart', () => {
+        PDP.addToCartFunctionality();
+        PDP.goToShoppingCartPage();
+        PDP.enterQuantity(5); // max 5 allowed for this product
+        PDP.updateShoppingCartButton();
+        PDP.getTotalPrice();
+    });
+
+    it("TC_PDP_004 - Verify that product reviews are visible", () => {
+        PDP.addToCartFunctionality();
+        PDP.getProductReviews();
+    });
+
     it('TC_PDP_005 - Verify that price tags are displayed correctly', () => {
         pdp.productPriceVisible();
     });
 
     it('TC_PDP_006 - Verify the availability status of the product', () => {
         pdp.productAvailability();
+    });
+
+    it('TC_PDP_007 - Compare Product', () => {
+        PDP.addToCompareList("Build your own cheap computer");
+        PDP.addToCompareList("Elite Desktop PC");
+        PDP.verifyProductsInCompareList("Build your own cheap computer", "Elite Desktop PC");
+    });
+
+    it("TC_PDP_008 - Email a Friend",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addToCartFunctionality("Gift Card");
+        PDP.emailFriend();
     });
 });

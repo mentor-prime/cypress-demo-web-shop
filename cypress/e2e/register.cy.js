@@ -26,7 +26,7 @@ describe("test", () => {
         registerPage.enterLastName(register.lastName);
         registerPage.enterEmail(email);
         registerPage.enterPassword(register.password);
-        registerPage.enterConfirmPassword(register.confirm_password);
+        registerPage.enterConfirmPassword(register.password);
         registerPage.clickRegisterButton();
         registerPage.verifyRegistrationSuccess();
     });
@@ -129,7 +129,8 @@ describe("test", () => {
     });
 
     it('TC_REGISTER_013 - Verify that any text in password and confirm password field should be masked.', () => {
-        registerPage.enterPassword();
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
         cy.log('Text in password and confirm password field is masked.');
     });
 
@@ -143,13 +144,17 @@ describe("test", () => {
     it('TC_REGISTER_015 - Verify Registration fails When Email is already registered', () => {
         registerPage.enterNames();
         registerPage.AlreadyRegisteredEmail();
-        registerPage.enterPassword();
+        registerPage.enterPassword(register.password);
+        registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegisterButton();
         registerPage.emailAreadyExistErrorMessage();
     });
 
     it('TC_REGISTER_016 - Verify registration fails when entering short password', () => {
-        registerPage.enterMisMatchPassword();
+        registerPage.enterNames();
+        registerPage.AlreadyRegisteredEmail();
+        registerPage.enterPassword(register.short_password);
+        registerPage.enterConfirmPassword(register.short_password);
         registerPage.clickRegisterButton();
         registerPage.shortPassword_ErrorMessage();
     });
@@ -183,5 +188,5 @@ describe("test", () => {
         registerPage.enterConfirmPassword(register.confirm_password);
         registerPage.clickRegisterButton();
         registerPage.invalidEmailError();
-    })
+    });
 });

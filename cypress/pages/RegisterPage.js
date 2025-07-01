@@ -57,10 +57,10 @@ class RegisterPage {
         cy.get(RegisterPageObjects.textbox_lastname).type(registerData.last_name);
     }
 
-    static enterPassword() {
-        cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
-        cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.confrimPassword);
-    }
+    // static enterPassword() {
+    //     cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
+    //     cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.confrimPassword);
+    // }
 
     static clickRegisterButton() {
         cy.get(RegisterPageObjects.button_register).click();
@@ -142,11 +142,11 @@ class RegisterPage {
     static enterEmail(email) {
         cy.get(RegisterPageObjects.textbox_email).type(email);
     }
-    // static enterPassword(password) {
-    //     cy.get(RegisterPageObjects.textbox_password).type(password);
-    // }
+    static enterPassword(password) {
+        cy.get(RegisterPageObjects.textbox_password).type(password);
+    }
     static enterConfirmPassword(confirmPassword) {
-        cy.get(RegisterPageObjects.textbox_confirm_password).type(confirmPassword);
+        cy.get(RegisterPageObjects.textbox_confirm_password).clear().type(confirmPassword);
     }
     // static clickRegisterButton() {
     //     cy.get(RegisterPageObjects.button_register).click();
