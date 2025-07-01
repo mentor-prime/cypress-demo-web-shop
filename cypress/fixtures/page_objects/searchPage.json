@@ -5,11 +5,19 @@
   "search_button": ".button-1.search-box-button",
   "searched_products": ".search-text",
   "searched_product_errormessage": ".result",
-  "warning_message": ".warning",
   "auto_sugguestion": "ul.ui-autocomplete",
   "advanceBox_Checkbox": "#As",
   "priceRange_From": "#Pf",
   "priceRange_TO": "#Pt",
   "advance_SearchButton": ".button-1.search-button",
-  "categorySelection": "#Cid"
+  "categorySelection": "#Cid",
+  "warning_message": ".warning",
+  "prductViewmode": "#products-viewmode",
+  "productGrid": ".product-grid",
+  "productList": ".product-list",
+  "bookscat": ".top-menu > :nth-child(1) > a",
+  "selectPageSize": "#products-pagesize",
+  "countverify": ".product-item",
+  "priceFilter": "select[name=\"products-orderby\"]",
+  "prizeLocator": ".actual-prize"
 }

@@ -18,7 +18,7 @@ describe("Demo Web Shop Search Tests", () => {
     beforeEach('', () => {
         loginPage.accessApplication()
     });
-  
+
     it('TC_SEARCH_001 - Verify that the search bar is displayed on the homepage.', () => {
         loginPage.accessApplication();
         searchPage.verifySearchVisible()
@@ -84,10 +84,30 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.warningMessageonSearchBox();
     });
 
-    it('TC_SEARCH_014 - Verify long search queries.',()=>{
+    it('TC_SEARCH_014 - Verify long search queries.', () => {
         searchPage.typeInSearchTextBox(users.long_querry);
         searchPage.clickSearchButton();
         cy.log("The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.");
+    });
+    it('TC_SEARCH_023 - Sort results by price (low to high)	', () => {
+        searchPage.categoryselection('books');
+        searchPage.priceFilterVerify();
+    });
+    it('TC_SEARCH_024 - Change display count from 4 to 8 or 10 items', () => {
+        searchPage.categoryselection('books');
+        searchPage.countverification(8);
+        searchPage.categoryselection('apparel-shoes');
+        searchPage.countverification(12);
+    });
+    it('TC_SEARCH_025 - Check if results can be viewed as grid', () => {
+        searchPage.categoryselection('books');
+        searchPage.selectGridIcon();
+    });
+    it('TC_SEARCH_026 - Check if results can be viewed as List', () => {
+        searchPage.categoryselection('apparel-shoes');
+        searchPage.selectListIcon();
+        searchPage.categoryselection('camera-photo');
+        searchPage.selectListIcon();
     });
 
     it('TC_SEARCH_015 - Verify system should handle repeated queries properly.', () => {
