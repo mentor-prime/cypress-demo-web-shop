@@ -18,11 +18,16 @@ describe("test", () => {
         loginPage.accessApplication();
     });
 
-    it('TC_PDP_003 - Verify Quantity Update in Cart',()=>{
+    it('TC_PDP_003 - Verify Quantity Update in Cart', () => {
         PDP.addToCartFunctionality();
         PDP.goToShoppingCartPage();
         PDP.enterQuantity(5); // max 5 allowed for this product 
         PDP.updateShoppingCartButton();
         PDP.getTotalPrice();
+    });
+
+    it("TC_PDP_004 - Verify that product reviews are visible", () => {
+        PDP.addToCartFunctionality();
+        PDP.getProductReviews();
     });
 });

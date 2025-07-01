@@ -47,6 +47,12 @@ class PDP {
         cy.get(PDPObjects.item_quantity).clear().type(value);
     }
 
+    static getProductReviews() {
+        cy.get(PDPObjects.product_reviews).first().then(review => {
+            cy.log("First Review: " + review.text())
+        });
+    }
+
 }
 
 export default PDP;
