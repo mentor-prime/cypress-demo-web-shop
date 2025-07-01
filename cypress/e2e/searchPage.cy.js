@@ -98,4 +98,9 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_016 - Verify System should suggest products as the user types.', () => {
         searchPage.autoSugguestion_OptionVisible('lap');
     });
+
+    it('TC_SEARCH_017 - Verify Search should filter the result with price range.', () => {
+        searchPage.searched_Product('lap');
+        searchPage.advanceSearched_OptionClicked('0', '0');
+    });
 });

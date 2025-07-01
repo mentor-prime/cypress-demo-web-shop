@@ -6,5 +6,9 @@
   "searched_products": ".search-text",
   "searched_product_errormessage": ".result",
   "warning_message": ".warning",
-  "auto_sugguestion": "ul.ui-autocomplete"
+  "auto_sugguestion": "ul.ui-autocomplete",
+  "advanceBox_Checkbox": "#As",
+  "priceRange_From": "#Pf",
+  "priceRange_TO": "#Pt",
+  "advance_SearchButton": ".button-1.search-button"
 }
