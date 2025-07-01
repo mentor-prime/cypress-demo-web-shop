@@ -11,8 +11,14 @@
   "update_shoppping_cart_button": ".update-cart-button",
   "item_quantity": ".qty-input",
   "product_total_value": ".product-subtotal",
-  "product_reviews":".product-review-links > :nth-child(1)",
-  "product_name":".product-item",
-  "product_title":".product-title > a",
-  "compare_list_button":".compare-products > .button-2"
+  "product_reviews": ".product-review-links > :nth-child(1)",
+  "product_name": ".product-item",
+  "product_title": ".product-title > a",
+  "compare_list_button": ".compare-products > .button-2",
+  "email_friend_button":".email-a-friend > .button-2",
+  "friend_email_textbox":"#FriendEmail",
+  "your_emailtextbox":"#YourEmailAddress",
+  "personal_message":"#PersonalMessage",
+  "send_email_friend":"form > .buttons > .button-1",
+  "email_friend_succes_message":".result"
 }

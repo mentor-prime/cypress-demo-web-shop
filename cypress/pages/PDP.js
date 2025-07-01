@@ -12,6 +12,7 @@ import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 import register from '../fixtures/test_data/register.json';
+import users from '../fixtures/test_data/users.json';
 
 class PDP {
 
@@ -63,6 +64,15 @@ class PDP {
     static verifyProductsInCompareList(product1, product2) {
         cy.contains(product1).should('be.visible');
         cy.contains(product2).should('be.visible');
+    }
+
+    static emailFriend(){
+        cy.get(PDPObjects.email_friend_button).click();
+        cy.get(PDPObjects.friend_email_textbox).type(register.email);
+        cy.get(PDPObjects.your_emailtextbox).clear().type(users.username);
+        cy.get(PDPObjects.personal_message).type("check out this product");
+        cy.get(PDPObjects.send_email_friend).click();
+        cy.get(PDPObjects.email_friend_succes_message).should('be.visible');
     }
 
 }
