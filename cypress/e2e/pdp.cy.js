@@ -11,7 +11,18 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import PDP from '../../cypress/pages/PDP';
 
 describe("test", () => {
+    beforeEach('', () => {
+        loginPage.accessApplication();
+    });
 
+    it('TC_PDP_003 - Verify Quantity Update in Cart',()=>{
+        PDP.addToCartFunctionality();
+        PDP.goToShoppingCartPage();
+        PDP.enterQuantity(5); // max 5 allowed for this product 
+        PDP.updateShoppingCartButton();
+        PDP.getTotalPrice();
+    });
 });

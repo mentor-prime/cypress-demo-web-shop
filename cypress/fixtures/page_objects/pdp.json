@@ -1,3 +1,14 @@
 {
-  "a": true
+  "a": true,
+  "product_details": ".details",
+  "addToCart_button": ".button-2.product-box-add-to-cart-button",
+  "recipient_name": ".recipient-name",
+  "recipient_email": ".recipient-email",
+  "productATC_button": ".button-1.add-to-cart-button",
+  "sender_name":"#giftcard_2_SenderName",
+  "sender_email":"#giftcard_2_SenderEmail",
+  "shopping_cart_link":".ico-cart > .cart-label",
+  "update_shoppping_cart_button":".update-cart-button",
+  "item_quantity":".qty-input",
+  "product_total_value":".product-subtotal"
 }
