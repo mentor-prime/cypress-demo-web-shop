@@ -11,5 +11,6 @@
   "advanced_search": ".basic-search > .reversed > label",
   "select_category": "#Cid",
   "automatically_search_sub_category": "#advanced-search-block > :nth-child(2) > label",
-  "advance_search_product_title": ".product-title > a"
+  "advance_search_product_title": ".product-title > a",
+  "search_in_product_description":":nth-child(5) > label"
 }

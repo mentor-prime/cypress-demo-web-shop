@@ -99,4 +99,15 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.clickAdvanceSearchButton();
         searchPage.verifyAdvanceSearchProductVisible();
     });
+
+    it.only('TC_SEARCH_020 - Verify functionality of "Search in product descriptions"',()=>{
+        searchPage.typeInSearchTextBox("computer");
+        searchPage.clickSearchButton();
+        searchPage.advancedSearchCheckBox();
+        searchPage.selectCategoryDropDown("Computers");
+        searchPage.clickAutomaticallySearchSubCategory();
+        searchPage.SearchInProductDescriptionsCheckBox();
+        searchPage.clickAdvanceSearchButton();
+        searchPage.verifyAdvanceSearchProductVisible();
+    });
 });

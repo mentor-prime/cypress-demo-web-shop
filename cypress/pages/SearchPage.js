@@ -79,6 +79,10 @@ class SearchPage {
         cy.get(SearchPageObjects.advance_search_product_title).should('be.visible');
     }
 
+    static SearchInProductDescriptionsCheckBox() {
+        cy.get(SearchPageObjects.search_in_product_description).click();
+    }
+
 }
 
 export default SearchPage;
