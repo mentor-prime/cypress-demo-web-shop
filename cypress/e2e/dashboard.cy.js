@@ -38,5 +38,4 @@ describe("test", () => {
       it('TC_DASHBOARD_017 - Verify Popular Tags are visible and clickable', () => {
         DashboardPage.verifypopulartags()
     })
-
 });
