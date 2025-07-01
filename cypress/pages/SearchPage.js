@@ -70,6 +70,12 @@ class SearchPage {
         cy.get(SearchPageObjects.priceRange_TO).type(num2);
         cy.get(SearchPageObjects.advance_SearchButton).click();
     }
+
+    static advanceSearched_categorySelection(textObject){
+        cy.get(SearchPageObjects.advanceBox_Checkbox).check();
+        cy.get(SearchPageObjects.categorySelection).select(textObject);
+        cy.get(SearchPageObjects.advance_SearchButton).click();
+    }
 }
 
 export default SearchPage;

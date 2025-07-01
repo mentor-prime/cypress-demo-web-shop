@@ -10,5 +10,6 @@
   "advanceBox_Checkbox": "#As",
   "priceRange_From": "#Pf",
   "priceRange_TO": "#Pt",
-  "advance_SearchButton": ".button-1.search-button"
+  "advance_SearchButton": ".button-1.search-button",
+  "categorySelection": "#Cid"
 }

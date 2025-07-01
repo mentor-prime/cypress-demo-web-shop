@@ -103,4 +103,9 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.searched_Product('lap');
         searchPage.advanceSearched_PriceTag('0', '0');
     });
+
+    it('TC_SEARCH_018 - Verify Search should respect Category selection while searching', () => {
+        searchPage.searched_Product('lap');
+        searchPage.advanceSearched_categorySelection('Books');
+    });
 });
