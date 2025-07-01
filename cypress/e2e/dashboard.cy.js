@@ -22,6 +22,33 @@ describe("Demo Web Shop Dashboard Tests", () => {
         dashboardPage.DashboardVisit();
     });
 
+    it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
+        dashboardPage.clickOnLogoutButton();
+    });
+
+    it('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', () => {
+        dashboardPage.itemAddToCart();
+        dashboardPage.clickAddToCartbutton();
+        dashboardPage.itemQuantity();
+    });
+
+    it('TC_DASHBOARD_004 - Verify the count displayed on wishlist.', () => {
+        dashboardPage.itemAddToCart();
+        dashboardPage.addToWishListbutton();
+        dashboardPage.wishListQuantity();
+    });
+
+    it('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
+        dashboardPage.categorySectionVisible();
+        dashboardPage.clickBooks();
+        dashboardPage.clickComputers();
+        dashboardPage.clickElectronics();
+        dashboardPage.clickApparelShoes();
+        dashboardPage.clickDigitalDownloads();
+        dashboardPage.clickJewelry();
+        dashboardPage.clickGiftCards();
+    });
+
     it('TC_DASHBOARD_008 - Verify that the community poll accepts inputs and submits correctly.', () => {
         dashboardPage.newUSer_communityPoll_check();
         dashboardPage.DashboardVisit();
@@ -40,4 +67,24 @@ describe("Demo Web Shop Dashboard Tests", () => {
     it('TC_DASHBOARD_011 - Verify news letter subscription on empty Box.', () => {
         dashboardPage.newsletterSubcription();
     });
+
+    it('TC_DASHBOARD_012 - Verify if the website logo is clearly visible on the dashboard.', () => {
+        dashboardPage.verifywebLogoVisible();
+    });
+
+    it('TC_DASHBOARD_013 - Validate if homepage banner (Tricentis ad) is shown.', () => {
+        dashboardPage.verifyBannerAdVisible();
+    });
+
+    it('TC_DASHBOARD_014 - Check Add to Cart functionality for featured product.', () => {
+        dashboardPage.itemAddToCart();
+        dashboardPage.clickAddToCartbutton();
+        dashboardPage.productAddedToCartMessage();
+    });
+
+    it('TC_DASHBOARD_015 - Verify website logo and Title is visible and clickable.', () => {
+        dashboardPage.verifywebLogoVisible();
+        dashboardPage.verifywebLogoVisibleClickable();
+    });
+
 });

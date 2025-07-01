@@ -25,9 +25,11 @@ class LoginPage {
     static enterCredentials() {
         cy.get(LoginObjects.textbox_username).type(usersData.username);
     }
+
     static enterpassword() {
         cy.get(LoginObjects.textbox_password).clear().type(usersData.password);
     }
+
     static verifyUserLoggedIn() {
         cy.get(LoginObjects.textbox_password).type(usersData.password);
     }
