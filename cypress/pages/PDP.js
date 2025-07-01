@@ -13,7 +13,10 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class PDP {
-
+    
+    static productDetailsVisible(){
+        cy.get(PDPObjects.product_details).should('be.visible');
+    }
 }
 
 export default PDP;

@@ -13,5 +13,11 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
 describe("test", () => {
+    beforeEach('', ()=>{
+        loginPage.accessApplication();
+    });
 
+    it('TC_PDP_001 - Verify that product details are displayed correctly', ()=>{
+        pdp.productDetailsVisible();
+    });
 });
