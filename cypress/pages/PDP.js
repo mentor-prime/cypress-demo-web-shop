@@ -49,7 +49,7 @@ class PDP {
 
     static getProductReviews() {
         cy.get(PDPObjects.product_reviews).first().then(review => {
-            cy.log("First Review: " + review.text())
+            cy.log("Reviews: " + review.text())
         });
     }
 
