@@ -101,6 +101,6 @@ describe("Demo Web Shop Search Tests", () => {
 
     it('TC_SEARCH_017 - Verify Search should filter the result with price range.', () => {
         searchPage.searched_Product('lap');
-        searchPage.advanceSearched_OptionClicked('0', '0');
+        searchPage.advanceSearched_PriceTag('0', '0');
     });
 });

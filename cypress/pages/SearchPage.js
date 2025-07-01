@@ -64,7 +64,7 @@ class SearchPage {
         cy.get(SearchPageObjects.auto_sugguestion).should('be.visible');
     }
 
-    static advanceSearched_OptionClicked(num1,num2){
+    static advanceSearched_PriceTag(num1,num2){
         cy.get(SearchPageObjects.advanceBox_Checkbox).check();
         cy.get(SearchPageObjects.priceRange_From).type(num1);
         cy.get(SearchPageObjects.priceRange_TO).type(num2);
