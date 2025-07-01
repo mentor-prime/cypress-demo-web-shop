@@ -100,7 +100,7 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.verifyAdvanceSearchProductVisible();
     });
 
-    it.only('TC_SEARCH_020 - Verify functionality of "Search in product descriptions"',()=>{
+    it('TC_SEARCH_020 - Verify functionality of "Search in product descriptions"', () => {
         searchPage.typeInSearchTextBox("computer");
         searchPage.clickSearchButton();
         searchPage.advancedSearchCheckBox();
@@ -109,5 +109,14 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.SearchInProductDescriptionsCheckBox();
         searchPage.clickAdvanceSearchButton();
         searchPage.verifyAdvanceSearchProductVisible();
+    });
+
+    it('TC_SEARCH_021 - Valid Search',()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterLoginDetails();
+        loginPage.clickOnLoginButton();
+        searchPage.typeInSearchTextBox("computer");
+        searchPage.clickSearchButton();
+        cy.log(" CYPRESS DOESNT ALLOW MULTIPLE BROWSERS SO CAN OPEN MULTIPLE AT SAME TIME");
     });
 });
