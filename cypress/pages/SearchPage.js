@@ -83,6 +83,9 @@ class SearchPage {
         cy.get(SearchPageObjects.search_in_product_description).click();
     }
 
+    static selectManufacturerDropDown(categoryValue) {
+        cy.get(SearchPageObjects.manufacturer).select(categoryValue);
+    }
 }
 
 export default SearchPage;

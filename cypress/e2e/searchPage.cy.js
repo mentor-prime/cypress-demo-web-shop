@@ -111,12 +111,21 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.verifyAdvanceSearchProductVisible();
     });
 
-    it('TC_SEARCH_021 - Valid Search',()=>{
+    it('TC_SEARCH_021 - Valid Search', () => {
         loginPage.accessLoginPage();
         loginPage.enterLoginDetails();
         loginPage.clickOnLoginButton();
         searchPage.typeInSearchTextBox("computer");
         searchPage.clickSearchButton();
         cy.log(" CYPRESS DOESNT ALLOW MULTIPLE BROWSERS SO CAN OPEN MULTIPLE AT SAME TIME");
+    });
+
+    it('TC_SEARCH_022 - Verify results are filtered by manufacturers by selecting a manufacturer',()=>{
+        searchPage.typeInSearchTextBox("Desktop");
+        searchPage.clickSearchButton();
+        searchPage.advancedSearchCheckBox();
+        searchPage.clickAdvanceSearchButton();
+        searchPage.selectManufacturerDropDown("Tricentis");
+        searchPage.verifyAdvanceSearchProductVisible();
     });
 });
