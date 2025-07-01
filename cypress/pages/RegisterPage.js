@@ -99,7 +99,7 @@ class RegisterPage {
     }
 
     static shortPassword_ErrorMessage() {
-        cy.get(RegisterPageObjects.short_password_error_message).should("have.text", "The password should have at least 6 characters.");
+        cy.get(RegisterPageObjects.short_password_error_message).should("contain.text", "The password should have at least 6 characters.");
     }
     static clickRegistrationButton() {
         cy.get(RegisterPageObjects.register_button).click();

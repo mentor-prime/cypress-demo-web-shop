@@ -1,9 +1,15 @@
 {
   "a": true,
-  "searchbar":"#small-searchterms"
+  "searchbar":"#small-searchterms",
   "search_textbox": ".search-box-text.ui-autocomplete-input",
   "search_button": ".button-1.search-box-button",
   "searched_products": ".search-text",
   "searched_product_errormessage": ".result",
-  "warning_message": ".warning"
+  "warning_message": ".warning",
+  "auto_sugguestion": "ul.ui-autocomplete",
+  "advanceBox_Checkbox": "#As",
+  "priceRange_From": "#Pf",
+  "priceRange_TO": "#Pt",
+  "advance_SearchButton": ".button-1.search-button",
+  "categorySelection": "#Cid"
 }

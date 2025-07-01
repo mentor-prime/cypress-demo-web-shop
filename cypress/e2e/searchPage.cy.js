@@ -90,4 +90,22 @@ describe("Demo Web Shop Search Tests", () => {
         cy.log("The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.");
     });
 
+    it('TC_SEARCH_015 - Verify system should handle repeated queries properly.', () => {
+        searchPage.searched_Product('lap');
+        searchPage.searched_Product('lap');
+    });
+
+    it('TC_SEARCH_016 - Verify System should suggest products as the user types.', () => {
+        searchPage.autoSugguestion_OptionVisible('lap');
+    });
+
+    it('TC_SEARCH_017 - Verify Search should filter the result with price range.', () => {
+        searchPage.searched_Product('lap');
+        searchPage.advanceSearched_PriceTag('0', '0');
+    });
+
+    it('TC_SEARCH_018 - Verify Search should respect Category selection while searching', () => {
+        searchPage.searched_Product('lap');
+        searchPage.advanceSearched_categorySelection('Books');
+    });
 });

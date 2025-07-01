@@ -58,6 +58,24 @@ class SearchPage {
         cy.get(SearchPageObjects.search_textbox).type('{enter}');
         cy.log('ENTER IS PRESSED');
     }
+
+    static autoSugguestion_OptionVisible(textObject){
+        cy.get(SearchPageObjects.search_textbox).type(textObject);
+        cy.get(SearchPageObjects.auto_sugguestion).should('be.visible');
+    }
+
+    static advanceSearched_PriceTag(num1,num2){
+        cy.get(SearchPageObjects.advanceBox_Checkbox).check();
+        cy.get(SearchPageObjects.priceRange_From).type(num1);
+        cy.get(SearchPageObjects.priceRange_TO).type(num2);
+        cy.get(SearchPageObjects.advance_SearchButton).click();
+    }
+
+    static advanceSearched_categorySelection(textObject){
+        cy.get(SearchPageObjects.advanceBox_Checkbox).check();
+        cy.get(SearchPageObjects.categorySelection).select(textObject);
+        cy.get(SearchPageObjects.advance_SearchButton).click();
+    }
 }
 
 export default SearchPage;

@@ -14,7 +14,7 @@
   "empty_last_name_error": "span[for='LastName']",
   "empty_email_error": "span[for='Email']",
   "empty_password_error": "span[for='Password']",
-  "empty_confirm_password_error": "span[for='ConfirmPassword']"
+  "empty_confirm_password_error": "span[for='ConfirmPassword']",
   "select_gender": "#gender-male",
   "first_name": "#FirstName",
   "last_name": "#LastName",
@@ -23,7 +23,7 @@
   "confirm_password": "#ConfirmPassword",
   "register_button": "#register-button",
   "email_already_exist_error_message": ".validation-summary-errors > ul > li",
-  "short_password_error_message": ".field-validation-error > span",
+  "short_password_error_message": ".field-validation-error",
   "registration_completed_message": ".result",
   "registration_page_link":".ico-register",
   "registration-page-url":"https://demowebshop.tricentis.com/register",
