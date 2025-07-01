@@ -35,5 +35,8 @@ describe("test", () => {
      it('TC_DASHBOARD_016-Verify manufacturers are visible and clickable', () => {
         dashboardPage.verifymanufacturerdetails()
     })
+      it('TC_DASHBOARD_017 - Verify Popular Tags are visible and clickable', () => {
+        DashboardPage.verifypopulartags()
+    })
 
 });

@@ -43,10 +43,30 @@ class DashboardPage {
         cy.get(DashboardObjects.demoTricentisLogo).click()
         cy.get(DashboardObjects.RecentlyViewedProduct).should('be.visible')
     }
-     static verifymanufacturerdetails() {
+    static verifymanufacturerdetails() {
         cy.get(DashboardObjects.itemforverifyingmanucturer).click()
         cy.get(DashboardObjects.manufacturerLink).click()
         cy.get(DashboardObjects.manufacturerHeading).should('be.visible')
+    }
+    static verifypopulartags() {
+        cy.get(DashboardObjects.popularTagsblock).first().click()
+        cy.url().should('include', 'producttag')
+        cy.go('back');
+        cy.get(DashboardObjects.popularTagsblock).eq(1).click()
+        cy.url().should('include', 'producttag')
+        cy.go('back');
+        cy.get(DashboardObjects.popularTagsblock).eq(2).click()
+        cy.url().should('include', 'producttag')
+        cy.go('back');
+        cy.get(DashboardObjects.popularTagsblock).eq(3).click()
+        cy.url().should('include', 'producttag')
+        cy.go('back');
+        cy.get(DashboardObjects.popularTagsblock).eq(4).click()
+        cy.url().should('include', 'producttag')
+        cy.go('back');
+        cy.get(DashboardObjects.popularTagsblock).eq(5).click()
+        cy.url().should('include', 'producttag')
+        cy.go('back');
     }
 }
 
