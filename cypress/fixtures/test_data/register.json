@@ -5,7 +5,7 @@
     "password": "tester123",
     "confirm_password": "tester123",
     "short_password": "121",
-    "invalid_characters_name":"U$@*()$"
+    "invalid_characters_name":"U$@*()$",
     "first_name": "Test",
     "last_name": "Data",
     "confrimPassword": "tester123",

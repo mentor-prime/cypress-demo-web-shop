@@ -90,4 +90,8 @@ describe("Demo Web Shop Search Tests", () => {
         cy.log("The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.");
     });
 
+    it('TC_SEARCH_015 - Verify system should handle repeated queries properly.', () => {
+        searchPage.searched_Product('lap');
+        searchPage.searched_Product('lap');
+    });
 });
