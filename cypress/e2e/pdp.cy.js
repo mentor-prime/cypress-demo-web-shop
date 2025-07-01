@@ -13,19 +13,23 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
 describe("test", () => {
-    beforeEach('', ()=>{
+    beforeEach('', () => {
         loginPage.accessApplication();
     });
 
-    it('TC_PDP_001 - Verify that product details are displayed correctly', ()=>{
+    it('TC_PDP_001 - Verify that product details are displayed correctly', () => {
         pdp.productDetailsVisible();
     });
 
-    it('TC_PDP_002 - Verify that product can be added to the cart', ()=>{
+    it('TC_PDP_002 - Verify that product can be added to the cart', () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
         pdp.addToCartFunctionality();
+    });
+
+    it('TC_PDP_005 - Verify that price tags are displayed correctly', () => {
+        pdp.productPriceVisible();
     });
 });

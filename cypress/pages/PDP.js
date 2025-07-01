@@ -14,16 +14,20 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class PDP {
-    
-    static productDetailsVisible(){
+
+    static productDetailsVisible() {
         cy.get(PDPObjects.product_details).should('be.visible');
     }
 
-    static addToCartFunctionality(){
+    static addToCartFunctionality() {
         cy.get(PDPObjects.addToCart_button).first().click();
         cy.get(PDPObjects.recipient_name).type(register.first_name);
         cy.get(PDPObjects.recipient_email).type(register.email);
         cy.get(PDPObjects.productATC_button).click();
+    }
+
+    static productPriceVisible(){
+        cy.get(PDPObjects.product_prices).should('be.visible');
     }
 }
 
