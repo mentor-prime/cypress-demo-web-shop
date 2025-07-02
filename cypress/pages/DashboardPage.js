@@ -12,7 +12,7 @@ import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 import dashboard from '../fixtures/test_data/dashboard.json';
-import RegisterPage from '../pages/RegisterPage';
+import registerPage from '../../cypress/pages/RegisterPage';
 
 class DashboardPage {
 
@@ -21,12 +21,12 @@ class DashboardPage {
     }
 
     static newUSer_communityPoll_check() {
-        RegisterPage.accessRegisterPage();
-        RegisterPage.enterNames();
-        const new_email = RegisterPage.generateRandomemail();
+        registerPage.accessRegisterPage();
+        registerPage.enterNames();
+        const new_email = registerPage.generateRandomemail();
         cy.get(RegisterPageObjects.textbox_email).type(new_email);
-        RegisterPage.enter_Password();
-        RegisterPage.clickRegisterButton();
+        registerPage.enter_Password();
+        registerPage.clickRegisterButton();
     }
 
     static Community_Poll_Options(optionText) {
