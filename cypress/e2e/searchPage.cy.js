@@ -99,5 +99,10 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.categoryselection('apparel-shoes')
         searchPage.countverification(12)
     });
+    it('TC_SEARCH_025 - Check if results can be viewed as grid', () => {
+        loginPage.accessApplication();
+        searchPage.categoryselection('books')
+        searchPage.selectGridIcon()
+    })
 
 });
