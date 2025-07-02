@@ -30,5 +30,10 @@ describe("test", () => {
         plp.verifySubCategoryVisible(Categories.notebooks);
         plp.verifySubCategoryVisible(Categories.accessories);
    });
+   it('TC_PLP_003: Verify Desktops category displays desktop items', () => {
+        plp.clickOnCategory(Categories.computers);
+        plp.clickOnSubCategory(Categories.desktops);
+        plp.verifyPageTitle(Categories.desktops);
+    });
 
 });
