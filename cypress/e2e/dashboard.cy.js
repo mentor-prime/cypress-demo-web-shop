@@ -11,6 +11,7 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import DashboardPage from '../../cypress/pages/DashboardPage';
 
 describe("Demo Web Shop Dashboard Tests", () => {
 
@@ -21,6 +22,11 @@ describe("Demo Web Shop Dashboard Tests", () => {
         loginPage.clickOnLoginButton();
         dashboardPage.DashboardVisit();
     });
+
+    it("TC_DASHBOARD_001 - Verify that user information is correctly showed", () => {
+        dashboardPage.clickEmailIcon();
+        dashboardPage.userinfovisibilityverification();
+    })
 
     it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
         dashboardPage.clickOnLogoutButton();
@@ -47,6 +53,16 @@ describe("Demo Web Shop Dashboard Tests", () => {
         dashboardPage.clickDigitalDownloads();
         dashboardPage.clickJewelry();
         dashboardPage.clickGiftCards();
+    });
+
+    it('TC_DASHBOARD_006 - Check the functionality of subscribing to the newsletter.', () => {
+        dashboardPage.verifyNewsletterSubscription();
+        dashboardPage.newsletterverification();
+    });
+
+    it('TC_DASHBOARD_007 - Verify user is able to view to view recent products they navugated to', () => {
+        dashboardPage.visitingProducts();
+        dashboardPage.recentlyviewedrpoductsverfification();
     });
 
     it('TC_DASHBOARD_008 - Verify that the community poll accepts inputs and submits correctly.', () => {
@@ -85,6 +101,21 @@ describe("Demo Web Shop Dashboard Tests", () => {
     it('TC_DASHBOARD_015 - Verify website logo and Title is visible and clickable.', () => {
         dashboardPage.verifywebLogoVisible();
         dashboardPage.verifywebLogoVisibleClickable();
+    });
+
+    it('TC_DASHBOARD_016-Verify manufacturers are visible and clickable', () => {
+        dashboardPage.verifymanufacturerdetails()
+    });
+
+    it('TC_DASHBOARD_017 - Verify Popular Tags are visible and clickable', () => {
+        dashboardPage.verifypopulartags()
+    });
+
+    it('TC_DASHBOARD_018 - Verify footer links are visible and clickable', () => {
+        dashboardPage.verifyInformationfooterlink()
+        dashboardPage.verifyCustomerServicefooterlink()
+        // DashboardPage.verifyfollowusFooterLink()
+        dashboardPage.verifymyAccountFooterLink()
     });
 
 });

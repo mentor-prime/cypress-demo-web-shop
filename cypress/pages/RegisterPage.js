@@ -13,7 +13,7 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
-
+import registerData from '../../cypress/fixtures/test_data/register.json';
 class RegisterPage {
     static accessRegistrationPage() {
         cy.visit("/register");

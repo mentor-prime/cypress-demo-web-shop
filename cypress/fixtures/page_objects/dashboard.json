@@ -38,5 +38,30 @@
   "gift_cards": ".list > :nth-child(7) > a",
   "website_header_logo": ".header-logo > a > img",
   "banner_ad": "[href=\"https://www.tricentis.com/speed/\"]",
-  "shopping_cart_message": ".content"
+  "shopping_cart_message": ".content",
+  "firstname": "#FirstName",
+  "lastname": "#LastName",
+  "email": "#Email",
+  "emailIcon": "div[class='header-links'] a[class='account']",
+  "newsletter": "#newsletter-email",
+  "newsLetterSubscribeButton": "#newsletter-subscribe-button",
+  "messageID": "#newsletter-result-block",
+  "categoryBooks": ".top-menu > :nth-child(1) > a",
+  "bookName": ":nth-child(1) > .product-item > .picture > a > img",
+  "categoryComputers": ".top-menu > :nth-child(2) > [href='/computers']",
+  "noteBook": ":nth-child(2) > .sub-category-item > .picture > a > img",
+  "firstnotebook": ".picture > a > img",
+  "demoTricentisLogo": ".header-logo > a > img",
+  "RecentlyViewedProduct": ".block-recently-viewed-products > .listbox",
+  "itemforverifyingmanucturer":"div:nth-child(7) div:nth-child(1) div:nth-child(2) h2:nth-child(1) a:nth-child(1)",
+  "manufacturerLink":"a[href='/tricentis']",
+  "manufacturerHeading":"div[class='page-title'] h1",
+  "popularTagsblock": ".block-popular-tags ul li a",
+  "informationboxonfooter":".footer .information a",
+  "customerServiceFooterLink":".footer .customer-service a",
+  "myAccountFooterLink":".footer .my-account a",
+  "followUsFooterLink":".footer .follow-us a"
+
+
+
 }

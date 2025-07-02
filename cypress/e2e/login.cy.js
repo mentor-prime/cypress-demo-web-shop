@@ -18,6 +18,13 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.accessLoginPage();
     });
 
+    it('Demo Web Shop Login Tests', () => {
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+    });
+
     it('TC_LOGIN_001 - Verify login with valid credentials', ()=>{
         loginPage.accessApplication();
         loginPage.accessLoginPage();
@@ -72,6 +79,7 @@ describe('Demo Web Shop Login Tests', () => {
         loginPage.clickOnLoginButton();
         cy.log(' a user can log out and then log in again successfully');
     });
+
 
     it('TC_LOGIN_008 - Verify that login fails if both email and password are incorrect.', () => {
         loginPage.invalidLoginCredentials();
