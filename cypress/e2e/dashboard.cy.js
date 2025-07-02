@@ -12,14 +12,79 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 import DashboardPage from '../../cypress/pages/DashboardPage';
-describe("test", () => {
-    beforeEach('', () => {
+describe("Demo Web Shop Dashboard Tests", () => {
+    beforeEach(() => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
+        dashboardPage.DashboardVisit();
+    });
 
-    })
+    it('TC_DASHBOARD_002 - Verify that logout link is working properly', () => {
+        dashboardPage.clickOnLogoutButton();
+    });
+
+    it('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', () => {
+        dashboardPage.itemAddToCart();
+        dashboardPage.clickAddToCartbutton();
+        dashboardPage.itemQuantity();
+    });
+
+    it('TC_DASHBOARD_004 - Verify the count displayed on wishlist.', () => {
+        dashboardPage.itemAddToCart();
+        dashboardPage.addToWishListbutton();
+        dashboardPage.wishListQuantity();
+    });
+
+    it('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', () => {
+        dashboardPage.categorySectionVisible();
+        dashboardPage.clickBooks();
+        dashboardPage.clickComputers();
+        dashboardPage.clickElectronics();
+        dashboardPage.clickApparelShoes();
+        dashboardPage.clickDigitalDownloads();
+        dashboardPage.clickJewelry();
+        dashboardPage.clickGiftCards();
+    });
+
+    it('TC_DASHBOARD_008 - Verify that the community poll accepts inputs and submits correctly.', () => {
+        dashboardPage.newUSer_communityPoll_check();
+        dashboardPage.DashboardVisit();
+        dashboardPage.Community_Poll_Options('Good');
+        dashboardPage.VoteButtonClick();
+    });
+
+    it('TC_DASHBOARD_009 - Verify that clicking the Gift Cards category link correctly displays gift card products.', () => {
+        dashboardPage.giftCardProduct();
+    });
+
+    it('TC_DASHBOARD_010 - Verify if featured products section is visible.', () => {
+        dashboardPage.featureProduct_visible();
+    });
+
+    it('TC_DASHBOARD_011 - Verify news letter subscription on empty Box.', () => {
+        dashboardPage.newsletterSubcription();
+    });
+
+    it('TC_DASHBOARD_012 - Verify if the website logo is clearly visible on the dashboard.', () => {
+        dashboardPage.verifywebLogoVisible();
+    });
+
+    it('TC_DASHBOARD_013 - Validate if homepage banner (Tricentis ad) is shown.', () => {
+        dashboardPage.verifyBannerAdVisible();
+    });
+
+    it('TC_DASHBOARD_014 - Check Add to Cart functionality for featured product.', () => {
+        dashboardPage.itemAddToCart();
+        dashboardPage.clickAddToCartbutton();
+        dashboardPage.productAddedToCartMessage();
+    });
+
+    it('TC_DASHBOARD_015 - Verify website logo and Title is visible and clickable.', () => {
+        dashboardPage.verifywebLogoVisible();
+        dashboardPage.verifywebLogoVisibleClickable();
+    });
     it("TC_DASHBOARD_001 - Verify that user information is correctly showed", () => {
         dashboardPage.clickEmailIcon();
         dashboardPage.userinfovisibilityverification();
@@ -36,12 +101,12 @@ describe("test", () => {
         dashboardPage.verifymanufacturerdetails()
     })
     it('TC_DASHBOARD_017 - Verify Popular Tags are visible and clickable', () => {
-        DashboardPage.verifypopulartags()
+        dashboardPage.verifypopulartags()
     })
     it('TC_DASHBOARD_018 - Verify footer links are visible and clickable', () => {
-        DashboardPage.verifyInformationfooterlink()
-        DashboardPage.verifyCustomerServicefooterlink()
+        dashboardPage.verifyInformationfooterlink()
+        dashboardPage.verifyCustomerServicefooterlink()
         // DashboardPage.verifyfollowusFooterLink()
-        DashboardPage.verifymyAccountFooterLink()
+        dashboardPage.verifymyAccountFooterLink()
     })
 });

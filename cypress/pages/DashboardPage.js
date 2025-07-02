@@ -16,6 +16,10 @@ class DashboardPage {
     static clickEmailIcon() {
         cy.get(DashboardObjects.emailIcon).click()
     }
+    static DashboardVisit()
+    {
+        cy.visit('/')
+    }
     static userinfovisibilityverification() {
         cy.get(DashboardObjects.firstname).click().should('have.value', "Test");
 
