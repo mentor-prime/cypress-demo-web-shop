@@ -95,4 +95,13 @@ describe("test", () => {
         PDP.addToCartFunctionality();
         PDP.verifyProductStartRatingVisible();
     });
+
+    it('TC_PDP_020 - missing only recipient emial on product named  Virtual gift card ',()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addToCartFunctionalityNoRecipientEmail();
+        PDP.productAddedToCartMessage();
+    });
 });
