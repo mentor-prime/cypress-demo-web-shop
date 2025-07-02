@@ -23,7 +23,7 @@ class DashboardPage {
         registerPage.enterNames();
         const new_email = registerPage.generateRandomemail();
         cy.get(RegisterPageObjects.textbox_email).type(new_email);
-        registerPage.enterPassword();
+        registerPage.enter_Password();
         registerPage.clickRegisterButton();
     }
 
