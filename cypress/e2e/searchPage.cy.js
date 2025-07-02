@@ -90,19 +90,24 @@ describe("Demo Web Shop Search Tests", () => {
         cy.log("The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.");
     });
     it('TC_SEARCH_023 - Sort results by price (low to high)	', () => {
-        searchPage.categoryselection('books')
-        searchPage.priceFilterVerify()
+        searchPage.categoryselection('books');
+        searchPage.priceFilterVerify();
     });
     it('TC_SEARCH_024 - Change display count from 4 to 8 or 10 items', () => {
-        searchPage.categoryselection('books')
-        searchPage.countverification(8)
-        searchPage.categoryselection('apparel-shoes')
-        searchPage.countverification(12)
+        searchPage.categoryselection('books');
+        searchPage.countverification(8);
+        searchPage.categoryselection('apparel-shoes');
+        searchPage.countverification(12);
     });
     it('TC_SEARCH_025 - Check if results can be viewed as grid', () => {
-        loginPage.accessApplication();
-        searchPage.categoryselection('books')
-        searchPage.selectGridIcon()
-    })
+        searchPage.categoryselection('books');
+        searchPage.selectGridIcon();
+    });
+    it('TC_SEARCH_026 - Check if results can be viewed as List', () => {
+        searchPage.categoryselection('apparel-shoes');
+        searchPage.selectListIcon();
+        searchPage.categoryselection('camera-photo');
+        searchPage.selectListIcon();
+    });
 
 });
