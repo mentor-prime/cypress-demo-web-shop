@@ -11,7 +11,65 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import Categories from '../../cypress/fixtures/test_data/plp.json';
+
 
 describe("test", () => {
+     beforeEach(() => {
+        loginPage.accessApplication();
+    });
+    it('TC_PLP_001 - Verify Book Category', ()=>{
+        plp.clickOnCategory(Categories.books);
+        plp.verifyPageTitle(Categories.books);
+    });
+        it('TC_PLP_002: Verify Computers category displays desktops, notebooks, and accessories', () => {
+        plp.clickOnCategory(Categories.computers);
+        plp.verifyPageTitle(Categories.computers);
+
+        plp.verifySubCategoryVisible(Categories.desktops);
+        plp.verifySubCategoryVisible(Categories.notebooks);
+        plp.verifySubCategoryVisible(Categories.accessories);
+   });
+   it('TC_PLP_003: Verify Desktops category displays desktop items', () => {
+        plp.clickOnCategory(Categories.computers);
+        plp.clickOnSubCategory(Categories.desktops);
+        plp.verifyPageTitle(Categories.desktops);
+    });
+     it('TC_PLP_004: Verify Notebooks category displays notebook items', () => {
+        plp.clickOnCategory(Categories.computers);
+        plp.clickOnSubCategory(Categories.notebooks);
+        plp.verifyPageTitle(Categories.notebooks);
+    });
+    it('TC_PLP_005: Verify Accessories category displays accessory items', () => {
+        plp.clickOnCategory(Categories.computers);
+        plp.clickOnSubCategory(Categories.accessories);
+        plp.verifyPageTitle(Categories.accessories);
+    });
+     it('TC_PLP_006: Verify Electronics category displays subcategories', () => {
+        plp.clickOnCategory(Categories.electronics);
+        plp.verifyPageTitle(Categories.electronics);
+
+        plp.verifySubCategoryVisible(Categories.cameraPhoto);
+        plp.verifySubCategoryVisible(Categories.cellPhones);
+    });
+    it('TC_PLP_007: Verify Camera & Photo category displays camera items', () => {
+        plp.clickOnCategory(Categories.electronics);
+        plp.clickOnSubCategory(Categories.cameraPhoto);
+        plp.verifyPageTitle(Categories.cameraPhoto);
+    });
+    it('TC_PLP_008: Verify Cell Phones category displays cell phone items', () => {
+        plp.clickOnCategory(Categories.electronics);
+        plp.clickOnSubCategory(Categories.cellPhones);
+        plp.verifyPageTitle(Categories.cellPhones);
+    });
+    it('TC_PLP_009: Verify Apparel category displays various clothing and footwear', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.verifyPageTitle(Categories.apparelandshoes);
+    });
+    it('TC_PLP_010: Verify Jewelry category displays variety of jewelry products', () => {
+        plp.clickOnCategory(Categories.jewelry);
+        plp.verifyPageTitle(Categories.jewelry);
+    });
+
 
 });
