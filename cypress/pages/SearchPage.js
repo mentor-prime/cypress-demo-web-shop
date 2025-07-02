@@ -27,17 +27,17 @@ class SearchPage {
         cy.get(SearchPageObjects.searched_product_errormessage).should('contain.text', ' No products were found that matched your criteria.');
     }
 
-    static emptySearchField(){
+    static emptySearchField() {
         cy.get(SearchPageObjects.search_button).click();
         cy.on('window:alert', (text) => {
-        expect(text).to.equal('Please enter some search keyword');
+            expect(text).to.equal('Please enter some search keyword');
         });
     }
 
-    static warningMessageonSearchBox(){
-        cy.get(SearchPageObjects.warning_message).should('contain.text' , 'Search term minimum length is 3 characters');
+    static warningMessageonSearchBox() {
+        cy.get(SearchPageObjects.warning_message).should('contain.text', 'Search term minimum length is 3 characters');
     }
-  
+
     static clickSearchTextBox() {
         cy.get(SearchPageObjects.search_textbox).click();
     }
@@ -57,6 +57,34 @@ class SearchPage {
     static searchUsingEnter() {
         cy.get(SearchPageObjects.search_textbox).type('{enter}');
         cy.log('ENTER IS PRESSED');
+    }
+
+    static categoryselection(Url) {
+        cy.visit(`//${Url}`);
+    }
+    static selectListIcon() {
+        cy.get(SearchPageObjects.prductViewmode).should('be.visible').select("List")
+        cy.get(SearchPageObjects.productList).should('be.visible')
+    }
+    static selectGridIcon() {
+        cy.get(SearchPageObjects.prductViewmode).should('be.visible').select("Grid")
+        cy.get(SearchPageObjects.productGrid).should('be.visible')
+    }
+    static countverification(count) {
+        cy.get(SearchPageObjects.selectPageSize).select(count.toString());
+        cy.get(SearchPageObjects.countverify).should('have.length.lte', count);
+    }
+    static priceFilterVerify() {
+        let p = ''
+        cy.get(SearchPageObjects.priceFilter).select('Price: Low to High');
+        cy.get(SearchPageObjects.productGrid + ' .actual-price').then($prices => {
+            const priceArray = $prices.toArray().map(el =>
+                parseFloat(el.innerText.replace('$', ''))
+            );
+            cy.log('Prices: ' + priceArray.join(', '));
+            const sorted = [...priceArray].sort((a, b) => a - b);
+            expect(priceArray).to.deep.equal(sorted);
+        });
     }
 }
 

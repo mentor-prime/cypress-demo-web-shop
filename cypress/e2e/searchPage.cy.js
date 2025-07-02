@@ -18,7 +18,7 @@ describe("Demo Web Shop Search Tests", () => {
     beforeEach('', () => {
         loginPage.accessApplication()
     });
-  
+
     it('TC_SEARCH_001 - Verify that the search bar is displayed on the homepage.', () => {
         loginPage.accessApplication();
         searchPage.verifySearchVisible()
@@ -84,10 +84,15 @@ describe("Demo Web Shop Search Tests", () => {
         searchPage.warningMessageonSearchBox();
     });
 
-    it('TC_SEARCH_014 - Verify long search queries.',()=>{
+    it('TC_SEARCH_014 - Verify long search queries.', () => {
         searchPage.typeInSearchTextBox(users.long_querry);
         searchPage.clickSearchButton();
         cy.log("The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.");
+    });
+    it('TC_SEARCH_023 - Sort results by price (low to high)	', () => {
+        loginPage.accessApplication();
+        searchPage.categoryselection('books')
+        searchPage.priceFilterVerify()
     });
 
 });
