@@ -16,11 +16,11 @@ import users from '../fixtures/test_data/users.json';
 
 class PDP {
 
-    static productPriceVisible(){
+    static productPriceVisible() {
         cy.get(PDPObjects.product_prices).should('be.visible');
     }
 
-    static productAvailability(){
+    static productAvailability() {
         cy.get(PDPObjects.laptop_click).click();
         cy.get(PDPObjects.product_availability).should('contain.text', 'In stock');
     }
@@ -28,7 +28,16 @@ class PDP {
         cy.get(PDPObjects.product_details).should('be.visible');
     }
 
-    static product_Image_Visible(){
+    static product_Image_Visible() {
+        cy.get(PDPObjects.laptop_click).click();
+        cy.get(PDPObjects.image_visible).should('be.visible');
+    }
+
+    static product_visibility_DifferentDevices() {
+        cy.viewport('macbook-15');
+        cy.viewport('ipad-2');
+        cy.viewport('iphone-x');
+        cy.viewport('samsung-note9');
         cy.get(PDPObjects.laptop_click).click();
         cy.get(PDPObjects.image_visible).should('be.visible');
     }
@@ -79,7 +88,7 @@ class PDP {
         cy.contains(product2).should('be.visible');
     }
 
-    static emailFriend(){
+    static emailFriend() {
         cy.get(PDPObjects.email_friend_button).click();
         cy.get(PDPObjects.friend_email_textbox).type(register.email);
         cy.get(PDPObjects.your_emailtextbox).clear().type(users.username);

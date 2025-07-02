@@ -69,4 +69,8 @@ describe("test", () => {
     it('TC_PDP_009 - Verify that clicking on the product image enlarges it', () => {
         pdp.product_Image_Visible();
     });
+
+    it('TC_PDP_010 - Verify Product Description Loads Properly on Different Devices', () => {
+        pdp.product_visibility_DifferentDevices();
+    });
 });
