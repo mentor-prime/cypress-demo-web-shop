@@ -75,14 +75,14 @@ describe("test", () => {
         PDP.productAddedToCartMessage();
     });
 
-    it('TC_PDP_014 - Add Product to Cart with Empty Quantity field.',()=>{
+    it('TC_PDP_014 - Add Product to Cart with Empty Quantity field.', () => {
         PDP.specificItemAddToCart("Build your own cheap computer");
         PDP.emptyQuantity();
         PDP.computerAddToCartButton();
         PDP.productAddedToCartMessage();
     });
 
-    it('TC_PDP_015 - Verify the Product added quantity matches the Cart quantity',()=>{
+    it('TC_PDP_015 - Verify the Product added quantity matches the Cart quantity', () => {
         DashboardPage.clickBooks();
         PDP.clickOnFirstProduct();
         PDP.enterQuantity(2);
@@ -91,7 +91,7 @@ describe("test", () => {
         PDP.verifyEnteredQuantity(2);
     });
 
-    it('TC_PDP_016 - Verify that product rating stars are visible.',()=>{
+    it('TC_PDP_016 - Verify that product rating stars are visible.', () => {
         PDP.addToCartFunctionality();
         PDP.verifyProductStartRatingVisible();
     });
