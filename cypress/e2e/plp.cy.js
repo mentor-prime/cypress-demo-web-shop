@@ -40,5 +40,10 @@ describe("test", () => {
         plp.clickOnSubCategory(Categories.notebooks);
         plp.verifyPageTitle(Categories.notebooks);
     });
+    it('TC_PLP_005: Verify Accessories category displays accessory items', () => {
+        plp.clickOnCategory(Categories.computers);
+        plp.clickOnSubCategory(Categories.accessories);
+        plp.verifyPageTitle(Categories.accessories);
+    });
 
 });
