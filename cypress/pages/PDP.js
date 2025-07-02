@@ -89,6 +89,7 @@ class PDP {
         cy.get(PDPObjects.apprealShoes).click()
         cy.get(PDPObjects.apperalShoesImg).should('be.visible')
     }
+   
 }
 
 export default PDP;
