@@ -77,4 +77,13 @@ describe("test", () => {
     it('TC_PDP_011 - veify that stock availibilty is shown for respective product', () => {
         pdp.productAvailability();
     });
+
+    it('TC_PDP_012 - Validate Email a Friend functionality with Empty fields', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addToCartFunctionality("Gift Card");
+        PDP.friendEmailFunctionality_emptyField();
+    });
 });

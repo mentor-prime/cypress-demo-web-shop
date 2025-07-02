@@ -88,6 +88,13 @@ class PDP {
         cy.contains(product2).should('be.visible');
     }
 
+    static friendEmailFunctionality_emptyField(){
+        cy.get(PDPObjects.email_friend_button).click();
+        cy.get(PDPObjects.personal_message).type("check out this product");
+        cy.get(PDPObjects.send_email_friend).click();
+        cy.get(PDPObjects.empty_emailfriend_error).should('be.visible');
+    }
+
     static emailFriend() {
         cy.get(PDPObjects.email_friend_button).click();
         cy.get(PDPObjects.friend_email_textbox).type(register.email);

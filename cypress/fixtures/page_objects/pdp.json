@@ -18,6 +18,7 @@
   "product_name": ".product-item",
   "product_title": ".product-title > a",
   "image_visible" : "#main-product-img-31",
+  "empty_emailfriend_error": ".field-validation-error > span",
   "compare_list_button": ".compare-products > .button-2",
   "email_friend_button":".email-a-friend > .button-2",
   "friend_email_textbox":"#FriendEmail",
