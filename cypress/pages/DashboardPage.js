@@ -12,6 +12,9 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import registerPage from '../pages/RegisterPage';
+import dashboard from '../fixtures/test_data/dashboard.json'; ;
+
 class DashboardPage {
     static clickEmailIcon() {
         cy.get(DashboardObjects.emailIcon).click()
