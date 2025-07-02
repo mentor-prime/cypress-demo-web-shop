@@ -65,4 +65,25 @@ describe("test", () => {
         PDP.addToCartFunctionality("Gift Card");
         PDP.emailFriend();
     });
+
+    it('TC_PDP_009 - Verify that clicking on the product image enlarges it', () => {
+        pdp.product_Image_Visible();
+    });
+
+    it('TC_PDP_010 - Verify Product Description Loads Properly on Different Devices', () => {
+        pdp.product_visibility_DifferentDevices();
+    });
+
+    it('TC_PDP_011 - veify that stock availibilty is shown for respective product', () => {
+        pdp.productAvailability();
+    });
+
+    it('TC_PDP_012 - Validate Email a Friend functionality with Empty fields', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addToCartFunctionality("Gift Card");
+        PDP.friendEmailFunctionality_emptyField();
+    });
 });
