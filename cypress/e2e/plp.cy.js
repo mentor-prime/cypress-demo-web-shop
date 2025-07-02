@@ -62,6 +62,10 @@ describe("test", () => {
         plp.clickOnSubCategory(Categories.cellPhones);
         plp.verifyPageTitle(Categories.cellPhones);
     });
+    it('TC_PLP_009: Verify Apparel category displays various clothing and footwear', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.verifyPageTitle(Categories.apparelandshoes);
+    });
 
 
 });
