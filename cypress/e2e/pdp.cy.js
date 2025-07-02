@@ -57,7 +57,7 @@ describe("test", () => {
         PDP.verifyProductsInCompareList("Build your own cheap computer", "Elite Desktop PC");
     });
 
-    it("TC_PDP_008 - Email a Friend",()=>{
+    it("TC_PDP_008 - Email a Friend", () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
@@ -65,4 +65,13 @@ describe("test", () => {
         PDP.addToCartFunctionality("Gift Card");
         PDP.emailFriend();
     });
+    it.only("TC_PDP_017 - Verify that the product picture is displayed", () => {
+
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.productImageVisibility()
+
+    })
 });
