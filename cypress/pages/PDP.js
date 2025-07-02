@@ -99,6 +99,18 @@ class PDP {
         cy.get(PDPObjects.shoppingcartClick).click()
         cy.get(PDPObjects.cartSection).should('be.visible').and('contain.text', 'Smartphone')
     }
+    static customemrsWhoBoughtThisAlsoBought() {
+        cy.get(PDPObjects.electronicsCategory).click()
+        cy.get(PDPObjects.cameraPhotoClick).click()
+        cy.get(PDPObjects.camcoderClick).click()
+        cy.get(PDPObjects.apperalCategory).click()
+        cy.get(PDPObjects.apprealShoes).click()
+        cy.get(PDPObjects.apperalShoesImg).should('be.visible')
+        cy.get(PDPObjects.apperaAddtoCart).click()
+        cy.get(PDPObjects.successNotification).should('be.visible')
+        cy.get(PDPObjects.shoppingcartClick).click()
+        cy.get(PDPObjects.cartSection).should('be.visible').and('contain.text', "50's Rockabilly Polka Dot Top JR Plus Size")
+    }
 
 }
 

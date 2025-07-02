@@ -80,4 +80,11 @@ describe("test", () => {
         loginPage.clickOnLoginButton();
         PDP.addRelatedProductsToCart()
     })
+    it("TC_PDP_019 - Verify that the product picture is displayed", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.customemrsWhoBoughtThisAlsoBought()
+    })
 });
