@@ -52,10 +52,15 @@ describe("test", () => {
         plp.verifySubCategoryVisible(Categories.cameraPhoto);
         plp.verifySubCategoryVisible(Categories.cellPhones);
     });
-        it.only('TC_PLP_007: Verify Camera & Photo category displays camera items', () => {
+    it('TC_PLP_007: Verify Camera & Photo category displays camera items', () => {
         plp.clickOnCategory(Categories.electronics);
         plp.clickOnSubCategory(Categories.cameraPhoto);
         plp.verifyPageTitle(Categories.cameraPhoto);
+    });
+    it('TC_PLP_008: Verify Cell Phones category displays cell phone items', () => {
+        plp.clickOnCategory(Categories.electronics);
+        plp.clickOnSubCategory(Categories.cellPhones);
+        plp.verifyPageTitle(Categories.cellPhones);
     });
 
 
