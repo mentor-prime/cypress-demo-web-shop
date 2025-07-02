@@ -73,4 +73,8 @@ describe("test", () => {
     it('TC_PDP_010 - Verify Product Description Loads Properly on Different Devices', () => {
         pdp.product_visibility_DifferentDevices();
     });
+
+    it('TC_PDP_011 - veify that stock availibilty is shown for respective product', () => {
+        pdp.productAvailability();
+    });
 });
