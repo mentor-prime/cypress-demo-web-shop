@@ -11,10 +11,30 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import Categories from '../../cypress/fixtures/test_data/plp.json';
 
 
 class PLP {
+    static DashboardVisit() {
+        cy.visit('/');
+    }
 
+    static clickOnCategory(categoryName) {
+    cy.get(PLPObjects.categoryMenu).contains(categoryName).click();
+  }
+
+  static clickOnSubCategory(subCategoryName) {
+    cy.get(PLPObjects.subCategoryBlock).contains(subCategoryName).click();
+  }
+
+  static verifyPageTitle(expectedTitle) {
+    cy.get(PLPObjects.pageTitle).should('have.text', expectedTitle);
+  }
+
+  static verifySubCategoryVisible(subCategoryText) {
+    cy.get(PLPObjects.subCategoryBlock).contains(subCategoryText).should('be.visible');
+  }
 }
 
 export default PLP;
+

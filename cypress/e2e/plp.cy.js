@@ -11,7 +11,24 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import Categories from '../../cypress/fixtures/test_data/plp.json';
+
 
 describe("test", () => {
+     beforeEach(() => {
+        loginPage.accessApplication();
+    });
+    it('TC_PLP_001 - Verify Book Category', ()=>{
+        plp.clickOnCategory(Categories.books);
+        plp.verifyPageTitle(Categories.books);
+    });
+        it('TC_PLP_002: Verify Computers category displays desktops, notebooks, and accessories', () => {
+        plp.clickOnCategory(Categories.computers);
+        plp.verifyPageTitle(Categories.computers);
+
+        plp.verifySubCategoryVisible(Categories.desktops);
+        plp.verifySubCategoryVisible(Categories.notebooks);
+        plp.verifySubCategoryVisible(Categories.accessories);
+   });
 
 });
