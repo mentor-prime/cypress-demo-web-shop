@@ -57,10 +57,10 @@ class RegisterPage {
         cy.get(RegisterPageObjects.textbox_lastname).type(registerData.last_name);
     }
 
-    // static enterPassword() {
-    //     cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
-    //     cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.confrimPassword);
-    // }
+    static enter_Password() {
+        cy.get(RegisterPageObjects.textbox_password).type(registerData.password);
+        cy.get(RegisterPageObjects.textbox_confirm_password).type(registerData.confrimPassword);
+    }
 
     static clickRegisterButton() {
         cy.get(RegisterPageObjects.button_register).click();
