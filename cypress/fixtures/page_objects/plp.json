@@ -1,3 +1,19 @@
 {
-  "a": true
+  "a": true,
+    "categoryMenu":"ul.top-menu",
+    "subCategoryBlock":"div.block-category-navigation",
+    "pageTitle":"div.page-title h1",
+    "availabilityStatus":"div.stock span.value",
+    "addToCartButtons":"input.button-2.product-box-add-to-cart-button",
+    "productTitles": ".product-title",
+    "productImages": ".product-item img",
+    "productPrices": ".prices",
+    "productPerPage": "#products-pagesize",
+    "productGridItems": ".product-item",
+    "nextPage": ".next-page",
+    "previousPage": ".previous-page",
+    "listViewProducts": ".product-list",
+    "gridViewProducts": ".product-grid",
+    "viewModeDropdown": "#products-viewmode",
+    "ratingStars": ".rating"
 }

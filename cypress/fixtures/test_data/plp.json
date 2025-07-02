@@ -1,0 +1,12 @@
+
+{
+    "a": true,
+    "books": "Books",
+    "computers": "Computers",
+    "desktops": "Desktops",
+    "notebooks": "Notebooks",
+    "accessories": "Accessories",
+    "cameraPhoto": "Camera, photo",
+    "cellPhones": "Cell phone",
+    "electronics": "Electronics"
+}
