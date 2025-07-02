@@ -7,6 +7,8 @@ import PRObjects from '../fixtures/page_objects/passwordRecovery.json';
 import PDPObjects from '../fixtures/page_objects/pdp.json';
 import PLPObjects from '../fixtures/page_objects/plp.json';
 import RegisterPageObjects from '../fixtures/page_objects/registerPage.json';
+import dashboard from '../fixtures/test_data/dashboard.json'; 
+import registerPage from '../pages/RegisterPage',
 import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
