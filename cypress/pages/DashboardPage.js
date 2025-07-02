@@ -154,6 +154,11 @@ class DashboardPage {
         cy.get(DashboardObjects.website_header_logo).click();
     }
 
+    static productAddedToCartMessage() {
+        cy.get(DashboardObjects.shopping_cart_message).should('be.visible');
+        cy.log("The product has been added to your shopping cart");
+    }
+
 }
 
 export default DashboardPage;
