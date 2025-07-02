@@ -89,7 +89,17 @@ class PDP {
         cy.get(PDPObjects.apprealShoes).click()
         cy.get(PDPObjects.apperalShoesImg).should('be.visible')
     }
-   
+    static addRelatedProductsToCart() {
+        cy.get(PDPObjects.electronicsCategory).click()
+        cy.get(PDPObjects.cameraPhotoClick).click()
+        cy.get(PDPObjects.camcoderClick).click()
+        cy.get(PDPObjects.SmartPhoneInRelatedProducts).click()
+        cy.get(PDPObjects.SmartPhoneAddToCart).click()
+        cy.get(PDPObjects.successNotification).should('be.visible')
+        cy.get(PDPObjects.shoppingcartClick).click()
+        cy.get(PDPObjects.cartSection).should('be.visible').and('contain.text', 'Smartphone')
+    }
+
 }
 
 export default PDP;

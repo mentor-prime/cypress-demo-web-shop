@@ -73,5 +73,11 @@ describe("test", () => {
         PDP.productImageVisibility()
 
     })
-   
+    it("TC_PDP_018 - Veirfy user is able to add  a related product to cart", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addRelatedProductsToCart()
+    })
 });
