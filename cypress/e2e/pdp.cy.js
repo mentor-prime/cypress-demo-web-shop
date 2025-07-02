@@ -80,7 +80,7 @@ describe("test", () => {
         loginPage.clickOnLoginButton();
         PDP.addRelatedProductsToCart()
     })
-    it("TC_PDP_019 - Verify that the product picture is displayed", () => {
+    it("TC_PDP_019 - Veirfy user is able to add  a (Customers who bought this item also bought) product to cart", () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
