@@ -111,6 +111,29 @@ class PDP {
         cy.get(PDPObjects.shoppingcartClick).click()
         cy.get(PDPObjects.cartSection).should('be.visible').and('contain.text', "50's Rockabilly Polka Dot Top JR Plus Size")
     }
+    static virtualGiftCardClick() {
+        cy.get(PDPObjects.virtualGiftCardClick).click()
+    }
+    static entersendernameOnvirtualGiftCard() {
+        cy.get(PDPObjects.sender_name).click().type(users.name)
+    }
+    static enterSenderEmailOnvirtualGiftCard() {
+        cy.get(PDPObjects.sender_email).click().type(users.username)
+    }
+    static missingRecipientEmailOnvirtualGiftCard() {
+        cy.get(PDPObjects.recipient_email).clear().click()
+    }
+    static missingRecipientNameOnvirtualGiftCard() {
+        cy.get(PDPObjects.recipient_name).clear().click()
+    }
+    static clickonAddtoCartForVirtualGiftCard() {
+        cy.get(PDPObjects.clickonAddtoCartForVirtualGiftCard).click()
+    }
+    static ErrorBarOnvirtualGiftCard() {
+        cy.get(PDPObjects.errorBarOnMissingEmialOnVirtualCard).should('be.visible')
+        cy.get(PDPObjects.missingNameOnVirtualCard).should('be.visible').and('have.text', 'Enter valid recipient name')
+        cy.get(PDPObjects.missingEmialOnVirtualCard).should('be.visible').and('have.text', 'Enter valid recipient email')
+    }
 
 }
 
