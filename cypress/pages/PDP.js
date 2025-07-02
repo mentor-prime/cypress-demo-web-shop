@@ -16,11 +16,11 @@ import users from '../fixtures/test_data/users.json';
 
 class PDP {
 
-    static productPriceVisible(){
+    static productPriceVisible() {
         cy.get(PDPObjects.product_prices).should('be.visible');
     }
 
-    static productAvailability(){
+    static productAvailability() {
         cy.get(PDPObjects.laptop_click).click();
         cy.get(PDPObjects.product_availability).should('contain.text', 'In stock');
     }
@@ -74,13 +74,30 @@ class PDP {
         cy.contains(product2).should('be.visible');
     }
 
-    static emailFriend(){
+    static emailFriend() {
         cy.get(PDPObjects.email_friend_button).click();
         cy.get(PDPObjects.friend_email_textbox).type(register.email);
         cy.get(PDPObjects.your_emailtextbox).clear().type(users.username);
         cy.get(PDPObjects.personal_message).type("check out this product");
         cy.get(PDPObjects.send_email_friend).click();
         cy.get(PDPObjects.email_friend_succes_message).should('be.visible');
+    }
+
+    static specificItemAddToCart(productName) {
+        cy.get(SearchPageObjects.searchbar).type(productName);
+        cy.get(SearchPageObjects.search_button).click();
+        cy.get(PDPObjects.product_title).first().click();
+    }
+
+    static AddToCartButton() {
+        cy.get(PDPObjects.specific_atc_button).click();
+    }
+
+    static productAddedToCartMessage() {
+        cy.get(DashboardObjects.shopping_cart_message).should('be.visible').then((value) => {
+            const message = value.text().trim();
+            cy.log("Actual Message: " + message);
+        });
     }
 
 }

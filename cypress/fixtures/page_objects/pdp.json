@@ -23,5 +23,6 @@
   "your_emailtextbox":"#YourEmailAddress",
   "personal_message":"#PersonalMessage",
   "send_email_friend":"form > .buttons > .button-1",
-  "email_friend_succes_message":".result"
+  "email_friend_succes_message":".result",
+  "specific_atc_button":"#add-to-cart-button-72"
 }

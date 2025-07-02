@@ -12,6 +12,7 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 import PDP from '../../cypress/pages/PDP';
+import DashboardPage from '../../cypress/pages/DashboardPage';
 
 describe("test", () => {
     beforeEach('', () => {
@@ -57,12 +58,19 @@ describe("test", () => {
         PDP.verifyProductsInCompareList("Build your own cheap computer", "Elite Desktop PC");
     });
 
-    it("TC_PDP_008 - Email a Friend",()=>{
+    it("TC_PDP_008 - Email a Friend", () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
         PDP.addToCartFunctionality("Gift Card");
         PDP.emailFriend();
+    });
+
+    it('TC_PDP_013 - Invalid PDP', () => {
+        PDP.specificItemAddToCart("Build your own cheap computer");
+        PDP.enterQuantity(-1);
+        PDP.AddToCartButton();
+        PDP.productAddedToCartMessage();
     });
 });

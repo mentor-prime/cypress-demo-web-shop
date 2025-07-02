@@ -11,6 +11,8 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import dashboard from '../fixtures/test_data/dashboard.json';
+import RegisterPage from '../pages/RegisterPage';
 
 class DashboardPage {
 
@@ -19,12 +21,12 @@ class DashboardPage {
     }
 
     static newUSer_communityPoll_check() {
-        registerPage.accessRegisterPage();
-        registerPage.enterNames();
-        const new_email = registerPage.generateRandomemail();
+        RegisterPage.accessRegisterPage();
+        RegisterPage.enterNames();
+        const new_email = RegisterPage.generateRandomemail();
         cy.get(RegisterPageObjects.textbox_email).type(new_email);
-        registerPage.enter_Password();
-        registerPage.clickRegisterButton();
+        RegisterPage.enter_Password();
+        RegisterPage.clickRegisterButton();
     }
 
     static Community_Poll_Options(optionText) {
@@ -74,6 +76,7 @@ class DashboardPage {
         cy.get(DashboardObjects.sender_name).clear().type(dashboard.lastName);
         cy.get(DashboardObjects.sender_email).clear().type(dashboard.email);
     }
+
 
     static clickAddToCartbutton() {
         cy.get(DashboardObjects.add_to_cart_button).click();
@@ -145,11 +148,6 @@ class DashboardPage {
     static verifyBannerAdVisible() {
         cy.get(DashboardObjects.banner_ad).should('exist');
         cy.log("The Banner Ad Is shown");
-    }
-
-    static productAddedToCartMessage() {
-        cy.get(DashboardObjects.shopping_cart_message).should('be.visible');
-        cy.log("The product has been added to your shopping cart");
     }
 
     static verifywebLogoVisibleClickable() {
