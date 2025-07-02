@@ -112,6 +112,10 @@ class PDP {
         cy.get(PDPObjects.item_quantity).clear();
     }
 
+    static verifyEnteredQuantity(expectedValue) {
+    cy.get(PDPObjects.item_quantity).should('have.value', expectedValue);
+}
+
 }
 
 export default PDP;
