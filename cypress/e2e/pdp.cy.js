@@ -65,4 +65,8 @@ describe("test", () => {
         PDP.addToCartFunctionality("Gift Card");
         PDP.emailFriend();
     });
+
+    it('TC_PDP_009 - Verify that clicking on the product image enlarges it', () => {
+        pdp.product_Image_Visible();
+    });
 });

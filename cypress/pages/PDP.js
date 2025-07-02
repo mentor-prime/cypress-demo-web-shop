@@ -28,6 +28,11 @@ class PDP {
         cy.get(PDPObjects.product_details).should('be.visible');
     }
 
+    static product_Image_Visible(){
+        cy.get(PDPObjects.laptop_click).click();
+        cy.get(PDPObjects.image_visible).should('be.visible');
+    }
+
     static addToCartFunctionality() {
         cy.get(PDPObjects.addToCart_button).first().click();
         cy.get(PDPObjects.recipient_name).type(register.first_name);
