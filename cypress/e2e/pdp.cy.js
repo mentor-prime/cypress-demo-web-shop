@@ -96,7 +96,7 @@ describe("test", () => {
         PDP.verifyProductStartRatingVisible();
     });
 
-    it('TC_PDP_020 - missing only recipient emial on product named  Virtual gift card ',()=>{
+    it('TC_PDP_021 - missing only recipient emial on product named  Virtual gift card ', () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();

@@ -120,6 +120,13 @@ class PDP {
         cy.get(PDPObjects.product_start_rating).should('be.visible');
     }
 
+    static addToCartFunctionalityNoRecipientEmail() {
+        cy.get(PDPObjects.addToCart_button).first().click();
+        cy.get(PDPObjects.recipient_name).clear().type(register.first_name);
+        cy.get(PDPObjects.sender_name).clear().type(register.first_name);
+        cy.get(PDPObjects.sender_email).clear().type(register.email);
+        cy.get(PDPObjects.productATC_button).click();
+    }
 }
 
 export default PDP;
