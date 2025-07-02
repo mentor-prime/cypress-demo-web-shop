@@ -68,9 +68,17 @@ describe("test", () => {
     });
 
     it('TC_PDP_013 - Invalid PDP', () => {
-        PDP.specificItemAddToCart("Build your own cheap computer");
+        DashboardPage.clickBooks();
+        PDP.clickOnFirstProduct();
         PDP.enterQuantity(-1);
-        PDP.AddToCartButton();
+        PDP.bookAddToCartButton();
+        PDP.productAddedToCartMessage();
+    });
+
+    it('TC_PDP_014 - Valid PDP',()=>{
+        PDP.specificItemAddToCart("Build your own cheap computer");
+        PDP.emptyQuantity();
+        PDP.computerAddToCartButton();
         PDP.productAddedToCartMessage();
     });
 });

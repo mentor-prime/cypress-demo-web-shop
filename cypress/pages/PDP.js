@@ -89,8 +89,12 @@ class PDP {
         cy.get(PDPObjects.product_title).first().click();
     }
 
-    static AddToCartButton() {
-        cy.get(PDPObjects.specific_atc_button).click();
+    static computerAddToCartButton() {
+        cy.get(PDPObjects.cheap_computer_atc_button).click();
+    }
+
+    static bookAddToCartButton() {
+        cy.get(PDPObjects.book_atc_button).click();
     }
 
     static productAddedToCartMessage() {
@@ -98,6 +102,14 @@ class PDP {
             const message = value.text().trim();
             cy.log("Actual Message: " + message);
         });
+    }
+
+    static clickOnFirstProduct(){
+        cy.get(PDPObjects.product_name).first().find(PDPObjects.product_title).click();
+    }
+
+    static emptyQuantity() {
+        cy.get(PDPObjects.item_quantity).clear();
     }
 
 }
