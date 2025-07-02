@@ -66,6 +66,10 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.verifyPageTitle(Categories.apparelandshoes);
     });
+    it('TC_PLP_010: Verify Jewelry category displays variety of jewelry products', () => {
+        plp.clickOnCategory(Categories.jewelry);
+        plp.verifyPageTitle(Categories.jewelry);
+    });
 
 
 });
