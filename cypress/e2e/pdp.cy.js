@@ -86,4 +86,61 @@ describe("test", () => {
         PDP.addToCartFunctionality("Gift Card");
         PDP.friendEmailFunctionality_emptyField();
     });
+
+    it("TC_PDP_017 - Verify that the product picture is displayed", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.productImageVisibility();
+    });
+
+    it("TC_PDP_018 - Veirfy user is able to add  a related product to cart", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addRelatedProductsToCart();
+    });
+
+    it("TC_PDP_019 - Veirfy user is able to add  a (Customers who bought this item also bought) product to cart", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.customemrsWhoBoughtThisAlsoBought()
+    });
+
+    it("TC_PDP_020 - verifying whether the virtual gift cart sent or not without providing recipients email and name", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.virtualGiftCardClick()
+        PDP.entersendernameOnvirtualGiftCard();
+        PDP.enterSenderEmailOnvirtualGiftCard();
+        PDP.missingRecipientEmailOnvirtualGiftCard();
+        PDP.missingRecipientNameOnvirtualGiftCard();
+        PDP.clickonAddtoCartForVirtualGiftCard();
+        PDP.errorbarDisplay();
+        PDP.ErrorBarOnvirtualGiftCard();
+    });
+
+    it("TC_PDP_023 -verifying whther on some products user is able to add to cart if the required options are not selected ", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addingtocartwithdefaultselectedoptions();
+        PDP.errorbarDisplay();
+        PDP.errorOnmissingRequiredOption();
+    });
+
+       it("TC_PDP_024 -Technical specs shown ", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+         PDP.verifytechnicalSpecs()
+    });
 });

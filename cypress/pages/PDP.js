@@ -16,11 +16,11 @@ import users from '../fixtures/test_data/users.json';
 
 class PDP {
 
-    static productPriceVisible() {
+    static productPriceVisible(){
         cy.get(PDPObjects.product_prices).should('be.visible');
     }
 
-    static productAvailability() {
+    static productAvailability(){
         cy.get(PDPObjects.laptop_click).click();
         cy.get(PDPObjects.product_availability).should('contain.text', 'In stock');
     }
@@ -104,6 +104,78 @@ class PDP {
         cy.get(PDPObjects.email_friend_succes_message).should('be.visible');
     }
 
+    static productImageVisibility() {
+        cy.get(PDPObjects.laptop_click).click()
+        cy.get(PDPObjects.laptop_image).should('be.visible')
+        cy.get(PDPObjects.apperalCategory).click()
+        cy.get(PDPObjects.apprealShoes).click()
+        cy.get(PDPObjects.apperalShoesImg).should('be.visible')
+    }
+
+    static addRelatedProductsToCart() {
+        cy.get(PDPObjects.electronicsCategory).click()
+        cy.get(PDPObjects.cameraPhotoClick).click()
+        cy.get(PDPObjects.camcoderClick).click()
+        cy.get(PDPObjects.SmartPhoneInRelatedProducts).click()
+        cy.get(PDPObjects.SmartPhoneAddToCart).click()
+        cy.get(PDPObjects.successNotification).should('be.visible')
+        cy.get(PDPObjects.shoppingcartClick).click()
+        cy.get(PDPObjects.cartSection).should('be.visible').and('contain.text', 'Smartphone')
+    }
+    static customemrsWhoBoughtThisAlsoBought() {
+        cy.get(PDPObjects.electronicsCategory).click()
+        cy.get(PDPObjects.cameraPhotoClick).click()
+        cy.get(PDPObjects.camcoderClick).click()
+        cy.get(PDPObjects.apperalCategory).click()
+        cy.get(PDPObjects.apprealShoes).click()
+        cy.get(PDPObjects.apperalShoesImg).should('be.visible')
+        cy.get(PDPObjects.apperaAddtoCart).click()
+        cy.get(PDPObjects.successNotification).should('be.visible')
+        cy.get(PDPObjects.shoppingcartClick).click()
+        cy.get(PDPObjects.cartSection).should('be.visible').and('contain.text', "50's Rockabilly Polka Dot Top JR Plus Size")
+    }
+    static virtualGiftCardClick() {
+        cy.get(PDPObjects.virtualGiftCardClick).click()
+    }
+    static entersendernameOnvirtualGiftCard() {
+        cy.get(PDPObjects.sender_name).click().type(users.name)
+    }
+    static enterSenderEmailOnvirtualGiftCard() {
+        cy.get(PDPObjects.sender_email).click().type(users.username)
+    }
+    static missingRecipientEmailOnvirtualGiftCard() {
+        cy.get(PDPObjects.recipient_email).clear().click()
+    }
+    static missingRecipientNameOnvirtualGiftCard() {
+        cy.get(PDPObjects.recipient_name).clear().click()
+    }
+    static clickonAddtoCartForVirtualGiftCard() {
+        cy.get(PDPObjects.clickonAddtoCartForVirtualGiftCard).click()
+    }
+    static ErrorBarOnvirtualGiftCard() {
+
+        cy.get(PDPObjects.missingNameOnVirtualCard).should('be.visible').and('have.text', 'Enter valid recipient name')
+        cy.get(PDPObjects.missingEmialOnVirtualCard).should('be.visible').and('have.text', 'Enter valid recipient email')
+    }
+    static errorbarDisplay() {
+        cy.get(PDPObjects.errorBar).should('be.visible')
+    }
+    static addingtocartwithdefaultselectedoptions() {
+        cy.get(PDPObjects.computerCategory).click()
+
+        cy.get(PDPObjects.desktopClick).click()
+        cy.get(PDPObjects.buildYourOwnComputer).click()
+        cy.get(PDPObjects.bYOCATC).click()
+    }
+    static errorOnmissingRequiredOption() {
+        cy.get(PDPObjects.missingRequiredOptionErrorText).should('have.text', 'Please select HDD')
+    }
+    static verifytechnicalSpecs() {
+        cy.get(PDPObjects.computerCategory).click()
+        cy.get(PDPObjects.desktopClick).click()
+        cy.get(PDPObjects.buildYourOwnComputer).click()
+        cy.get(PDPObjects.technicalSpecs).should('be.visible').invoke('text').should('not.be.empty')
+    }
 }
 
 export default PDP;
