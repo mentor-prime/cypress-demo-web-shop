@@ -35,5 +35,10 @@ describe("test", () => {
         plp.clickOnSubCategory(Categories.desktops);
         plp.verifyPageTitle(Categories.desktops);
     });
+     it('TC_PLP_004: Verify Notebooks category displays notebook items', () => {
+        plp.clickOnCategory(Categories.computers);
+        plp.clickOnSubCategory(Categories.notebooks);
+        plp.verifyPageTitle(Categories.notebooks);
+    });
 
 });
