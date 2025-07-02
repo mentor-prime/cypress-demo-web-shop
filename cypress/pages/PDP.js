@@ -127,6 +127,14 @@ class PDP {
         cy.get(PDPObjects.sender_email).clear().type(register.email);
         cy.get(PDPObjects.productATC_button).click();
     }
+
+    static addToCartFunctionalityNoRecipientName() {
+        cy.get(PDPObjects.addToCart_button).first().click();
+        cy.get(PDPObjects.recipient_email).type(register.email);
+        cy.get(PDPObjects.sender_name).clear().type(register.first_name);
+        cy.get(PDPObjects.sender_email).clear().type(register.email);
+        cy.get(PDPObjects.productATC_button).click();
+    }
 }
 
 export default PDP;

@@ -104,4 +104,13 @@ describe("test", () => {
         PDP.addToCartFunctionalityNoRecipientEmail();
         PDP.productAddedToCartMessage();
     });
+
+    it('TC_PDP_022 - missing recipient name  on product named  Virtual gift card ',()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addToCartFunctionalityNoRecipientName();
+        PDP.productAddedToCartMessage();
+    })
 });
