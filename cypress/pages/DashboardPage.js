@@ -153,6 +153,7 @@ class DashboardPage {
     static verifywebLogoVisibleClickable() {
         cy.get(DashboardObjects.website_header_logo).click();
     }
+
 }
 
 export default DashboardPage;

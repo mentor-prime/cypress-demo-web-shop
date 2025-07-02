@@ -104,7 +104,7 @@ class PDP {
         });
     }
 
-    static clickOnFirstProduct(){
+    static clickOnFirstProduct() {
         cy.get(PDPObjects.product_name).first().find(PDPObjects.product_title).click();
     }
 
@@ -113,8 +113,12 @@ class PDP {
     }
 
     static verifyEnteredQuantity(expectedValue) {
-    cy.get(PDPObjects.item_quantity).should('have.value', expectedValue);
-}
+        cy.get(PDPObjects.item_quantity).should('have.value', expectedValue);
+    }
+
+    static verifyProductStartRatingVisible() {
+        cy.get(PDPObjects.product_start_rating).should('be.visible');
+    }
 
 }
 

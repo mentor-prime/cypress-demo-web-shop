@@ -63,7 +63,7 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        PDP.addToCartFunctionality("Gift Card");
+        PDP.addToCartFunctionality();
         PDP.emailFriend();
     });
 
@@ -89,5 +89,10 @@ describe("test", () => {
         PDP.bookAddToCartButton();
         PDP.goToShoppingCartPage();
         PDP.verifyEnteredQuantity(2);
+    });
+
+    it('TC_PDP_016 - Verify that product rating stars are visible.',()=>{
+        PDP.addToCartFunctionality();
+        PDP.verifyProductStartRatingVisible();
     });
 });
