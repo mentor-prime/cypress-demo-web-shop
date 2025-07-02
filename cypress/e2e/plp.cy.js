@@ -45,5 +45,12 @@ describe("test", () => {
         plp.clickOnSubCategory(Categories.accessories);
         plp.verifyPageTitle(Categories.accessories);
     });
+     it('TC_PLP_006: Verify Electronics category displays subcategories', () => {
+        plp.clickOnCategory(Categories.electronics);
+        plp.verifyPageTitle(Categories.electronics);
+
+        plp.verifySubCategoryVisible(Categories.cameraPhoto);
+        plp.verifySubCategoryVisible(Categories.cellPhones);
+    });
 
 });
