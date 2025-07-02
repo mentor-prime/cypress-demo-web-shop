@@ -90,9 +90,14 @@ describe("Demo Web Shop Search Tests", () => {
         cy.log("The resource you are looking for has been removed, had its name changed, or is temporarily unavailable.");
     });
     it('TC_SEARCH_023 - Sort results by price (low to high)	', () => {
-        loginPage.accessApplication();
         searchPage.categoryselection('books')
         searchPage.priceFilterVerify()
+    });
+    it('TC_SEARCH_024 - Change display count from 4 to 8 or 10 items', () => {
+        searchPage.categoryselection('books')
+        searchPage.countverification(8)
+        searchPage.categoryselection('apparel-shoes')
+        searchPage.countverification(12)
     });
 
 });
