@@ -14,4 +14,16 @@ import wishlist from '../../cypress/pages/Wishlist';
 
 describe("test", () => {
 
+    beforeEach(() => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+    });
+
+    it('TC_MyAccount_001 - Verify that the webpage title matches exactly with "My account - Orders"',()=>{
+        myAccount.clickUserName();
+        myAccount.clickOrders();
+    });
+
 });

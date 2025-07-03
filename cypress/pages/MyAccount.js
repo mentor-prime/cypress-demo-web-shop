@@ -14,6 +14,15 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class MyAccount {
 
+    static clickOrders() {
+        cy.get(MyAccountObjects.orders).click();
+        cy.get('h1').should('contain.text', "My account - Orders");
+    }
+
+    static clickUserName() {
+        cy.get(MyAccountObjects.header_username).click();
+    }
+
 }
 
 export default MyAccount;
