@@ -38,8 +38,13 @@
   "cartSection": ".cart",
   "apperaAddtoCart": "#add-to-cart-button-5",
   "virtualGiftCardClick": "div:nth-child(2) div:nth-child(1) div:nth-child(2) h2:nth-child(1) a:nth-child(1)",
-  "errorBarOnMissingEmialOnVirtualCard": "#bar-notification",
+  "errorBar": "#bar-notification",
   "missingEmialOnVirtualCard": "#bar-notification > :nth-child(3)",
   "missingNameOnVirtualCard": "#bar-notification > :nth-child(2)",
-  "clickonAddtoCartForVirtualGiftCard": "#add-to-cart-button-2"
+  "clickonAddtoCartForVirtualGiftCard": "#add-to-cart-button-2",
+  "computerCategory": ".top-menu > :nth-child(2) > [href=\"/computers\"]",
+  "desktopClick": ":nth-child(1) > .sub-category-item > .picture > a > img",
+  "buildYourOwnComputer": ":nth-child(2) > .product-item > .details > .product-title > a",
+  "bYOCATC": "#add-to-cart-button-16",
+  "missingRequiredOptionErrorText": ".content"
 }

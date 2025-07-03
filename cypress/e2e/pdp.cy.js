@@ -98,6 +98,7 @@ describe("test", () => {
         PDP.missingRecipientEmailOnvirtualGiftCard();
         PDP.missingRecipientNameOnvirtualGiftCard();
         PDP.clickonAddtoCartForVirtualGiftCard();
+        PDP.errorbarDisplay();
         PDP.ErrorBarOnvirtualGiftCard();
     });
     it("TC_PDP_023 -verifying whther on some products user is able to add to cart if the required options are not selected ", () => {
@@ -109,5 +110,4 @@ describe("test", () => {
         PDP.errorbarDisplay();
         PDP.errorOnmissingRequiredOption();
     });
-
 });
