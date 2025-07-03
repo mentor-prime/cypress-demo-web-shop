@@ -98,6 +98,7 @@ describe("test", () => {
         PDP.missingRecipientEmailOnvirtualGiftCard();
         PDP.missingRecipientNameOnvirtualGiftCard();
         PDP.clickonAddtoCartForVirtualGiftCard();
+        PDP.errorbarDisplay()
         PDP.ErrorBarOnvirtualGiftCard();
     });
 });

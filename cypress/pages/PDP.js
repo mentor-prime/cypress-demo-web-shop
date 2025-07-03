@@ -129,12 +129,14 @@ class PDP {
     static clickonAddtoCartForVirtualGiftCard() {
         cy.get(PDPObjects.clickonAddtoCartForVirtualGiftCard).click()
     }
+    static errorbarDisplay() {
+        cy.get(PDPObjects.errorBar).should('be.visible')
+    }
     static ErrorBarOnvirtualGiftCard() {
-        cy.get(PDPObjects.errorBarOnMissingEmialOnVirtualCard).should('be.visible')
+
         cy.get(PDPObjects.missingNameOnVirtualCard).should('be.visible').and('have.text', 'Enter valid recipient name')
         cy.get(PDPObjects.missingEmialOnVirtualCard).should('be.visible').and('have.text', 'Enter valid recipient email')
     }
-
 }
 
 export default PDP;
