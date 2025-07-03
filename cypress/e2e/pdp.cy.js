@@ -110,7 +110,7 @@ describe("test", () => {
         PDP.errorbarDisplay();
         PDP.errorOnmissingRequiredOption();
     });
-       it.only("TC_PDP_024 -Technical specs shown ", () => {
+       it("TC_PDP_024 -Technical specs shown ", () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
