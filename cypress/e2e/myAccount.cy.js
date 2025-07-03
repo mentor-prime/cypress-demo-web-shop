@@ -21,9 +21,15 @@ describe("test", () => {
         loginPage.clickOnLoginButton();
     });
 
-    it('TC_MyAccount_001 - Verify that the webpage title matches exactly with "My account - Orders"',()=>{
+    it('TC_MyAccount_001 - Verify that the webpage title matches exactly with "My account - Orders"', () => {
         myAccount.clickUserName();
         myAccount.clickOrders();
+    });
+
+    it('TC_MyAccount_002 - Empty Orders Display',()=>{
+        myAccount.clickUserName();
+        myAccount.clickOrders();
+        myAccount.verifyNoOrders(); 
     });
 
 });

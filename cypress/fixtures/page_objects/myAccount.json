@@ -1,5 +1,7 @@
 {
   "a": true,
   "orders":":nth-child(3) > .inactive",
-  "header_username":".header-links > ul > :nth-child(1) > .account"
+  "header_username":".header-links > ul > :nth-child(1) > .account",
+  "order_list_message":".order-list",
+  "page_title":"h1"
 }

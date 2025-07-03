@@ -16,11 +16,15 @@ class MyAccount {
 
     static clickOrders() {
         cy.get(MyAccountObjects.orders).click();
-        cy.get('h1').should('contain.text', "My account - Orders");
+        cy.get(MyAccountObjects.page_title).should('contain.text', "My account - Orders");
     }
 
     static clickUserName() {
         cy.get(MyAccountObjects.header_username).click();
+    }
+
+    static verifyNoOrders() {
+        cy.get(MyAccountObjects.order_list_message).should('contain.text', "No orders");
     }
 
 }
