@@ -86,9 +86,13 @@ describe("test", () => {
         plp.clickOnCategory(Categories.books);
         plp.verifyAllProductPricesDisplayed();
     });
-    it.only('TC_PLP_015: Add to cart button should exists on each item', () => {
+    it('TC_PLP_015: Add to cart button should exists on each item', () => {
         plp.clickOnCategory(Categories.books);
         plp.verifyAllAddToCartButtonsDisplayed();
+    });
+    it('TC_PLP_016: Filter narrowws down the result', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.verifyPageTitle(Categories.apparelandshoes);
     });
 
 
