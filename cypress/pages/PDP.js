@@ -16,11 +16,11 @@ import users from '../fixtures/test_data/users.json';
 
 class PDP {
 
-    static productPriceVisible(){
+    static productPriceVisible() {
         cy.get(PDPObjects.product_prices).should('be.visible');
     }
 
-    static productAvailability(){
+    static productAvailability() {
         cy.get(PDPObjects.laptop_click).click();
         cy.get(PDPObjects.product_availability).should('contain.text', 'In stock');
     }
@@ -176,6 +176,60 @@ class PDP {
         cy.get(PDPObjects.buildYourOwnComputer).click()
         cy.get(PDPObjects.technicalSpecs).should('be.visible').invoke('text').should('not.be.empty')
     }
+
+    static clickOnFirstProduct() {
+        cy.get(PDPObjects.product_name).first().find(PDPObjects.product_title).click();
+    }
+
+    static bookAddToCartButton() {
+        cy.get(PDPObjects.book_atc_button).click();
+    }
+
+    static productAddedToCartMessage() {
+        cy.get(DashboardObjects.shopping_cart_message).should('be.visible').then((value) => {
+            const message = value.text().trim();
+            cy.log("Actual Message: " + message);
+        });
+    }
+
+    static specificItemAddToCart(productName) {
+        cy.get(SearchPageObjects.searchbar).type(productName);
+        cy.get(SearchPageObjects.search_button).click();
+        cy.get(PDPObjects.product_title).first().click();
+    }
+
+    static emptyQuantity() {
+        cy.get(PDPObjects.item_quantity).clear();
+    }
+
+    static computerAddToCartButton() {
+        cy.get(PDPObjects.cheap_computer_atc_button).click();
+    }
+
+    static verifyEnteredQuantity(expectedValue) {
+        cy.get(PDPObjects.item_quantity).should('have.value', expectedValue);
+    }
+
+    static verifyProductStartRatingVisible() {
+        cy.get(PDPObjects.product_start_rating).should('be.visible');
+    }
+
+     static addToCartFunctionalityNoRecipientEmail() {
+        cy.get(PDPObjects.addToCart_button).first().click();
+        cy.get(PDPObjects.recipient_name).clear().type(register.first_name);
+        cy.get(PDPObjects.sender_name).clear().type(register.first_name);
+        cy.get(PDPObjects.sender_email).clear().type(register.email);
+        cy.get(PDPObjects.productATC_button).click();
+    }
+
+    static addToCartFunctionalityNoRecipientName() {
+        cy.get(PDPObjects.addToCart_button).first().click();
+        cy.get(PDPObjects.recipient_email).type(register.email);
+        cy.get(PDPObjects.sender_name).clear().type(register.first_name);
+        cy.get(PDPObjects.sender_email).clear().type(register.email);
+        cy.get(PDPObjects.productATC_button).click();
+    }
+
 }
 
 export default PDP;
