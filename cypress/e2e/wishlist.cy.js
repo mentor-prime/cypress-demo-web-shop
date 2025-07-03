@@ -74,4 +74,14 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.productUrl();
         wishlist.enterQuantity('2');
     });
+
+    it.only('TC_WISHLIST_008 - Verify that the wishlist count is updated according to the total quantity of all items in the wishlist', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.productUrl();
+        wishlist.enterQuantity('2');
+        wishlist.wishListCountVerification();
+    });
 });

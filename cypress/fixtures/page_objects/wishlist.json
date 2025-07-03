@@ -11,5 +11,7 @@
   "friendEmail_textbox": "#FriendEmail",
   "sendEmailButton" : "form > .buttons > .button-1",
   "product_hyperlink": ":nth-child(2) > .product-item > .details > .product-title > a",
-  "enterQuantity" : "#addtocart_2_EnteredQuantity"
+  "enterQuantity" : "#addtocart_2_EnteredQuantity",
+  "ATC2button" : "#add-to-cart-button-2",
+  "wishlistQuantity" : ".wishlist-qty"
 }

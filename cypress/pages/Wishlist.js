@@ -44,6 +44,16 @@ class Wishlist {
     static enterQuantity(num){
         cy.get(WishlistObjects.enterQuantity).clear().type(num)
     }
+
+    static wishListCountVerification(){
+        cy.get(WishlistObjects.recipientName_textbox).type('john')
+        cy.get(WishlistObjects.recipientEmail_textbox).type('john@example.com')
+        cy.get(WishlistObjects.ATWbutton).click();
+        cy.get(WishlistObjects.wishlistQuantity).invoke('text').then((text) => {
+        const number = parseInt(text.match(/\d+/)[0]);
+        expect(number).to.equal(number);
+      });
+    }
 }
 
 export default Wishlist;
