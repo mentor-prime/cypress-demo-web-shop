@@ -14,7 +14,6 @@ import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
-
 class RegisterPage {
     static accessRegistrationPage() {
         cy.visit("/register");

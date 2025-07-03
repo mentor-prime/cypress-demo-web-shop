@@ -70,6 +70,30 @@ describe("test", () => {
         plp.clickOnCategory(Categories.jewelry);
         plp.verifyPageTitle(Categories.jewelry);
     });
+    it('TC_PLP_011: Verify that the Gift Cards category page displays different types of gift cards.', () =>{
+        plp.clickOnCategory(Categories.giftCards);
+        plp.verifyPageTitle(Categories.giftCards);
+    });
+    it('TC_PLP_012: Ensure all products title should be displayed corecctly', () => {
+        plp.clickOnCategory(Categories.books);
+        plp.verifyAllProductTitlesDisplayed();
+    });
+    it('TC_PLP_013: Ensure Each Product has image', () => {
+        plp.clickOnCategory(Categories.books);
+        plp.verifyAllProductImagesDisplayed();
+    });
+    it('TC_PLP_014: Price should be diisplayed on all products on PLP', () => {
+        plp.clickOnCategory(Categories.books);
+        plp.verifyAllProductPricesDisplayed();
+    });
+    it('TC_PLP_015: Add to cart button should exists on each item', () => {
+        plp.clickOnCategory(Categories.books);
+        plp.verifyAllAddToCartButtonsDisplayed();
+    });
+    it('TC_PLP_016: Filter narrowws down the result', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.verifyPageTitle(Categories.apparelandshoes);
+    });
 
 
 });

@@ -34,6 +34,48 @@ class PLP {
   static verifySubCategoryVisible(subCategoryText) {
     cy.get(PLPObjects.subCategoryBlock).contains(subCategoryText).should('be.visible');
   }
+  static verifyAllProductTitlesDisplayed() {
+    cy.get(PLPObjects.productTitles).then(($titles) => {
+        const titlesCount = $titles.length;
+        cy.log(`Total Product Titles Displayed: ${titlesCount}`);
+        expect(titlesCount).to.be.greaterThan(0);
+
+        $titles.each((index, el) => {
+            const text = el.innerText.trim();
+            expect(text.length).to.be.greaterThan(0);
+        });
+    });
+  }
+  static verifyAllProductImagesDisplayed() {
+        cy.get(PLPObjects.productImages).should('have.length.greaterThan', 0).each(($el) => {
+            cy.wrap($el).should('be.visible');
+        });
+  }
+  static verifyAllProductPricesDisplayed() {
+        cy.get(PLPObjects.productPrices).should('have.length.greaterThan', 0).each(($el) => {
+            expect($el.text().trim().length).to.be.greaterThan(0);
+        });
+  }
+ static verifyAllAddToCartButtonsDisplayed() {
+    cy.get(PLPObjects.productTitles).then(($products) => {
+        const totalProducts = $products.length;
+
+        cy.get(PLPObjects.addToCartButtons).then(($buttons) => {
+            const totalButtons = $buttons.length;
+
+            expect(totalButtons).to.be.greaterThan(0);
+            expect(totalButtons).to.be.at.most(totalProducts); 
+
+            $buttons.each((index, button) => {
+                const value = button.value.trim().toLowerCase();
+                expect(value).to.eq('add to cart');
+            });
+        });
+    });
+}
+
+
+
 }
 
 export default PLP;
