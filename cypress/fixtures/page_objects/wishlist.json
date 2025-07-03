@@ -1,4 +1,10 @@
 {
   "a": true,
-  "wishlist_hyperlink" : ".ico-wishlist > .cart-label"
+  "wishlist_hyperlink" : ".ico-wishlist > .cart-label",
+  "remove_checkbox" : ".remove-from-cart > input",
+  "updateWishlist_button" : ".button-2.update-wishlist-button",
+  "ATCbutton" : ":nth-child(2) > .product-item > .details > .add-info > .buttons > .button-2",
+  "ATWbutton" : "#add-to-wishlist-button-2",
+  "recipientName_textbox" : "#giftcard_2_RecipientName",
+  "recipientEmail_textbox" : "#giftcard_2_RecipientEmail"
 }

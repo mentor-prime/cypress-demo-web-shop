@@ -13,10 +13,22 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class Wishlist {
-     
-    static wishList_Hyperlink(){
+
+    static wishList_Hyperlink() {
         cy.get(WishlistObjects.wishlist_hyperlink).click();
         cy.url().should('include', '/wishlist');
+    }
+
+    static addtoWishListItem() {
+        cy.get(WishlistObjects.ATCbutton).click();
+        cy.get(WishlistObjects.recipientName_textbox).type('john')
+        cy.get(WishlistObjects.recipientEmail_textbox).type('john@example.com')
+        cy.get(WishlistObjects.ATWbutton).click();
+    }
+
+    static removeItemWishlist() {
+        cy.get(WishlistObjects.remove_checkbox).check();
+        cy.get(WishlistObjects.updateWishlist_button).click();
     }
 }
 

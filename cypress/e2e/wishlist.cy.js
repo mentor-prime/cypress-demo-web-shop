@@ -13,12 +13,22 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
 describe("Demo Web Shop Wishlist Tests", () => {
-    
+
     beforeEach(() => {
         loginPage.accessApplication();
-    }); 
-    
-    it('TC_WISHLIST_001 - Verify clicking on the Wishlist URL navigates user to the Wishlist screen.', ()=>{
+    });
+
+    it('TC_WISHLIST_001 - Verify clicking on the Wishlist URL navigates user to the Wishlist screen.', () => {
         wishlist.wishList_Hyperlink();
+    });
+
+    it('TC_WISHLIST_002 - Verify Users should be able to remove an item from the Wishlist screen using the Remove checkbox.', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.addtoWishListItem();
+        wishlist.wishList_Hyperlink();
+        wishlist.removeItemWishlist();
     });
 });
