@@ -74,9 +74,13 @@ describe("test", () => {
         plp.clickOnCategory(Categories.giftCards);
         plp.verifyPageTitle(Categories.giftCards);
     });
-    it.only('TC_PLP_012: Ensure all products title should be displayed corecctly', () => {
+    it('TC_PLP_012: Ensure all products title should be displayed corecctly', () => {
         plp.clickOnCategory(Categories.books);
         plp.verifyAllProductTitlesDisplayed();
+    });
+    it('TC_PLP_013: Ensure Each Product has image', () => {
+        plp.clickOnCategory(Categories.books);
+        plp.verifyAllProductImagesDisplayed();
     })
 
 

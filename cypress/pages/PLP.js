@@ -45,7 +45,13 @@ class PLP {
             expect(text.length).to.be.greaterThan(0);
         });
     });
-}
+  }
+  static verifyAllProductImagesDisplayed() {
+        cy.get(PLPObjects.productImages).should('have.length.greaterThan', 0).each(($el) => {
+            cy.wrap($el).should('be.visible');
+        });
+  }
+
 
 }
 
