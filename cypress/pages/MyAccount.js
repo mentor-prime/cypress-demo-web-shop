@@ -117,6 +117,11 @@ class MyAccount {
         cy.log("PDF HAS BEEN DOWNLOAD AUTOMATICALLY");
     }
 
+    static clickPrintButton(){
+        cy.get(MyAccountObjects.print_button).click();
+        cy.log("New Page is Opened on clicking the button ! ");
+    }
+
 
 }
 

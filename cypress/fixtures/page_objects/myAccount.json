@@ -16,5 +16,6 @@
   "order_date": ".order-details > :nth-child(1)",
   "order_status": ".order-details > :nth-child(2)",
   "order_total": ".order-total > strong",
-  "pdf_button":".pdf-order-button"
+  "pdf_button":".pdf-order-button",
+  "print_button":".print-order-button"
 }

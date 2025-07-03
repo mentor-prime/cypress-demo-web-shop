@@ -72,8 +72,23 @@ describe("test", () => {
         myAccount.clickThankYouPageContinueButton();
         myAccount.clickUserName();
         myAccount.clickOrders();
-        myAccount.clickOrderDetailsButton()
+        myAccount.clickOrderDetailsButton();
         myAccount.clickPdfInvoiceButton();
     });
 
+    it.only("TC_MyAccount_006 - Print button Test Case",()=>{
+        loginPage.clickOnLoginButton();
+        myAccount.addFakeOrder();
+        myAccount.clickTermOfServiceCheckbox();
+        myAccount.clickCheckoutButton();
+        myAccount.clickBillingAdressContinueButton();
+        myAccount.clickPaymentMethodContinueButton();
+        myAccount.clickPaymentInfoContinueButton();
+        myAccount.clickConfirmButton();
+        myAccount.clickThankYouPageContinueButton();
+        myAccount.clickUserName();
+        myAccount.clickOrders();
+        myAccount.clickOrderDetailsButton();
+        myAccount.clickPrintButton();
+    });
 });
