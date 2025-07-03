@@ -1,3 +1,4 @@
 {
-  "a": true
+  "a": true,
+  "wishlist_hyperlink" : ".ico-wishlist > .cart-label"
 }

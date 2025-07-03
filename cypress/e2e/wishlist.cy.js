@@ -12,6 +12,13 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-describe("test", () => {
-
+describe("Demo Web Shop Wishlist Tests", () => {
+    
+    beforeEach(() => {
+        loginPage.accessApplication();
+    }); 
+    
+    it('TC_WISHLIST_001 - Verify clicking on the Wishlist URL navigates user to the Wishlist screen.', ()=>{
+        wishlist.wishList_Hyperlink();
+    });
 });

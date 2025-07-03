@@ -13,7 +13,11 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class Wishlist {
-
+     
+    static wishList_Hyperlink(){
+        cy.get(WishlistObjects.wishlist_hyperlink).click();
+        cy.url().should('include', '/wishlist');
+    }
 }
 
 export default Wishlist;
