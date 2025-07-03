@@ -40,4 +40,13 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.addtoWishListItem();
         wishlist.wishList_Hyperlink();
     });
+
+    it('TC_WISHLIST_004 - Verify Users should be able to share the item(s) in their wishlist through the Email a Friend button.', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.addtoWishListItem();
+        wishlist.friendWishlistEmail();
+    });
 });

@@ -6,5 +6,8 @@
   "ATCbutton" : ":nth-child(2) > .product-item > .details > .add-info > .buttons > .button-2",
   "ATWbutton" : "#add-to-wishlist-button-2",
   "recipientName_textbox" : "#giftcard_2_RecipientName",
-  "recipientEmail_textbox" : "#giftcard_2_RecipientEmail"
+  "recipientEmail_textbox" : "#giftcard_2_RecipientEmail",
+  "friendWishlistButton" : ".email-a-friend > .button-2",
+  "friendEmail_textbox": "#FriendEmail",
+  "sendEmailButton" : "form > .buttons > .button-1"
 }

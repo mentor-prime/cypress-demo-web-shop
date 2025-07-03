@@ -30,6 +30,12 @@ class Wishlist {
         cy.get(WishlistObjects.remove_checkbox).check();
         cy.get(WishlistObjects.updateWishlist_button).click();
     }
+
+    static friendWishlistEmail(){
+        cy.get(WishlistObjects.friendWishlistButton).click();
+        cy.get(WishlistObjects.friendEmail_textbox).type('john@example.com');
+        cy.get(WishlistObjects.sendEmailButton).click();
+    }
 }
 
 export default Wishlist;
