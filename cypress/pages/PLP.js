@@ -56,6 +56,24 @@ class PLP {
             expect($el.text().trim().length).to.be.greaterThan(0);
         });
   }
+ static verifyAllAddToCartButtonsDisplayed() {
+    cy.get(PLPObjects.productTitles).then(($products) => {
+        const totalProducts = $products.length;
+
+        cy.get(PLPObjects.addToCartButtons).then(($buttons) => {
+            const totalButtons = $buttons.length;
+
+            expect(totalButtons).to.be.greaterThan(0);
+            expect(totalButtons).to.be.at.most(totalProducts); 
+
+            $buttons.each((index, button) => {
+                const value = button.value.trim().toLowerCase();
+                expect(value).to.eq('add to cart');
+            });
+        });
+    });
+}
+
 
 
 }

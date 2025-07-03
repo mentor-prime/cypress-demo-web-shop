@@ -82,9 +82,13 @@ describe("test", () => {
         plp.clickOnCategory(Categories.books);
         plp.verifyAllProductImagesDisplayed();
     });
-    it.only('TC_PLP_014: Price should be diisplayed on all products on PLP', () => {
+    it('TC_PLP_014: Price should be diisplayed on all products on PLP', () => {
         plp.clickOnCategory(Categories.books);
         plp.verifyAllProductPricesDisplayed();
+    });
+    it.only('TC_PLP_015: Add to cart button should exists on each item', () => {
+        plp.clickOnCategory(Categories.books);
+        plp.verifyAllAddToCartButtonsDisplayed();
     });
 
 
