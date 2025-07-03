@@ -16,20 +16,29 @@ describe("test", () => {
 
     beforeEach(() => {
         loginPage.accessLoginPage();
-        loginPage.enterCredentials();
-        loginPage.verifyUserLoggedIn();
-        loginPage.clickOnLoginButton();
+        loginPage.enterLoginDetails("test45@gmail.com","123456");
     });
 
     it('TC_MyAccount_001 - Verify that the webpage title matches exactly with "My account - Orders"', () => {
+        loginPage.clickOnLoginButton();
         myAccount.clickUserName();
         myAccount.clickOrders();
     });
 
     it('TC_MyAccount_002 - Empty Orders Display',()=>{
+        myAccount.enterLoginDetails("user@t.com","123456");
+        loginPage.clickOnLoginButton();
         myAccount.clickUserName();
         myAccount.clickOrders();
         myAccount.verifyNoOrders(); 
+    });
+
+    it('TC_MyAccount_003 - Order Display Test Case',()=>{
+        myAccount.enterLoginDetails("user@t.com","123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickOrders();
+        myAccount.verifyOrderDetailsVisible();
     });
 
 });
