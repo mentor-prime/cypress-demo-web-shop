@@ -36,6 +36,10 @@ class Wishlist {
         cy.get(WishlistObjects.friendEmail_textbox).type('john@example.com');
         cy.get(WishlistObjects.sendEmailButton).click();
     }
+
+    static productUrl(){
+        cy.get(WishlistObjects.product_hyperlink).click();
+    }
 }
 
 export default Wishlist;

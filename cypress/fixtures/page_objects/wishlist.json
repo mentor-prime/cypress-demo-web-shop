@@ -9,5 +9,6 @@
   "recipientEmail_textbox" : "#giftcard_2_RecipientEmail",
   "friendWishlistButton" : ".email-a-friend > .button-2",
   "friendEmail_textbox": "#FriendEmail",
-  "sendEmailButton" : "form > .buttons > .button-1"
+  "sendEmailButton" : "form > .buttons > .button-1",
+  "product_hyperlink": ":nth-child(2) > .product-item > .details > .product-title > a"
 }

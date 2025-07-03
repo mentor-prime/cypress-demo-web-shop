@@ -57,4 +57,12 @@ describe("Demo Web Shop Wishlist Tests", () => {
         loginPage.clickOnLoginButton();
         wishlist.wishList_Hyperlink();
     });
+
+    it('TC_WISHLIST_006 - Verify Verify product name hyperlink exists and when click on it user is navigated to the product details page', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.productUrl();
+    });
 });
