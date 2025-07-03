@@ -16,7 +16,7 @@ describe("test", () => {
 
     beforeEach(() => {
         loginPage.accessLoginPage();
-        loginPage.enterLoginDetails("test45@gmail.com","123456");
+        loginPage.enterLoginDetails("test45@gmail.com", "123456");
     });
 
     it('TC_MyAccount_001 - Verify that the webpage title matches exactly with "My account - Orders"', () => {
@@ -25,23 +25,23 @@ describe("test", () => {
         myAccount.clickOrders();
     });
 
-    it('TC_MyAccount_002 - Empty Orders Display',()=>{
-        myAccount.enterLoginDetails("user@t.com","123456");
+    it('TC_MyAccount_002 - Empty Orders Display', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();
         myAccount.clickOrders();
-        myAccount.verifyNoOrders(); 
+        myAccount.verifyNoOrders();
     });
 
-    it('TC_MyAccount_003 - Order Display Test Case',()=>{
-        myAccount.enterLoginDetails("user@t.com","123456");
+    it('TC_MyAccount_003 - Order Display Test Case', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();
         myAccount.clickOrders();
         myAccount.verifyOrderDetailsVisible();
     });
 
-    it.only("TC_MyAccount_004 - ",()=>{
+    it("TC_MyAccount_004 - ", () => {
         loginPage.clickOnLoginButton();
         myAccount.addFakeOrder();
         myAccount.clickTermOfServiceCheckbox();
@@ -58,6 +58,22 @@ describe("test", () => {
         myAccount.getOrderDate();
         myAccount.getOrderStatus();
         myAccount.getOrderTotal();
+    });
+
+    it('TC_MyAccount_005 - "PDF Invoice" button Test Case',()=>{
+        loginPage.clickOnLoginButton();
+        myAccount.addFakeOrder();
+        myAccount.clickTermOfServiceCheckbox();
+        myAccount.clickCheckoutButton();
+        myAccount.clickBillingAdressContinueButton();
+        myAccount.clickPaymentMethodContinueButton();
+        myAccount.clickPaymentInfoContinueButton();
+        myAccount.clickConfirmButton();
+        myAccount.clickThankYouPageContinueButton();
+        myAccount.clickUserName();
+        myAccount.clickOrders();
+        myAccount.clickOrderDetailsButton()
+        myAccount.clickPdfInvoiceButton();
     });
 
 });

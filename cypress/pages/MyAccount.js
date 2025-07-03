@@ -80,7 +80,7 @@ class MyAccount {
         cy.get(MyAccountObjects.thank_you_page_continue_button).click();
     }
 
-    static clickOrderDetailsButton(){
+    static clickOrderDetailsButton() {
         cy.get(MyAccountObjects.orders_detail_button).click();
     }
 
@@ -110,6 +110,11 @@ class MyAccount {
             const total = num.text().trim();
             cy.log("Order Total: " + total);
         });
+    }
+
+    static clickPdfInvoiceButton(){
+        cy.get(MyAccountObjects.pdf_button).click();
+        cy.log("PDF HAS BEEN DOWNLOAD AUTOMATICALLY");
     }
 
 
