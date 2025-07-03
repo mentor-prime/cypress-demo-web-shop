@@ -11,6 +11,9 @@
     "electronics": "Electronics",
     "apparelandshoes": "Apparel & Shoes",
     "jewelry": "Jewelry",
-    "giftCards": "Gift Cards"
-
+    "giftCards": "Gift Cards",
+    "digitalDownloads": "Digital downloads",
+    "lowToHigh": "Price: Low to High",
+    "aToZ": "Name: A to Z",
+    "zToA": "Name: Z to A"
 }

@@ -34,6 +34,19 @@ class PLP {
   static verifySubCategoryVisible(subCategoryText) {
     cy.get(PLPObjects.subCategoryBlock).contains(subCategoryText).should('be.visible');
   }
+  static verifyAllProductTitlesDisplayed() {
+    cy.get(PLPObjects.productTitles).then(($titles) => {
+        const titlesCount = $titles.length;
+        cy.log(`Total Product Titles Displayed: ${titlesCount}`);
+        expect(titlesCount).to.be.greaterThan(0);
+
+        $titles.each((index, el) => {
+            const text = el.innerText.trim();
+            expect(text.length).to.be.greaterThan(0);
+        });
+    });
+}
+
 }
 
 export default PLP;

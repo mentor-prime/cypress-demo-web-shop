@@ -70,9 +70,13 @@ describe("test", () => {
         plp.clickOnCategory(Categories.jewelry);
         plp.verifyPageTitle(Categories.jewelry);
     });
-    it.only('TC_PLP_011: Verify that the Gift Cards category page displays different types of gift cards.', () =>{
+    it('TC_PLP_011: Verify that the Gift Cards category page displays different types of gift cards.', () =>{
         plp.clickOnCategory(Categories.giftCards);
         plp.verifyPageTitle(Categories.giftCards);
+    });
+    it.only('TC_PLP_012: Ensure all products title should be displayed corecctly', () => {
+        plp.clickOnCategory(Categories.books);
+        plp.verifyAllProductTitlesDisplayed();
     })
 
 
