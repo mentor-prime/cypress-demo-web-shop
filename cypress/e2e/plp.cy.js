@@ -70,6 +70,10 @@ describe("test", () => {
         plp.clickOnCategory(Categories.jewelry);
         plp.verifyPageTitle(Categories.jewelry);
     });
+    it.only('TC_PLP_011: Verify that the Gift Cards category page displays different types of gift cards.', () =>{
+        plp.clickOnCategory(Categories.giftCards);
+        plp.verifyPageTitle(Categories.giftCards);
+    })
 
 
 });
