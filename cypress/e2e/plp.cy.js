@@ -81,7 +81,11 @@ describe("test", () => {
     it('TC_PLP_013: Ensure Each Product has image', () => {
         plp.clickOnCategory(Categories.books);
         plp.verifyAllProductImagesDisplayed();
-    })
+    });
+    it.only('TC_PLP_014: Price should be diisplayed on all products on PLP', () => {
+        plp.clickOnCategory(Categories.books);
+        plp.verifyAllProductPricesDisplayed();
+    });
 
 
 });

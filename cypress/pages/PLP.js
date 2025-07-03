@@ -51,6 +51,11 @@ class PLP {
             cy.wrap($el).should('be.visible');
         });
   }
+  static verifyAllProductPricesDisplayed() {
+        cy.get(PLPObjects.productPrices).should('have.length.greaterThan', 0).each(($el) => {
+            expect($el.text().trim().length).to.be.greaterThan(0);
+        });
+  }
 
 
 }
