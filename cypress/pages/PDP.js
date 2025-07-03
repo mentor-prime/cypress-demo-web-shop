@@ -134,7 +134,16 @@ class PDP {
         cy.get(PDPObjects.missingNameOnVirtualCard).should('be.visible').and('have.text', 'Enter valid recipient name')
         cy.get(PDPObjects.missingEmialOnVirtualCard).should('be.visible').and('have.text', 'Enter valid recipient email')
     }
+    static addingtocartwithdefaultselectedoptions() {
+        cy.get(PDPObjects.computerCategory).click()
 
+        cy.get(PDPObjects.desktopClick).click()
+        cy.get(PDPObjects.buildYourOwnComputer).click()
+        cy.get(PDPObjects.bYOCATC).click()
+    }
+    static errorOnmissingRequiredOption() {
+        cy.get(PDPObjects.missingRequiredOptionErrorText).should('have.text', 'Please select HDD')
+    }
 }
 
 export default PDP;

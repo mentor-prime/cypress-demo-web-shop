@@ -100,4 +100,14 @@ describe("test", () => {
         PDP.clickonAddtoCartForVirtualGiftCard();
         PDP.ErrorBarOnvirtualGiftCard();
     });
+    it("TC_PDP_023 -verifying whther on some products user is able to add to cart if the required options are not selected ", () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        PDP.addingtocartwithdefaultselectedoptions();
+        PDP.errorbarDisplay();
+        PDP.errorOnmissingRequiredOption();
+    });
+
 });
