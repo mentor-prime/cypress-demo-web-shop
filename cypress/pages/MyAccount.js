@@ -15,7 +15,7 @@ import register from '../fixtures/test_data/register.json';
 
 class MyAccount {
 
-    static enterLoginDetails(email,password) {
+    static enterLoginDetails(email, password) {
         cy.get(LoginObjects.textbox_username).clear().type(email);
         cy.get(LoginObjects.textbox_password).clear().type(password);
     }
@@ -33,7 +33,7 @@ class MyAccount {
         cy.get(MyAccountObjects.order_list_message).should('contain.text', "No orders");
     }
 
-    static verifyOrderDetailsVisible(){
+    static verifyOrderDetailsVisible() {
         cy.get(MyAccountObjects.order_list_message).should('be.visible');
     }
 
@@ -52,33 +52,66 @@ class MyAccount {
     //     cy.contains('Continue', { matchCase: false }).click();
     // }
 
-    static clickConfirmButton(){
+    static clickConfirmButton() {
         cy.get(MyAccountObjects.confirm_order_button).click();
     }
 
-    static clickTermOfServiceCheckbox(){
+    static clickTermOfServiceCheckbox() {
         cy.get(MyAccountObjects.term_of_service).click();
     }
 
-    static clickCheckoutButton(){
+    static clickCheckoutButton() {
         cy.get(MyAccountObjects.checkout_button).click();
     }
 
-    static clickBillingAdressContinueButton(){
+    static clickBillingAdressContinueButton() {
         cy.get(MyAccountObjects.billing_address_continue_button).click();
     }
 
-    static clickPaymentMethodContinueButton(){
+    static clickPaymentMethodContinueButton() {
         cy.get(MyAccountObjects.payment_method_continue_button).click();
     }
 
-    static clickPaymentInfoContinueButton(){
+    static clickPaymentInfoContinueButton() {
         cy.get(MyAccountObjects.payment_info_continue_button).click();
     }
 
-    static clickThankYouPageContinueButton(){
+    static clickThankYouPageContinueButton() {
         cy.get(MyAccountObjects.thank_you_page_continue_button).click();
     }
+
+    static clickOrderDetailsButton(){
+        cy.get(MyAccountObjects.orders_detail_button).click();
+    }
+
+    static getOrderNumber() {
+        cy.get(MyAccountObjects.order_num).should('be.visible').then((num) => {
+            const orderNumber = num.text().trim();
+            cy.log("Order Number: " + orderNumber);
+        });
+    }
+
+    static getOrderDate() {
+        cy.get(MyAccountObjects.order_date).should('be.visible').then((num) => {
+            const orderDate = num.text().trim();
+            cy.log("Order Date: " + orderDate);
+        });
+    }
+
+    static getOrderStatus() {
+        cy.get(MyAccountObjects.order_status).should('be.visible').then((num) => {
+            const status = num.text().trim();
+            cy.log("Order Status: " + status);
+        });
+    }
+
+    static getOrderTotal() {
+        cy.get(MyAccountObjects.order_total).should('be.visible').then((num) => {
+            const total = num.text().trim();
+            cy.log("Order Total: " + total);
+        });
+    }
+
 
 }
 

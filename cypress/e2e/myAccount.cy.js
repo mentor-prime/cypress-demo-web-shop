@@ -41,4 +41,23 @@ describe("test", () => {
         myAccount.verifyOrderDetailsVisible();
     });
 
+    it.only("TC_MyAccount_004 - ",()=>{
+        loginPage.clickOnLoginButton();
+        myAccount.addFakeOrder();
+        myAccount.clickTermOfServiceCheckbox();
+        myAccount.clickCheckoutButton();
+        myAccount.clickBillingAdressContinueButton();
+        myAccount.clickPaymentMethodContinueButton();
+        myAccount.clickPaymentInfoContinueButton();
+        myAccount.clickConfirmButton();
+        myAccount.clickThankYouPageContinueButton();
+        myAccount.clickUserName();
+        myAccount.clickOrders();
+        myAccount.clickOrderDetailsButton()
+        myAccount.getOrderNumber();
+        myAccount.getOrderDate();
+        myAccount.getOrderStatus();
+        myAccount.getOrderTotal();
+    });
+
 });
