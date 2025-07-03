@@ -12,6 +12,76 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 
-describe("test", () => {
+describe("Demo Web Shop Wishlist Tests", () => {
 
+    beforeEach(() => {
+        loginPage.accessApplication();
+    });
+
+    it('TC_WISHLIST_001 - Verify clicking on the Wishlist URL navigates user to the Wishlist screen.', () => {
+        wishlist.wishList_Hyperlink();
+    });
+
+    it('TC_WISHLIST_002 - Verify Users should be able to remove an item from the Wishlist screen using the Remove checkbox.', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.addtoWishListItem();
+        wishlist.wishList_Hyperlink();
+        wishlist.removeItemWishlist();
+    });
+
+    it('TC_WISHLIST_003 - Verify Users should be able to remove an item from the Wishlist screen using the Remove checkbox', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.addtoWishListItem();
+        wishlist.wishList_Hyperlink();
+    });
+
+    it('TC_WISHLIST_004 - Verify Users should be able to share the item(s) in their wishlist through the Email a Friend button.', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.addtoWishListItem();
+        wishlist.friendWishlistEmail();
+    });
+
+    it('TC_WISHLIST_005 - Verify User should be able to use the wishlist link to view the item(s) added to their Wishlist', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.wishList_Hyperlink();
+    });
+
+    it('TC_WISHLIST_006 - Verify product name hyperlink exists and when click on it user is navigated to the product details page', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.productUrl();
+    });
+
+    it('TC_WISHLIST_007 - Verify User should be able to increase or decrease the quantity using the "Qty:" textbox', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.productUrl();
+        wishlist.enterQuantity('2');
+    });
+
+    it.only('TC_WISHLIST_008 - Verify that the wishlist count is updated according to the total quantity of all items in the wishlist', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.productUrl();
+        wishlist.enterQuantity('2');
+        wishlist.wishListCountVerification();
+    });
 });

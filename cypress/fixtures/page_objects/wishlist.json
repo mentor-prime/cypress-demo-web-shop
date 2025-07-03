@@ -1,3 +1,17 @@
 {
-  "a": true
+  "a": true,
+  "wishlist_hyperlink" : ".ico-wishlist > .cart-label",
+  "remove_checkbox" : ".remove-from-cart > input",
+  "updateWishlist_button" : ".button-2.update-wishlist-button",
+  "ATCbutton" : ":nth-child(2) > .product-item > .details > .add-info > .buttons > .button-2",
+  "ATWbutton" : "#add-to-wishlist-button-2",
+  "recipientName_textbox" : "#giftcard_2_RecipientName",
+  "recipientEmail_textbox" : "#giftcard_2_RecipientEmail",
+  "friendWishlistButton" : ".email-a-friend > .button-2",
+  "friendEmail_textbox": "#FriendEmail",
+  "sendEmailButton" : "form > .buttons > .button-1",
+  "product_hyperlink": ":nth-child(2) > .product-item > .details > .product-title > a",
+  "enterQuantity" : "#addtocart_2_EnteredQuantity",
+  "ATC2button" : "#add-to-cart-button-2",
+  "wishlistQuantity" : ".wishlist-qty"
 }
