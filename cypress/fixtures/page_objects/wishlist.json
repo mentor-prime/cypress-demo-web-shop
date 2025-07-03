@@ -10,5 +10,6 @@
   "friendWishlistButton" : ".email-a-friend > .button-2",
   "friendEmail_textbox": "#FriendEmail",
   "sendEmailButton" : "form > .buttons > .button-1",
-  "product_hyperlink": ":nth-child(2) > .product-item > .details > .product-title > a"
+  "product_hyperlink": ":nth-child(2) > .product-item > .details > .product-title > a",
+  "enterQuantity" : "#addtocart_2_EnteredQuantity"
 }

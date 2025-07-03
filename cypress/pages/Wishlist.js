@@ -40,6 +40,10 @@ class Wishlist {
     static productUrl(){
         cy.get(WishlistObjects.product_hyperlink).click();
     }
+
+    static enterQuantity(num){
+        cy.get(WishlistObjects.enterQuantity).clear().type(num)
+    }
 }
 
 export default Wishlist;

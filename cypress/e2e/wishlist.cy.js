@@ -58,11 +58,20 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.wishList_Hyperlink();
     });
 
-    it('TC_WISHLIST_006 - Verify Verify product name hyperlink exists and when click on it user is navigated to the product details page', () => {
+    it('TC_WISHLIST_006 - Verify product name hyperlink exists and when click on it user is navigated to the product details page', () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
         wishlist.productUrl();
+    });
+
+    it('TC_WISHLIST_007 - Verify User should be able to increase or decrease the quantity using the "Qty:" textbox', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.productUrl();
+        wishlist.enterQuantity('2');
     });
 });
