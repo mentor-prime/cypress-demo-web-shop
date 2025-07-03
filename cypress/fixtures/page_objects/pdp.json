@@ -46,5 +46,6 @@
   "desktopClick": ":nth-child(1) > .sub-category-item > .picture > a > img",
   "buildYourOwnComputer": ":nth-child(2) > .product-item > .details > .product-title > a",
   "bYOCATC": "#add-to-cart-button-16",
-  "missingRequiredOptionErrorText": ".content"
+  "missingRequiredOptionErrorText": ".content",
+  "technicalSpecs": ".full-description"
 }

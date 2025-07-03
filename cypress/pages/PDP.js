@@ -147,6 +147,12 @@ class PDP {
     static errorOnmissingRequiredOption() {
         cy.get(PDPObjects.missingRequiredOptionErrorText).should('have.text', 'Please select HDD')
     }
+    static verifytechnicalSpecs() {
+        cy.get(PDPObjects.computerCategory).click()
+        cy.get(PDPObjects.desktopClick).click()
+        cy.get(PDPObjects.buildYourOwnComputer).click()
+        cy.get(PDPObjects.technicalSpecs).should('be.visible').invoke('text').should('not.be.empty')
+    }
 }
 
 export default PDP;
