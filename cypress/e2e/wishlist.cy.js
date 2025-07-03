@@ -31,4 +31,13 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.wishList_Hyperlink();
         wishlist.removeItemWishlist();
     });
+
+    it('TC_WISHLIST_003 - Verify Users should be able to remove an item from the Wishlist screen using the Remove checkbox', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.addtoWishListItem();
+        wishlist.wishList_Hyperlink();
+    });
 });
