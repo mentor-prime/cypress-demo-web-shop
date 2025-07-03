@@ -49,4 +49,12 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.addtoWishListItem();
         wishlist.friendWishlistEmail();
     });
+
+    it('TC_WISHLIST_005 - Verify User should be able to use the wishlist link to view the item(s) added to their Wishlist', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.wishList_Hyperlink();
+    });
 });
