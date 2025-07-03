@@ -86,6 +86,7 @@ class DashboardPage {
         cy.get(DashboardObjects.sender_email).clear().type(dashboard.email);
     }
 
+
     static clickAddToCartbutton() {
         cy.get(DashboardObjects.add_to_cart_button).click();
     }
@@ -156,6 +157,10 @@ class DashboardPage {
     static verifyBannerAdVisible() {
         cy.get(DashboardObjects.banner_ad).should('exist');
         cy.log("The Banner Ad Is shown");
+    }
+
+    static verifywebLogoVisibleClickable() {
+        cy.get(DashboardObjects.website_header_logo).click();
     }
 
     static productAddedToCartMessage() {

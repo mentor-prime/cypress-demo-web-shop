@@ -11,7 +11,6 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
-import PDP from '../../cypress/pages/PDP';
 
 describe("test", () => {
     beforeEach('', () => {
@@ -31,16 +30,16 @@ describe("test", () => {
     });
 
     it('TC_PDP_003 - Verify Quantity Update in Cart', () => {
-        PDP.addToCartFunctionality();
-        PDP.goToShoppingCartPage();
-        PDP.enterQuantity(5); // max 5 allowed for this product
-        PDP.updateShoppingCartButton();
-        PDP.getTotalPrice();
+        pdp.addToCartFunctionality();
+        pdp.goToShoppingCartPage();
+        pdp.enterQuantity(5); // max 5 allowed for this product
+        pdp.updateShoppingCartButton();
+        pdp.getTotalPrice();
     });
 
     it("TC_PDP_004 - Verify that product reviews are visible", () => {
-        PDP.addToCartFunctionality();
-        PDP.getProductReviews();
+        pdp.addToCartFunctionality();
+        pdp.getProductReviews();
     });
 
     it('TC_PDP_005 - Verify that price tags are displayed correctly', () => {
@@ -52,18 +51,65 @@ describe("test", () => {
     });
 
     it('TC_PDP_007 - Compare Product', () => {
-        PDP.addToCompareList("Build your own cheap computer");
-        PDP.addToCompareList("Elite Desktop PC");
-        PDP.verifyProductsInCompareList("Build your own cheap computer", "Elite Desktop PC");
+        pdp.addToCompareList("Build your own cheap computer");
+        pdp.addToCompareList("Elite Desktop PC");
+        pdp.verifyProductsInCompareList("Build your own cheap computer", "Elite Desktop PC");
     });
 
-    it("TC_PDP_008 - Email a Friend",()=>{
+    it("TC_PDP_008 - Email a Friend", () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        PDP.addToCartFunctionality("Gift Card");
-        PDP.emailFriend();
+        pdp.addToCartFunctionality();
+        pdp.emailFriend();
+    });
+
+    it('TC_PDP_013 - Invalid PDP', () => {
+        dashboardPage.clickBooks();
+        pdp.clickOnFirstProduct();
+        pdp.enterQuantity(-1);
+        pdp.bookAddToCartButton();
+        pdp.productAddedToCartMessage();
+    });
+
+    it('TC_PDP_014 - Add Product to Cart with Empty Quantity field.', () => {
+        pdp.specificItemAddToCart("Build your own cheap computer");
+        pdp.emptyQuantity();
+        pdp.computerAddToCartButton();
+        pdp.productAddedToCartMessage();
+    });
+
+    it('TC_PDP_015 - Verify the Product added quantity matches the Cart quantity', () => {
+        dashboardPage.clickBooks();
+        pdp.clickOnFirstProduct();
+        pdp.enterQuantity(2);
+        pdp.bookAddToCartButton();
+        pdp.goToShoppingCartPage();
+        pdp.verifyEnteredQuantity(2);
+    });
+
+    it('TC_PDP_016 - Verify that product rating stars are visible.', () => {
+        pdp.addToCartFunctionality();
+        pdp.verifyProductStartRatingVisible();
+    });
+
+    it('TC_PDP_021 - missing only recipient emial on product named  Virtual gift card ', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        pdp.addToCartFunctionalityNoRecipientEmail();
+        pdp.productAddedToCartMessage();
+    });
+
+    it('TC_PDP_022 - missing recipient name  on product named  Virtual gift card ',()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        pdp.addToCartFunctionalityNoRecipientName();
+        pdp.productAddedToCartMessage();
     });
 
     it('TC_PDP_009 - Verify that clicking on the product image enlarges it', () => {
@@ -83,8 +129,8 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        PDP.addToCartFunctionality("Gift Card");
-        PDP.friendEmailFunctionality_emptyField();
+        pdp.addToCartFunctionality("Gift Card");
+        pdp.friendEmailFunctionality_emptyField();
     });
 
     it("TC_PDP_017 - Verify that the product picture is displayed", () => {
@@ -92,7 +138,7 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        PDP.productImageVisibility();
+        pdp.productImageVisibility();
     });
 
     it("TC_PDP_018 - Veirfy user is able to add  a related product to cart", () => {
@@ -100,7 +146,7 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        PDP.addRelatedProductsToCart();
+        pdp.addRelatedProductsToCart();
     });
 
     it("TC_PDP_019 - Veirfy user is able to add  a (Customers who bought this item also bought) product to cart", () => {
@@ -108,7 +154,7 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        PDP.customemrsWhoBoughtThisAlsoBought()
+        pdp.customemrsWhoBoughtThisAlsoBought()
     });
 
     it("TC_PDP_020 - verifying whether the virtual gift cart sent or not without providing recipients email and name", () => {
@@ -116,14 +162,14 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        PDP.virtualGiftCardClick()
-        PDP.entersendernameOnvirtualGiftCard();
-        PDP.enterSenderEmailOnvirtualGiftCard();
-        PDP.missingRecipientEmailOnvirtualGiftCard();
-        PDP.missingRecipientNameOnvirtualGiftCard();
-        PDP.clickonAddtoCartForVirtualGiftCard();
-        PDP.errorbarDisplay();
-        PDP.ErrorBarOnvirtualGiftCard();
+        pdp.virtualGiftCardClick()
+        pdp.entersendernameOnvirtualGiftCard();
+        pdp.enterSenderEmailOnvirtualGiftCard();
+        pdp.missingRecipientEmailOnvirtualGiftCard();
+        pdp.missingRecipientNameOnvirtualGiftCard();
+        pdp.clickonAddtoCartForVirtualGiftCard();
+        pdp.errorbarDisplay();
+        pdp.ErrorBarOnvirtualGiftCard();
     });
 
     it("TC_PDP_023 -verifying whther on some products user is able to add to cart if the required options are not selected ", () => {
@@ -131,9 +177,9 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        PDP.addingtocartwithdefaultselectedoptions();
-        PDP.errorbarDisplay();
-        PDP.errorOnmissingRequiredOption();
+        pdp.addingtocartwithdefaultselectedoptions();
+        pdp.errorbarDisplay();
+        pdp.errorOnmissingRequiredOption();
     });
 
        it("TC_PDP_024 -Technical specs shown ", () => {
@@ -141,6 +187,6 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-         PDP.verifytechnicalSpecs()
+         pdp.verifytechnicalSpecs();
     });
 });

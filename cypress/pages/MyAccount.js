@@ -11,8 +11,117 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import register from '../fixtures/test_data/register.json';
 
 class MyAccount {
+
+    static enterLoginDetails(email, password) {
+        cy.get(LoginObjects.textbox_username).clear().type(email);
+        cy.get(LoginObjects.textbox_password).clear().type(password);
+    }
+
+    static clickOrders() {
+        cy.get(MyAccountObjects.orders).click();
+        cy.get(MyAccountObjects.page_title).should('contain.text', "My account - Orders");
+    }
+
+    static clickUserName() {
+        cy.get(MyAccountObjects.header_username).click();
+    }
+
+    static verifyNoOrders() {
+        cy.get(MyAccountObjects.order_list_message).should('contain.text', "No orders");
+    }
+
+    static verifyOrderDetailsVisible() {
+        cy.get(MyAccountObjects.order_list_message).should('be.visible');
+    }
+
+    static addFakeOrder() {
+        cy.get(PDPObjects.addToCart_button).first().click();
+        cy.get(PDPObjects.recipient_name).type(register.first_name);
+        cy.get(PDPObjects.recipient_email).type(register.email);
+        cy.get(PDPObjects.sender_name).clear().type(register.first_name);
+        cy.get(PDPObjects.sender_email).clear().type(register.email);
+        cy.get(PDPObjects.productATC_button).click();
+        cy.get(PDPObjects.shopping_cart_link).click();
+    }
+
+    // static clickContinueButton() {
+    //     cy.get('.checkout-page').should('be.visible');
+    //     cy.contains('Continue', { matchCase: false }).click();
+    // }
+
+    static clickConfirmButton() {
+        cy.get(MyAccountObjects.confirm_order_button).click();
+    }
+
+    static clickTermOfServiceCheckbox() {
+        cy.get(MyAccountObjects.term_of_service).click();
+    }
+
+    static clickCheckoutButton() {
+        cy.get(MyAccountObjects.checkout_button).click();
+    }
+
+    static clickBillingAdressContinueButton() {
+        cy.get(MyAccountObjects.billing_address_continue_button).click();
+    }
+
+    static clickPaymentMethodContinueButton() {
+        cy.get(MyAccountObjects.payment_method_continue_button).click();
+    }
+
+    static clickPaymentInfoContinueButton() {
+        cy.get(MyAccountObjects.payment_info_continue_button).click();
+    }
+
+    static clickThankYouPageContinueButton() {
+        cy.get(MyAccountObjects.thank_you_page_continue_button).click();
+    }
+
+    static clickOrderDetailsButton() {
+        cy.get(MyAccountObjects.orders_detail_button).click();
+    }
+
+    static getOrderNumber() {
+        cy.get(MyAccountObjects.order_num).should('be.visible').then((num) => {
+            const orderNumber = num.text().trim();
+            cy.log("Order Number: " + orderNumber);
+        });
+    }
+
+    static getOrderDate() {
+        cy.get(MyAccountObjects.order_date).should('be.visible').then((num) => {
+            const orderDate = num.text().trim();
+            cy.log("Order Date: " + orderDate);
+        });
+    }
+
+    static getOrderStatus() {
+        cy.get(MyAccountObjects.order_status).should('be.visible').then((num) => {
+            const status = num.text().trim();
+            cy.log("Order Status: " + status);
+        });
+    }
+
+    static getOrderTotal() {
+        cy.get(MyAccountObjects.order_total).should('be.visible').then((num) => {
+            const total = num.text().trim();
+            cy.log("Order Total: " + total);
+        });
+    }
+
+    static clickPdfInvoiceButton(){
+        cy.get(MyAccountObjects.pdf_button).click();
+        cy.log("PDF HAS BEEN DOWNLOAD AUTOMATICALLY");
+    }
+
+    static clickPrintButton(){
+        cy.get(MyAccountObjects.print_button).click();
+        cy.log("New Page is Opened on clicking the button ! ");
+    }
+
 
 }
 
