@@ -121,6 +121,21 @@ class Wishlist {
         });
     }
 
+    static clickUpdateWishlistButton(){
+        cy.get(WishlistObjects.updateWishlist_button).click();
+    }
+
+    static forResetEnteredQuantity(qty){
+        cy.get(WishlistObjects.quantity_entered).clear().type(qty);
+    }
+
+    static verifyWishlistEmpty() {
+        cy.get(MyAccountObjects.page_title).should('contain.text', "Wishlist");
+        cy.get(WishlistObjects.wishlist_content_message).then(msg => {
+        cy.log("Wishlist Message:  " + msg.text().trim());
+    });
+}
+
 
 }
 

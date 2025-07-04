@@ -21,5 +21,7 @@
   "product_price": ".product-unit-price",
   "quantity_entered": ".qty-input",
   "pendant_selection_none":":nth-child(4) > label",
-  "unit_product_price":".price-value-71"
+  "unit_product_price":".price-value-71",
+  "update_wishlist":".update-wishlist-button",
+  "wishlist_content_message":".wishlist-content"
 }

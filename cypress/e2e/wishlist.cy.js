@@ -16,6 +16,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
 
     beforeEach(() => {
         loginPage.accessApplication();
+        loginPage.accessLoginPage();
     });
 
     it('TC_WISHLIST_001 - Verify clicking on the Wishlist URL navigates user to the Wishlist screen.', () => {
@@ -99,7 +100,6 @@ describe("Demo Web Shop Wishlist Tests", () => {
     });
 
     it("TC_WISHLIST_010 - Verify and Validate Product Details",()=>{
-        loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
@@ -109,5 +109,19 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.jewelryEnterQuantity('50');
         wishlist.clickJewelryWishLishButton();
         wishlist.logJewelryProductDetails();
+    });
+
+    it('TC_WISHLIST_011 - Verify setting Quantity to 0',()=>{
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        wishlist.clickJewelryFirstProduct();
+        wishlist.enterLengthCm('20');
+        wishlist.selectPendantOption("None");
+        wishlist.jewelryEnterQuantity('50');
+        wishlist.clickJewelryWishLishButton();
+        wishlist.wishList_Hyperlink();
+        wishlist.forResetEnteredQuantity('0');
+        wishlist.clickUpdateWishlistButton();
+        wishlist.verifyWishlistEmpty();
     });
 });
