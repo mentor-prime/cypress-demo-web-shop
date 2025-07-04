@@ -85,16 +85,29 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.wishListCountVerification();
     });
 
-    it('TC_WISHLIST_009 - Validate Total amount',()=>{
+    it('TC_WISHLIST_009 - Validate Total amount', () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
         wishlist.clickJewelryFirstProduct();
         wishlist.enterLengthCm('10');
-        wishlist.jewelryenterQuantity('5');
+        wishlist.jewelryEnterQuantity('5');
         wishlist.clickJewelryWishLishButton();
         wishlist.wishList_Hyperlink();
         wishlist.verifyCalculatedTotal();
+    });
+
+    it("TC_WISHLIST_010 - Verify and Validate Product Details",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.clickJewelryFirstProduct();
+        wishlist.enterLengthCm('20');
+        wishlist.selectPendantOption("None");
+        wishlist.jewelryEnterQuantity('50');
+        wishlist.clickJewelryWishLishButton();
+        wishlist.logJewelryProductDetails();
     });
 });

@@ -65,7 +65,7 @@ class Wishlist {
         cy.get(WishlistObjects.jewelry_wishlist_button).click();
     }
 
-    static jewelryenterQuantity(num) {
+    static jewelryEnterQuantity(num) {
         cy.get(WishlistObjects.jewelry_enter_quantity).clear().type(num)
     }
 
@@ -85,6 +85,43 @@ class Wishlist {
             });
         });
     }
+
+    static selectPendantOption(optionText) {
+        cy.contains('label', optionText).prev('input[type="radio"]').check();
+    }
+
+    static logJewelryProductDetails() {
+        // Log the quantity entered
+        cy.get(WishlistObjects.quantity_entered).then((qtyElement) => {
+            const quantity = qtyElement.val();
+            cy.log("Entered Quantity is: " + quantity);
+        });
+
+        // Log the length in cm
+        cy.get(WishlistObjects.length_Cm).then((lengthElement) => {
+            const length = lengthElement.val();
+            cy.log("Entered Length (cm): " + length);
+        });
+
+        // Log the selected pendant option
+        cy.get('input[type="radio"]:checked').next('label').then((labelElement) => {
+            const pendant = labelElement.text();
+            cy.log("Selected Pendant Option is: " + pendant);
+        });
+
+        // Log the unit price and total price
+        cy.get(WishlistObjects.unit_product_price).then((priceElement) => {
+            const price = Number(priceElement.text().trim());
+            cy.log("Unit Price is: " + price);
+
+            cy.get(WishlistObjects.quantity_entered).then((qtyElement) => {
+                const quantity = qtyElement.val(); // Get value from input
+                cy.log("Entered Quantity is: " + quantity);
+            });
+        });
+    }
+
+
 }
 
 export default Wishlist;
