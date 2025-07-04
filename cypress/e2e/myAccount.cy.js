@@ -76,7 +76,7 @@ describe("test", () => {
         myAccount.clickPdfInvoiceButton();
     });
 
-    it.only("TC_MyAccount_006 - Print button Test Case",()=>{
+    it("TC_MyAccount_006 - Print button Test Case",()=>{
         loginPage.clickOnLoginButton();
         myAccount.addFakeOrder();
         myAccount.clickTermOfServiceCheckbox();
@@ -90,5 +90,15 @@ describe("test", () => {
         myAccount.clickOrders();
         myAccount.clickOrderDetailsButton();
         myAccount.clickPrintButton();
+    });
+
+    it('TC_MyAccount_007: Verify Re-Order Button', () => {
+        loginPage.clickOnLoginButton();
+        myAccount.navigateToMyAccountSection('orders');
+        myAccount.verifyPageTitle('My account - Orders');
+        myAccount.clickOrderDetails();
+        myAccount.verifyPageTitle('Order information');
+        myAccount.clickReOrder();
+        myAccount.verifyPageTitle('Shopping cart');
     });
 });

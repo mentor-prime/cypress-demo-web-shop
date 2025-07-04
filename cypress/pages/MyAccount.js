@@ -19,6 +19,18 @@ class MyAccount {
         cy.get(LoginObjects.textbox_username).clear().type(email);
         cy.get(LoginObjects.textbox_password).clear().type(password);
     }
+    static navigateToMyAccountSection(section) {
+        cy.get(`a[href='/customer/${section}']`).click();
+    }
+    static verifyPageTitle(expectedTitle) {
+        cy.get(MyAccountObjects.page_title).should('contain.text', expectedTitle);
+    }
+    static clickOrderDetails() {
+        cy.get(MyAccountObjects.orders_detail_button).first().click();
+    }
+    static clickReOrder() {
+        cy.get(MyAccountObjects.reorderBtn).click();
+    }
 
     static clickOrders() {
         cy.get(MyAccountObjects.orders).click();

@@ -17,5 +17,6 @@
   "order_status": ".order-details > :nth-child(2)",
   "order_total": ".order-total > strong",
   "pdf_button":".pdf-order-button",
-  "print_button":".print-order-button"
+  "print_button":".print-order-button",
+  "reorderBtn": "input.button-1.re-order-button"
 }
