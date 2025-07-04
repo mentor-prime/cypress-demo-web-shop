@@ -76,7 +76,7 @@ describe("test", () => {
         myAccount.clickPdfInvoiceButton();
     });
 
-    it.only("TC_MyAccount_006 - Print button Test Case",()=>{
+    it("TC_MyAccount_006 - Print button Test Case",()=>{
         loginPage.clickOnLoginButton();
         myAccount.addFakeOrder();
         myAccount.clickTermOfServiceCheckbox();
@@ -91,4 +91,47 @@ describe("test", () => {
         myAccount.clickOrderDetailsButton();
         myAccount.clickPrintButton();
     });
+
+    it('TC_MyAccount_007: Verify Re-Order Button', () => {
+        //Test case is not clear, it's case title is different with it's description
+        // it's title says "Verify Re-Order Button" but description says "Verify that clicking on the 
+        // "Print" button opens the print dialog box, allowing users to print the order details directly from their web browser"
+        loginPage.clickOnLoginButton();
+        myAccount.navigateToMyAccountSection('orders');
+        myAccount.verifyPageTitle('My account - Orders');
+        myAccount.clickOrderDetails();
+        myAccount.verifyPageTitle('Order information');
+        myAccount.clickReOrder();
+        myAccount.verifyPageTitle('Shopping cart');
+    });
+
+    it('TC_MyAccount_008: Verify Re-Order Button', () => {
+        //repeated test case with the same description as above
+        loginPage.clickOnLoginButton();
+        myAccount.navigateToMyAccountSection('orders');
+        myAccount.verifyPageTitle('My account - Orders');
+        myAccount.clickOrderDetails();
+        myAccount.verifyPageTitle('Order information');
+        myAccount.clickReOrder();
+        myAccount.verifyPageTitle('Shopping cart');
+    });
+
+    it('TC_MyAccount_009: Verify UI Elements on Address Page', () => {
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.selectGender('male');
+        myAccount.selectGender('female');
+        myAccount.verifyUIElementsOnAddressPage();
+    });
+
+    it('TC_MyAccount_010: Verify Updating Personal Information', () => {
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.updateFirstName('Hassan');
+        myAccount.updateLastName('Ali');
+        myAccount.updateEmail('hassan.mehmood@gmail.com');
+        myAccount.verifyUpdatedDetails('Hassan', 'Ali', 'hassan.mehmood@gmail.com');
+    });
+
+
 });

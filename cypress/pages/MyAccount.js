@@ -19,6 +19,18 @@ class MyAccount {
         cy.get(LoginObjects.textbox_username).clear().type(email);
         cy.get(LoginObjects.textbox_password).clear().type(password);
     }
+    static navigateToMyAccountSection(section) {
+        cy.get(`a[href='/customer/${section}']`).click();
+    }
+    static verifyPageTitle(expectedTitle) {
+        cy.get(MyAccountObjects.page_title).should('contain.text', expectedTitle);
+    }
+    static clickOrderDetails() {
+        cy.get(MyAccountObjects.orders_detail_button).first().click();
+    }
+    static clickReOrder() {
+        cy.get(MyAccountObjects.reorderBtn).click();
+    }
 
     static clickOrders() {
         cy.get(MyAccountObjects.orders).click();
@@ -120,6 +132,36 @@ class MyAccount {
     static clickPrintButton(){
         cy.get(MyAccountObjects.print_button).click();
         cy.log("New Page is Opened on clicking the button ! ");
+    }
+    static selectGender(gender) {
+        if (gender === 'male') {
+            cy.get(MyAccountObjects.genderMale).click();
+        } else {
+            cy.get(MyAccountObjects.genderFemale).click();
+        }
+    }
+    static verifyUIElementsOnAddressPage() {
+        cy.get(MyAccountObjects.firstNameField).should('be.visible');
+        cy.get(MyAccountObjects.lastNameField).should('be.visible');
+        cy.get(MyAccountObjects.emailField).should('be.visible');
+        cy.get(MyAccountObjects.saveButton).should('be.visible');
+    }
+
+    static updateFirstName(firstName) {
+        cy.get(MyAccountObjects.firstNameField).clear().type(firstName);
+    }
+
+    static updateLastName(lastName) {
+        cy.get(MyAccountObjects.lastNameField).clear().type(lastName);
+    }
+
+    static updateEmail(email) {
+        cy.get(MyAccountObjects.emailField).clear().type(email);
+    }
+    static verifyUpdatedDetails(firstName, lastName, email) {
+        cy.get(MyAccountObjects.firstNameField).should('have.value', firstName);
+        cy.get(MyAccountObjects.lastNameField).should('have.value', lastName);
+        cy.get(MyAccountObjects.emailField).should('have.value', email);
     }
 
 
