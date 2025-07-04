@@ -99,7 +99,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.verifyCalculatedTotal();
     });
 
-    it("TC_WISHLIST_010 - Verify and Validate Product Details",()=>{
+    it("TC_WISHLIST_010 - Verify and Validate Product Details", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
@@ -111,7 +111,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.logJewelryProductDetails();
     });
 
-    it('TC_WISHLIST_011 - Verify setting Quantity to 0',()=>{
+    it('TC_WISHLIST_011 - Verify setting Quantity to 0', () => {
         myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         wishlist.clickJewelryFirstProduct();
@@ -123,5 +123,17 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.forResetEnteredQuantity('0');
         wishlist.clickUpdateWishlistButton();
         wishlist.verifyWishlistEmpty();
+    });
+
+    it('TC_WISHLIST_012 - Increase Quantity to more than max', () => {
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.clickJewelryFirstProduct();
+        wishlist.enterLengthCm('20');
+        wishlist.selectPendantOption("None");
+        wishlist.jewelryEnterQuantity('60');
+        wishlist.clickJewelryWishLishButton();
+        wishlist.alertErrorMessage();
     });
 });

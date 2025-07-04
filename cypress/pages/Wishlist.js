@@ -121,20 +121,26 @@ class Wishlist {
         });
     }
 
-    static clickUpdateWishlistButton(){
+    static clickUpdateWishlistButton() {
         cy.get(WishlistObjects.updateWishlist_button).click();
     }
 
-    static forResetEnteredQuantity(qty){
+    static forResetEnteredQuantity(qty) {
         cy.get(WishlistObjects.quantity_entered).clear().type(qty);
     }
 
     static verifyWishlistEmpty() {
         cy.get(MyAccountObjects.page_title).should('contain.text', "Wishlist");
         cy.get(WishlistObjects.wishlist_content_message).then(msg => {
-        cy.log("Wishlist Message:  " + msg.text().trim());
-    });
-}
+            cy.log("Wishlist Message:  " + msg.text().trim());
+        });
+    }
+
+    static alertErrorMessage() {
+        cy.get(WishlistObjects.message_alert).then(msg => {
+            cy.log("Wishlist Message:  " + msg.text().trim());
+        });
+    }
 
 
 }
