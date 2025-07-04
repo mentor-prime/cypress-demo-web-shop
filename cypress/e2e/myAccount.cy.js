@@ -93,6 +93,9 @@ describe("test", () => {
     });
 
     it('TC_MyAccount_007: Verify Re-Order Button', () => {
+        //Test case is not clear, it's case title is different with it's description
+        // it's title says "Verify Re-Order Button" but description says "Verify that clicking on the 
+        // "Print" button opens the print dialog box, allowing users to print the order details directly from their web browser"
         loginPage.clickOnLoginButton();
         myAccount.navigateToMyAccountSection('orders');
         myAccount.verifyPageTitle('My account - Orders');
@@ -101,4 +104,16 @@ describe("test", () => {
         myAccount.clickReOrder();
         myAccount.verifyPageTitle('Shopping cart');
     });
+
+    it('TC_MyAccount_008: Verify Re-Order Button', () => {
+        //repeated test case with the same description as above
+        loginPage.clickOnLoginButton();
+        myAccount.navigateToMyAccountSection('orders');
+        myAccount.verifyPageTitle('My account - Orders');
+        myAccount.clickOrderDetails();
+        myAccount.verifyPageTitle('Order information');
+        myAccount.clickReOrder();
+        myAccount.verifyPageTitle('Shopping cart');
+    });
+
 });
