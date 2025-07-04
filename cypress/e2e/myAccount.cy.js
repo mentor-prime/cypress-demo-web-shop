@@ -124,5 +124,14 @@ describe("test", () => {
         myAccount.verifyUIElementsOnAddressPage();
     });
 
+    it('TC_MyAccount_010: Verify Updating Personal Information', () => {
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.updateFirstName('Hassan');
+        myAccount.updateLastName('Ali');
+        myAccount.updateEmail('hassan.mehmood@gmail.com');
+        myAccount.verifyUpdatedDetails('Hassan', 'Ali', 'hassan.mehmood@gmail.com');
+    });
+
 
 });

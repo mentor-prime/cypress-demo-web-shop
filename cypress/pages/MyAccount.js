@@ -147,6 +147,23 @@ class MyAccount {
         cy.get(MyAccountObjects.saveButton).should('be.visible');
     }
 
+    static updateFirstName(firstName) {
+        cy.get(MyAccountObjects.firstNameField).clear().type(firstName);
+    }
+
+    static updateLastName(lastName) {
+        cy.get(MyAccountObjects.lastNameField).clear().type(lastName);
+    }
+
+    static updateEmail(email) {
+        cy.get(MyAccountObjects.emailField).clear().type(email);
+    }
+    static verifyUpdatedDetails(firstName, lastName, email) {
+        cy.get(MyAccountObjects.firstNameField).should('have.value', firstName);
+        cy.get(MyAccountObjects.lastNameField).should('have.value', lastName);
+        cy.get(MyAccountObjects.emailField).should('have.value', email);
+    }
+
 
 }
 
