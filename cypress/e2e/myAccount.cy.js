@@ -116,4 +116,13 @@ describe("test", () => {
         myAccount.verifyPageTitle('Shopping cart');
     });
 
+    it('TC_MyAccount_009: Verify UI Elements on Address Page', () => {
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.selectGender('male');
+        myAccount.selectGender('female');
+        myAccount.verifyUIElementsOnAddressPage();
+    });
+
+
 });

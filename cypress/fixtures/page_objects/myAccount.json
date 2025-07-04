@@ -18,5 +18,11 @@
   "order_total": ".order-total > strong",
   "pdf_button":".pdf-order-button",
   "print_button":".print-order-button",
-  "reorderBtn": "input.button-1.re-order-button"
+  "reorderBtn": "input.button-1.re-order-button",
+  "firstNameField": "input#FirstName",
+  "lastNameField": "input#LastName",
+  "emailField": "input#Email",
+  "saveButton": "input.button-1.save-customer-info-button",
+  "genderMale": "input#gender-male",
+  "genderFemale": "input#gender-female"
 }

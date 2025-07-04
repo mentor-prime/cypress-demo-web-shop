@@ -133,6 +133,19 @@ class MyAccount {
         cy.get(MyAccountObjects.print_button).click();
         cy.log("New Page is Opened on clicking the button ! ");
     }
+    static selectGender(gender) {
+        if (gender === 'male') {
+            cy.get(MyAccountObjects.genderMale).click();
+        } else {
+            cy.get(MyAccountObjects.genderFemale).click();
+        }
+    }
+    static verifyUIElementsOnAddressPage() {
+        cy.get(MyAccountObjects.firstNameField).should('be.visible');
+        cy.get(MyAccountObjects.lastNameField).should('be.visible');
+        cy.get(MyAccountObjects.emailField).should('be.visible');
+        cy.get(MyAccountObjects.saveButton).should('be.visible');
+    }
 
 
 }
