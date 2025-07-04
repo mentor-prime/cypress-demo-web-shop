@@ -76,7 +76,7 @@ describe("test", () => {
         myAccount.clickPdfInvoiceButton();
     });
 
-    it.only("TC_MyAccount_006 - Print button Test Case",()=>{
+    it("TC_MyAccount_006 - Print button Test Case",()=>{
         loginPage.clickOnLoginButton();
         myAccount.addFakeOrder();
         myAccount.clickTermOfServiceCheckbox();

@@ -13,5 +13,11 @@
   "product_hyperlink": ":nth-child(2) > .product-item > .details > .product-title > a",
   "enterQuantity" : "#addtocart_2_EnteredQuantity",
   "ATC2button" : "#add-to-cart-button-2",
-  "wishlistQuantity" : ".wishlist-qty"
+  "wishlistQuantity" : ".wishlist-qty",
+  "go_to_wishlist":":nth-child(4) > .ico-wishlist",
+  "jewelry_wishlist_button":"#add-to-wishlist-button-71",
+  "jewelry_enter_quantity":"#addtocart_71_EnteredQuantity",
+  "length_Cm":"#product_attribute_71_10_16",
+  "product_price":".product-unit-price",
+  "quantity_entered":".qty-input"
 }

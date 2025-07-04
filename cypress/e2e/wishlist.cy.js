@@ -75,7 +75,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.enterQuantity('2');
     });
 
-    it.only('TC_WISHLIST_008 - Verify that the wishlist count is updated according to the total quantity of all items in the wishlist', () => {
+    it('TC_WISHLIST_008 - Verify that the wishlist count is updated according to the total quantity of all items in the wishlist', () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
@@ -83,5 +83,18 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.productUrl();
         wishlist.enterQuantity('2');
         wishlist.wishListCountVerification();
+    });
+
+    it('TC_WISHLIST_009 - Validate Total amount',()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.clickJewelryFirstProduct();
+        wishlist.enterLengthCm('10');
+        wishlist.jewelryenterQuantity('5');
+        wishlist.clickJewelryWishLishButton();
+        wishlist.wishList_Hyperlink();
+        wishlist.verifyCalculatedTotal();
     });
 });
