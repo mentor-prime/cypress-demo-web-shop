@@ -124,12 +124,12 @@ class MyAccount {
         });
     }
 
-    static clickPdfInvoiceButton(){
+    static clickPdfInvoiceButton() {
         cy.get(MyAccountObjects.pdf_button).click();
         cy.log("PDF HAS BEEN DOWNLOAD AUTOMATICALLY");
     }
 
-    static clickPrintButton(){
+    static clickPrintButton() {
         cy.get(MyAccountObjects.print_button).click();
         cy.log("New Page is Opened on clicking the button ! ");
     }

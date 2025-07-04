@@ -16,6 +16,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
 
     beforeEach(() => {
         loginPage.accessApplication();
+        loginPage.accessLoginPage();
     });
 
     it('TC_WISHLIST_001 - Verify clicking on the Wishlist URL navigates user to the Wishlist screen.', () => {
@@ -75,7 +76,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.enterQuantity('2');
     });
 
-    it.only('TC_WISHLIST_008 - Verify that the wishlist count is updated according to the total quantity of all items in the wishlist', () => {
+    it('TC_WISHLIST_008 - Verify that the wishlist count is updated according to the total quantity of all items in the wishlist', () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
@@ -83,5 +84,56 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.productUrl();
         wishlist.enterQuantity('2');
         wishlist.wishListCountVerification();
+    });
+
+    it('TC_WISHLIST_009 - Validate Total amount', () => {
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.clickJewelryFirstProduct();
+        wishlist.enterLengthCm('10');
+        wishlist.jewelryEnterQuantity('5');
+        wishlist.clickJewelryWishLishButton();
+        wishlist.wishList_Hyperlink();
+        wishlist.verifyCalculatedTotal();
+    });
+
+    it("TC_WISHLIST_010 - Verify and Validate Product Details", () => {
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.clickJewelryFirstProduct();
+        wishlist.enterLengthCm('20');
+        wishlist.selectPendantOption("None");
+        wishlist.jewelryEnterQuantity('50');
+        wishlist.clickJewelryWishLishButton();
+        wishlist.logJewelryProductDetails();
+    });
+
+    it('TC_WISHLIST_011 - Verify setting Quantity to 0', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        wishlist.clickJewelryFirstProduct();
+        wishlist.enterLengthCm('20');
+        wishlist.selectPendantOption("None");
+        wishlist.jewelryEnterQuantity('50');
+        wishlist.clickJewelryWishLishButton();
+        wishlist.wishList_Hyperlink();
+        wishlist.forResetEnteredQuantity('0');
+        wishlist.clickUpdateWishlistButton();
+        wishlist.verifyWishlistEmpty();
+    });
+
+    it('TC_WISHLIST_012 - Increase Quantity to more than max', () => {
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        wishlist.clickJewelryFirstProduct();
+        wishlist.enterLengthCm('20');
+        wishlist.selectPendantOption("None");
+        wishlist.jewelryEnterQuantity('60');
+        wishlist.clickJewelryWishLishButton();
+        wishlist.alertErrorMessage();
     });
 });

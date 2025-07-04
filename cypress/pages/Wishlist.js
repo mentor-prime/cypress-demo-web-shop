@@ -11,6 +11,7 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import dashboard from '../fixtures/test_data/dashboard.json';
 
 class Wishlist {
 
@@ -31,29 +32,117 @@ class Wishlist {
         cy.get(WishlistObjects.updateWishlist_button).click();
     }
 
-    static friendWishlistEmail(){
+    static friendWishlistEmail() {
         cy.get(WishlistObjects.friendWishlistButton).click();
         cy.get(WishlistObjects.friendEmail_textbox).type('john@example.com');
         cy.get(WishlistObjects.sendEmailButton).click();
     }
 
-    static productUrl(){
+    static productUrl() {
         cy.get(WishlistObjects.product_hyperlink).click();
     }
 
-    static enterQuantity(num){
+    static enterQuantity(num) {
         cy.get(WishlistObjects.enterQuantity).clear().type(num)
     }
 
-    static wishListCountVerification(){
+    static wishListCountVerification() {
         cy.get(WishlistObjects.recipientName_textbox).type('john')
         cy.get(WishlistObjects.recipientEmail_textbox).type('john@example.com')
         cy.get(WishlistObjects.ATWbutton).click();
         cy.get(WishlistObjects.wishlistQuantity).invoke('text').then((text) => {
-        const number = parseInt(text.match(/\d+/)[0]);
-        expect(number).to.equal(number);
-      });
+            const number = parseInt(text.match(/\d+/)[0]);
+            expect(number).to.equal(number);
+        });
     }
+
+    static clickJewelryFirstProduct() {
+        cy.get(DashboardObjects.jewelry).click();
+        cy.get(PDPObjects.product_name).first().find(PDPObjects.product_title).click();
+    }
+
+    static clickJewelryWishLishButton() {
+        cy.get(WishlistObjects.jewelry_wishlist_button).click();
+    }
+
+    static jewelryEnterQuantity(num) {
+        cy.get(WishlistObjects.jewelry_enter_quantity).clear().type(num)
+    }
+
+    static enterLengthCm(num) {
+        cy.get(WishlistObjects.length_Cm).clear().type(num)
+    }
+
+    static verifyCalculatedTotal() {
+        cy.get(WishlistObjects.product_price).then(price => {
+            const unitPrice = Number(price.text().trim());
+            cy.log(`UNIT PRICE : ${unitPrice}`);
+            cy.get(WishlistObjects.quantity_entered).then(qty => {
+                const quantity = Number(qty.val());
+                cy.log(`TOTAL QUANTITY : ${quantity}`);
+                const total = unitPrice * quantity;
+                cy.log(`Calculated Total Price: ${total}`);
+            });
+        });
+    }
+
+    static selectPendantOption(optionText) {
+        cy.contains('label', optionText).prev('input[type="radio"]').check();
+    }
+
+    static logJewelryProductDetails() {
+        // Log the quantity entered
+        cy.get(WishlistObjects.quantity_entered).then((qtyElement) => {
+            const quantity = qtyElement.val();
+            cy.log("Entered Quantity is: " + quantity);
+        });
+
+        // Log the length in cm
+        cy.get(WishlistObjects.length_Cm).then((lengthElement) => {
+            const length = lengthElement.val();
+            cy.log("Entered Length (cm): " + length);
+        });
+
+        // Log the selected pendant option
+        cy.get('input[type="radio"]:checked').next('label').then((labelElement) => {
+            const pendant = labelElement.text();
+            cy.log("Selected Pendant Option is: " + pendant);
+        });
+
+        // Log the unit price and total price
+        cy.get(WishlistObjects.unit_product_price).then((priceElement) => {
+            const price = Number(priceElement.text().trim());
+            cy.log("Unit Price is: " + price);
+
+            cy.get(WishlistObjects.quantity_entered).then((qtyElement) => {
+                const quantity = qtyElement.val(); // Get value from input
+                cy.log("Entered Quantity is: " + quantity);
+            });
+        });
+    }
+
+    static clickUpdateWishlistButton() {
+        cy.get(WishlistObjects.updateWishlist_button).click();
+    }
+
+    static forResetEnteredQuantity(qty) {
+        cy.get(WishlistObjects.quantity_entered).clear().type(qty);
+    }
+
+    static verifyWishlistEmpty() {
+        cy.get(MyAccountObjects.page_title).should('contain.text', "Wishlist");
+        cy.get(WishlistObjects.wishlist_content_message).then(msg => {
+            cy.log("Wishlist Message:  " + msg.text().trim());
+        });
+    }
+
+    static alertErrorMessage() {
+        cy.get(WishlistObjects.message_alert).then(msg => {
+            cy.log("Wishlist Message:  " + msg.text().trim());
+        });
+    }
+
+
 }
 
 export default Wishlist;
