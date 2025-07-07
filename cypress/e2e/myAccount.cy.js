@@ -215,7 +215,7 @@ describe("test", () => {
         myAccount.verifyAddressObjectsVisible();
     });
 
-    it('TC_MyAccount_017 - Verify Editing an Existing Address',()=>{
+    it('TC_MyAccount_017 - Verify Editing an Existing Address', () => {
         myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();
@@ -234,12 +234,32 @@ describe("test", () => {
         myAccount.verifyAddressTitle('nice');
     });
 
-    it('TC_MyAccount_018 - Verify Deleting an Address',()=>{
+    it('TC_MyAccount_018 - Verify Deleting an Address', () => {
         myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();
         myAccount.clickAddresses();
         myAccount.clickDeletebutton();
         cy.log("The Page is Loaded Succesfully and the Address is Deleted ! ");
+    });
+
+    it('TC_MyAccount_019 - Verify Required Field Validations While Adding an Address',()=>{
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickAddNewButton();
+        myAccount.enterFirstName(" ");
+        myAccount.enterLastName(' ');
+        myAccount.enterAddressEmail(" ");
+        myAccount.selectCountryDropDown("United States");
+        myAccount.selectStateDropDown('Alabama');
+        myAccount.enterAddressCity(" ");
+        myAccount.enterAddress1(' ');
+        myAccount.enterAddressZipCode(' ');
+        myAccount.enterAddressPhone(' ');
+        myAccount.clickSaveButton();
+        myAccount.VerifyEmailErrorMessage("Email is required.");
+        cy.log("Address doesnt save without required Details ! ");
     });
 });
