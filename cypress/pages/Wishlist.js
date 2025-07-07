@@ -186,6 +186,9 @@ class Wishlist {
     static clickAddToCartButton() {
         cy.get(WishlistObjects.addToCartButton).click();
     }
+    static removeAllProducts() {
+        cy.get(WishlistObjects.remove_checkbox).check();
+    }
     
     
 

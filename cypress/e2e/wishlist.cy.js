@@ -219,4 +219,19 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.verifyWishlistCount('(0)');
     });
 
+    it('TC_WISHLIST_020: Remove multiple items from Wishlist', () => {
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        //loginPage.accessApplication();
+        //searchPage.typeInSearchTextBox("3rd album");
+        //searchPage.clickSearchButton();
+        //wishlist.clickOnProductTitle();
+        //wishlist.add3rdAlbumToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.removeAllProducts();
+        wishlist.clickUpdateWishlistButton();
+        wishlist.verifyEmptyWishlistMessage();
+    });
+
 });
