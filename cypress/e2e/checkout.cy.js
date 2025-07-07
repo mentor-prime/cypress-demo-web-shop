@@ -65,7 +65,7 @@ describe("test", () => {
         Checkout.emptyCart();
     });
 
-    it.only('TC_CHECKOUT_003: Verify that user can update quantity during checkout', () => {
+    it('TC_CHECKOUT_003: Verify that user can update quantity during checkout', () => {
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -75,7 +75,18 @@ describe("test", () => {
             Checkout.updateProductQuantity(12);
             Checkout.verifyTotalPriceChanged(previousTotal);
         });
-   });
+    });
+
+    it.only('TC_CHECKOUT_004:Should display error for invalid promo code', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+        Checkout.invalidPromo();
+
+    });
 
 
 

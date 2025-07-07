@@ -161,6 +161,13 @@ class Checkout{
             cy.log(`Updated Price: ${newPrice.trim()}`);
         });
     }
+    static invalidPromo() {
+        cy.get(CheckoutObjects.promoCode).clear().type('123456');
+        cy.get(CheckoutObjects.promoBtn).click();
+        cy.get(CheckoutObjects.errorMsg)
+            .should('contain.text', "The coupon code you entered couldn't be applied to your order");
+}
+
 
 }
 
