@@ -18,5 +18,6 @@
     "ratingStars": ".rating",
     "sort_by" : "#products-orderby",
     "page_size" : "#products-pagesize",
-    "nextPage_button" : ".next-page > a"
+    "nextPage_button" : ".next-page > a",
+    "perviousPage_button" : ".previous-page > a"
 }

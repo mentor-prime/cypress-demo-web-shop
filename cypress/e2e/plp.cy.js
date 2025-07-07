@@ -115,4 +115,10 @@ describe("test", () => {
         plp.pagSize_Functionality();
         plp.forwardPagination();
     });
+    it('TC_PLP_022: Valid backward pagination on PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.pagSize_Functionality();
+        plp.forwardPagination();
+        plp.backwardPagination();
+    });
 });

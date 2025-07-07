@@ -92,6 +92,9 @@ class PLP {
   static forwardPagination(){
     cy.get(PLPObjects.nextPage_button).click();
   }
+  static backwardPagination(){
+    cy.get(PLPObjects.perviousPage_button).click();
+  }
 }
 
 export default PLP;
