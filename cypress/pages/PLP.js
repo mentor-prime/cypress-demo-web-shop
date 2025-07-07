@@ -95,6 +95,10 @@ class PLP {
   static backwardPagination(){
     cy.get(PLPObjects.perviousPage_button).click();
   }
+  static viewMode(){
+    cy.get(PLPObjects.viewmode).select('Grid');
+    cy.get(PLPObjects.viewmode).select('List');
+  }
 }
 
 export default PLP;

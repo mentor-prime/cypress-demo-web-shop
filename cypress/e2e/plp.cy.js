@@ -129,4 +129,8 @@ describe("test", () => {
         plp.forwardPagination();
         cy.log('Next Button is not visible on last Page');
     });
+    it('TC_PLP_024: Grid & List View ', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.viewMode();
+    });
 });
