@@ -30,7 +30,8 @@
   "qtyInput":"input.qty-input",
   "wishlistProductRow": ".wishlist-content tbody tr",
   "BlackandWhiteDiamondHeartwishlistBtn": "#add-to-wishlist-button-14",
-  "QtyonWishlist": ".qty-input"
+  "QtyonWishlist": ".qty-input",
+  "emptyWishlistMessage" : ".wishlist-content"
   
 
 }

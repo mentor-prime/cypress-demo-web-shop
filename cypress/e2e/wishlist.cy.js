@@ -160,7 +160,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.verifyWishlistCount('(1)');
     });
 
-    it.only('TC_WISHLIST_015: Add item(s) to Wishlist', () => {
+    it('TC_WISHLIST_015: Add item(s) to Wishlist', () => {
         loginPage.accessApplication();
         searchPage.typeInSearchTextBox("Black & White Diamond Heart");
         searchPage.clickSearchButton();
@@ -168,7 +168,13 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.addBlackAndWhiteDiamondHeartToWishlistBtn();
         wishlist.wishList_Hyperlink();
         wishlist.verifySingleProductAndQuantity(1);
-  });
+    });
+
+    it('TC_WISHLIST_016: Verify Empty Wishlist', () => {
+        loginPage.accessApplication();
+        wishlist.wishList_Hyperlink();
+        wishlist.verifyEmptyWishlistMessage();
+    });
 
 
 });

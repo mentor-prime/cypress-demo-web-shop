@@ -171,6 +171,9 @@ class Wishlist {
     static addBlackAndWhiteDiamondHeartToWishlistBtn(){
         cy.get(WishlistObjects.BlackandWhiteDiamondHeartwishlistBtn).click();
     }
+    static verifyEmptyWishlistMessage() {
+        cy.get(WishlistObjects.emptyWishlistMessage).should('contain.text', 'The wishlist is empty!');
+    }
 
 
 
