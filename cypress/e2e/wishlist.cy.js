@@ -176,5 +176,23 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.verifyEmptyWishlistMessage();
     });
 
+    it('TC_WISHLIST_017: Update Wishlist - modify quantity and remove items', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("3rd album");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.add3rdAlbumToWishlistBtn();
+        searchPage.typeInSearchTextBox("Black & White Diamond Heart");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.addBlackAndWhiteDiamondHeartToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.removeProductByIndex(0);
+        wishlist.clickUpdateWishlistButton();
+        wishlist.verifySingleProductAndQuantity(1);
+    });
+
+
+
 
 });

@@ -174,6 +174,9 @@ class Wishlist {
     static verifyEmptyWishlistMessage() {
         cy.get(WishlistObjects.emptyWishlistMessage).should('contain.text', 'The wishlist is empty!');
     }
+    static removeProductByIndex(index) {
+        cy.get(WishlistObjects.remove_checkbox).eq(index).check();
+    }
 
 
 
