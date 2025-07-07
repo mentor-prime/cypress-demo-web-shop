@@ -166,7 +166,21 @@ class Checkout{
         cy.get(CheckoutObjects.promoBtn).click();
         cy.get(CheckoutObjects.errorMsg)
             .should('contain.text', "The coupon code you entered couldn't be applied to your order");
-}
+    }
+     static errorMessages() {
+        //cy.get(CheckoutObjects.firstNameError).should('contain.text', 'First name is required');
+        //cy.get(CheckoutObjects.lastNameError).should('contain.text', 'Last name is required');
+        //cy.get(CheckoutObjects.emailError).should('contain.text', 'Email is required');
+        cy.get(CheckoutObjects.countryError).should('contain.text', 'Country is required');
+        cy.get(CheckoutObjects.cityError).should('contain.text', 'City is required');
+        cy.get(CheckoutObjects.streetError).should('contain.text', 'Street address is required');
+        cy.get(CheckoutObjects.zipError).should('contain.text', 'Zip / postal code is required');
+        cy.get(CheckoutObjects.phoneNoError).should('contain.text', 'Phone is required');
+    }
+ 
+
+
+   
 
 
 }

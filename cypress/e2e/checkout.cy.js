@@ -88,7 +88,7 @@ describe("test", () => {
 
     });
 
-    it.only('TC_CHECKOUT_005: Verify that user can select a payment method', () => {
+    it('TC_CHECKOUT_005: Verify that user can select a payment method', () => {
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -116,9 +116,32 @@ describe("test", () => {
         Checkout.ContinueViaCard();
         Checkout.confirmOrder();
 
-});
+    });
 
+    it.only('TC_CHECKOUT_006: Verify that billing address must be filled out', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+        Checkout.selectCountry('Pakistan');
+        Checkout.selectState('Other (Non US)');
+        Checkout.enterZipCode('74500');
+        Checkout.clickEstimateShipping();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
 
+        Checkout.selectAddNewAddress();
+        //Checkout.fillBillingAddress(checkoutData.invalidBillingAddressData);
+        Checkout.clickContinue();
+
+        Checkout.errorMessages();
+
+    });
+
+   
 
 
 
