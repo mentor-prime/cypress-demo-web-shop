@@ -15,5 +15,6 @@
     "listViewProducts": ".product-list",
     "gridViewProducts": ".product-grid",
     "viewModeDropdown": "#products-viewmode",
-    "ratingStars": ".rating"
+    "ratingStars": ".rating",
+    "sort_by" : "#products-orderby"
 }

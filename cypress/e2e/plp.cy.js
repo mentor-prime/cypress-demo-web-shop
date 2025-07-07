@@ -94,6 +94,9 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.verifyPageTitle(Categories.apparelandshoes);
     });
-
+    it('TC_PLP_017: Sort by price low to high', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.sortBy_lowprice();
+    });
 
 });
