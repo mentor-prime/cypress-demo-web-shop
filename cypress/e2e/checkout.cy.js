@@ -59,4 +59,11 @@ describe("test", () => {
         Checkout.clickContinueLastBtn();
     });
 
+    it.only('TC_CHECKOUT_002: Verify the behavior when trying to checkout with an empty cart', () => {
+        Checkout.gotoShoppingCart();
+        Checkout.emptyCart();
+});
+
+
+
 });

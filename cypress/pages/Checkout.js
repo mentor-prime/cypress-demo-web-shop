@@ -148,6 +148,9 @@ class Checkout{
     static clickContinueLastBtn() {
         cy.get(CheckoutObjects.lastBtn).click();
     }
+    static emptyCart() {
+        cy.get(CheckoutObjects.assertCart).should('contain.text', 'Your Shopping Cart is empty!');
+    }
 }
 
 export default Checkout;
