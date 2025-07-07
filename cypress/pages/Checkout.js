@@ -166,7 +166,17 @@ class Checkout{
         cy.get(CheckoutObjects.promoBtn).click();
         cy.get(CheckoutObjects.errorMsg)
             .should('contain.text', "The coupon code you entered couldn't be applied to your order");
+     }
+     static OrderConfirmationMsg() {
+        cy.get(CheckoutObjects.assertOrderConfirmation)
+            .should('contain.text', 'Your order has been successfully processed!');
+    } 
+    static assertOrderDetails() {
+        cy.get(CheckoutObjects.CheckOrder).click();
+        cy.get(CheckoutObjects.OrderInfo).should('have.text', 'Order information');
 }
+
+
 
 
 }

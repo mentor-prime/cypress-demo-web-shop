@@ -105,5 +105,36 @@ describe("test", () => {
         checkout.clickContinueShippingMethod();
   });
 
+  it.only('TC_SHIPPING_004: Verify that shipping cost is calculated correctly', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.selectCountry('Pakistan');
+        checkout.selectState('Other (Non US)');
+        checkout.enterZipCode('74500');
+        checkout.clickEstimateShipping();
+        checkout.verifyShippingOptionsVisible();
+        checkout.acceptTermsAndCondition();
+        checkout.proceedToCheckOut();
+        checkout.selectAddNewAddress();
+        checkout.fillBillingAddress(checkoutData.billingAddressData);
+        checkout.clickContinue();
+        checkout.clickContinueShippingSave();
+        checkout.selectShippingMethod('Next Day Air');
+        checkout.clickContinueShippingMethod();
+        checkout.selectPaymentMethod('Credit Card');
+        checkout.clickContinuePaymentMethod();
+        checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        checkout.ContinueViaCard();
+        checkout.confirmOrder();
+        checkout.clickConfirmOrder();
+        checkout.verifyOrderConfirmation();
+        checkout.OrderConfirmationMsg();
+        checkout.assertOrderDetails();
+  });
+
 
 });
