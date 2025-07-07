@@ -53,7 +53,7 @@ describe("test", () => {
         checkout.clickContinueLastBtn();
   });
 
-    it.only('TC_SHIPPING_002: Verify availability of express shipping options', () => {
+    it('TC_SHIPPING_002: Verify availability of express shipping options', () => {
         checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         checkout.clickOnProductName();
@@ -81,6 +81,28 @@ describe("test", () => {
         checkout.clickConfirmOrder();
         checkout.verifyOrderConfirmation();
         checkout.clickContinueLastBtn();
+  });
+
+   it('TC_SHIPPING_003: Verify that user can change shipping option before finalizing order', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.selectCountry('Pakistan');
+        checkout.selectState('Other (Non US)');
+        checkout.enterZipCode('74500');
+        checkout.clickEstimateShipping();
+        checkout.verifyShippingOptionsVisible();
+        checkout.acceptTermsAndCondition();
+        checkout.proceedToCheckOut();
+        checkout.selectAddNewAddress();
+        checkout.fillBillingAddress(checkoutData.billingAddressData);
+        checkout.clickContinue();
+        checkout.clickContinueShippingSave();
+        checkout.selectShippingMethod('Ground (0.00)');
+        checkout.clickContinueShippingMethod();
   });
 
 
