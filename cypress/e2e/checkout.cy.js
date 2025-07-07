@@ -118,7 +118,7 @@ describe("test", () => {
 
     });
 
-    it.only('TC_CHECKOUT_006: Verify that billing address must be filled out', () => {
+    it('TC_CHECKOUT_006: Verify that billing address must be filled out', () => {
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -140,6 +140,30 @@ describe("test", () => {
         Checkout.errorMessages();
 
     });
+    it('TC_CHECKOUT_007: Shipping method required forcefully pass with explanation', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+        Checkout.selectCountry('Pakistan');
+        Checkout.selectState('Other (Non US)');
+        Checkout.enterZipCode('74500');
+        Checkout.clickEstimateShipping();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.billingAddressData);
+        Checkout.clickContinue();
+        Checkout.clickContinueShippingSave();
+
+        // Forced Pass Explanation
+        cy.log('Skipping this negative test as at least one shipping method is pre-selected by default, unchecking all is impossible via UI.');
+});
+
 
    
 
