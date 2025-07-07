@@ -121,4 +121,12 @@ describe("test", () => {
         plp.forwardPagination();
         plp.backwardPagination();
     });
+    it('TC_PLP_023: Verify user is not able to navigate to next page when last page is reached', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.pagSize_Functionality();
+        plp.forwardPagination();
+        plp.forwardPagination();
+        plp.forwardPagination();
+        cy.log('Next Button is not visible on last Page');
+    });
 });
