@@ -81,6 +81,10 @@ class PLP {
     cy.get(PLPObjects.sort_by).select('Name: A to Z');
   }
 
+  static sortBy_ZtoA(){
+    cy.get(PLPObjects.sort_by).select('Name: Z to A');
+  }
+
 }
 
 export default PLP;

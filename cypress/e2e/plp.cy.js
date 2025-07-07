@@ -102,4 +102,8 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.sortBy_AtoZ();
     });
+    it('TC_PLP_019: Product sorted from Z to A  on PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.sortBy_ZtoA();
+    });
 });
