@@ -27,6 +27,13 @@ class Checkout{
     static clickOnAddtoCart() {
         cy.get(CheckoutObjects.addToCartBtn).click();
     }
+    static clickOnAddtoCart2() {
+        cy.get(CheckoutObjects.addToCartBtn2).click();
+    }
+    static clickOnProduct2() {
+        cy.get(CheckoutObjects.assertProductName).click();
+    }
+
 
     static assertShoppingCartPage() {
         cy.get(CheckoutObjects.shoppingCartPage).should('contain.text', 'Shopping cart');

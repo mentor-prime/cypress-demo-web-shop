@@ -193,7 +193,7 @@ describe("test", () => {
         Checkout.OrderDetails();
     });
 
-    it.only('TC_CHECKOUT_009: Verify that user can cancel the checkout and return to the cart', () => {
+    it('TC_CHECKOUT_009: Verify that user can cancel the checkout and return to the cart', () => {
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -225,6 +225,47 @@ describe("test", () => {
         //Checkout.gotoCart();
 
         cy.log('Since Demo Web Shop does not have a Cancel button during checkout, user navigates manually back to the cart.');
+    });
+
+    it.only('TC_CHECKOUT_010: Handles multiple items correctly with Credit Card payment', () => {
+
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+
+        Checkout.searchTextBox('14.1-inch Laptop');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProduct2();
+        Checkout.clickOnAddtoCart2();
+
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+
+        Checkout.selectCountry('Pakistan');
+        Checkout.selectState('Other (Non US)');
+        Checkout.enterZipCode('74500');
+        Checkout.clickEstimateShipping();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.billingAddressData);
+        Checkout.clickContinue();
+        Checkout.clickContinueShippingSave();
+        Checkout.selectShippingMethod('Ground (0.00)');
+        Checkout.clickContinueShippingMethod();
+
+        // Credit Card Payment Flow
+        Checkout.selectPaymentMethod('Credit Card');
+        Checkout.clickContinuePaymentMethod();
+        Checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        Checkout.ContinueViaCard();
+        Checkout.confirmOrder();
+        Checkout.clickConfirmOrder();
+        Checkout.verifyOrderConfirmation();
+        Checkout.clickContinueLastBtn();
     });
 
 
