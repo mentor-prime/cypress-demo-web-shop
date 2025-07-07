@@ -88,6 +88,10 @@ class PLP {
   static pagSize_Functionality(){
     cy.get(PLPObjects.page_size).select('4');
   }
+
+  static forwardPagination(){
+    cy.get(PLPObjects.nextPage_button).click();
+  }
 }
 
 export default PLP;

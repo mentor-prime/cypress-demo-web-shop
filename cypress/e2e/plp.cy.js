@@ -110,4 +110,9 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.pagSize_Functionality();
     });
+    it('TC_PLP_021: Valid forward pagination on PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.pagSize_Functionality();
+        plp.forwardPagination();
+    });
 });

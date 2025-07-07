@@ -17,5 +17,6 @@
     "viewModeDropdown": "#products-viewmode",
     "ratingStars": ".rating",
     "sort_by" : "#products-orderby",
-    "page_size" : "#products-pagesize"
+    "page_size" : "#products-pagesize",
+    "nextPage_button" : ".next-page > a"
 }
