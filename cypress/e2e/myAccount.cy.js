@@ -60,7 +60,7 @@ describe("test", () => {
         myAccount.getOrderTotal();
     });
 
-    it('TC_MyAccount_005 - "PDF Invoice" button Test Case',()=>{
+    it('TC_MyAccount_005 - "PDF Invoice" button Test Case', () => {
         loginPage.clickOnLoginButton();
         myAccount.addFakeOrder();
         myAccount.clickTermOfServiceCheckbox();
@@ -76,7 +76,7 @@ describe("test", () => {
         myAccount.clickPdfInvoiceButton();
     });
 
-    it("TC_MyAccount_006 - Print button Test Case",()=>{
+    it("TC_MyAccount_006 - Print button Test Case", () => {
         loginPage.clickOnLoginButton();
         myAccount.addFakeOrder();
         myAccount.clickTermOfServiceCheckbox();
@@ -133,5 +133,14 @@ describe("test", () => {
         myAccount.verifyUpdatedDetails('Hassan', 'Ali', 'hassan.mehmood@gmail.com');
     });
 
+    it('TC_MyAccount_011 - "My Account - Customer Info" Module', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.verifyPageTitle("My account - Customer info");
+        myAccount.updateEmail('test@com');
+        myAccount.clickSaveButton();
+        myAccount.VerifyEmailErrorMessage("Wrong email");
+    });
 
 });

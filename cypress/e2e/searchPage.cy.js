@@ -16,7 +16,7 @@ import users from '../fixtures/test_data/users.json';
 describe("Demo Web Shop Search Tests", () => {
 
     beforeEach('', () => {
-        loginPage.accessApplication()
+        loginPage.accessApplication();
     });
 
     it('TC_SEARCH_001 - Verify that the search bar is displayed on the homepage.', () => {

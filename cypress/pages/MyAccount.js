@@ -164,6 +164,14 @@ class MyAccount {
         cy.get(MyAccountObjects.emailField).should('have.value', email);
     }
 
+    static clickSaveButton(){
+        cy.get(MyAccountObjects.save_button).click();
+    }
+
+    static VerifyEmailErrorMessage(message){
+        cy.get(LoginObjects.invalid_email_error_message).should('contain.text', message);
+    }
+
 
 }
 

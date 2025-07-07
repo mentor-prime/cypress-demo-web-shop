@@ -24,5 +24,6 @@
   "emailField": "input#Email",
   "saveButton": "input.button-1.save-customer-info-button",
   "genderMale": "input#gender-male",
-  "genderFemale": "input#gender-female"
+  "genderFemale": "input#gender-female",
+  "save_button":".buttons > .button-1"
 }
