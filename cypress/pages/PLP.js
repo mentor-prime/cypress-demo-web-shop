@@ -99,6 +99,9 @@ class PLP {
     cy.get(PLPObjects.viewmode).select('Grid');
     cy.get(PLPObjects.viewmode).select('List');
   }
+  static starRatingVisible(){
+    cy.get(PLPObjects.star_rating).should('be.visible');
+  }
 }
 
 export default PLP;

@@ -133,4 +133,8 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.viewMode();
     });
+    it('TC_PLP_025: Product Ratings', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.starRatingVisible();
+    });
 });

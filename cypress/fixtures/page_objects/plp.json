@@ -20,5 +20,6 @@
     "page_size" : "#products-pagesize",
     "nextPage_button" : ".next-page > a",
     "perviousPage_button" : ".previous-page > a",
-    "viewmode" : "#products-viewmode"
+    "viewmode" : "#products-viewmode",
+    "star_rating" : ".product-rating-box"
 }
