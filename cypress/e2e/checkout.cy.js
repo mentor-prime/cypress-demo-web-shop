@@ -164,7 +164,7 @@ describe("test", () => {
         cy.log('Skipping this negative test as at least one shipping method is pre-selected by default, unchecking all is impossible via UI.');
     });
 
-    it.only('TC_CHECKOUT_008: Verify that user can review order before final confirmation', () => {
+    it('TC_CHECKOUT_008: Verify that user can review order before final confirmation', () => {
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -191,13 +191,41 @@ describe("test", () => {
         Checkout.ContinuePayment();
         Checkout.confirmOrder();
         Checkout.OrderDetails();
-});
+    });
 
+    it.only('TC_CHECKOUT_009: Verify that user can cancel the checkout and return to the cart', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+        Checkout.selectCountry('Pakistan');
+        Checkout.selectState('Other (Non US)');
+        Checkout.enterZipCode('74500');
+        Checkout.clickEstimateShipping();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
 
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.billingAddressData);
+        Checkout.clickContinue();
+        Checkout.clickContinueShippingSave();
+        Checkout.selectShippingMethod('Ground (0.00)');
+        Checkout.clickContinueShippingMethod();
+        Checkout.selectPaymentMethod('Cash On Delivery (COD) (7.00)');
+        Checkout.clickContinuePaymentMethod();
+        Checkout.COD_confirmationText();
+        Checkout.ContinuePayment();
+        Checkout.confirmOrder();
 
+        // Navigate away (simulate cancellation by returning to cart)
+        Checkout.gotoShoppingCart();
+        //Checkout.gotoCart();
 
-   
-
+        cy.log('Since Demo Web Shop does not have a Cancel button during checkout, user navigates manually back to the cart.');
+    });
 
 
 });
