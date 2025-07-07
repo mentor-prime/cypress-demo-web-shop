@@ -28,7 +28,9 @@
   "product_title":".product-title > a",
   "third_album_wishlist_button": "#add-to-wishlist-button-53",
   "qtyInput":"input.qty-input",
-  "wishlistProductRow": ".wishlist-content tbody tr"
+  "wishlistProductRow": ".wishlist-content tbody tr",
+  "BlackandWhiteDiamondHeartwishlistBtn": "#add-to-wishlist-button-14",
+  "QtyonWishlist": ".qty-input"
   
 
 }

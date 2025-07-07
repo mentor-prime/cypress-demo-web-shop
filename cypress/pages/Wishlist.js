@@ -168,6 +168,10 @@ class Wishlist {
           cy.log('Quantity after duplicate addition:', qty);
       });
     }
+    static addBlackAndWhiteDiamondHeartToWishlistBtn(){
+        cy.get(WishlistObjects.BlackandWhiteDiamondHeartwishlistBtn).click();
+    }
+
 
 
 

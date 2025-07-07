@@ -150,7 +150,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
     });
 
     it('TC_WISHLIST_014: Verify Wishlist is persistent', () => {
-       loginPage.accessApplication();
+        loginPage.accessApplication();
         searchPage.typeInSearchTextBox("3rd album");
         searchPage.clickSearchButton();
         wishlist.clickOnProductTitle();
@@ -159,6 +159,16 @@ describe("Demo Web Shop Wishlist Tests", () => {
         cy.reload();
         wishlist.verifyWishlistCount('(1)');
     });
+
+    it.only('TC_WISHLIST_015: Add item(s) to Wishlist', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("Black & White Diamond Heart");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.addBlackAndWhiteDiamondHeartToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.verifySingleProductAndQuantity(1);
+  });
 
 
 });
