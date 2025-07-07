@@ -179,7 +179,14 @@ class Wishlist {
     }
     static updateQuantityWithEnterKey(index, quantity) {
         cy.get(WishlistObjects.QtyonWishlist).eq(index).clear().type(`${quantity}{enter}`);
-  }
+    }
+    static selectProductsToAddToCart() {
+        cy.get(WishlistObjects.addToCartCheckbox).check();
+    }
+    static clickAddToCartButton() {
+        cy.get(WishlistObjects.addToCartButton).click();
+    }
+    
     
 
 

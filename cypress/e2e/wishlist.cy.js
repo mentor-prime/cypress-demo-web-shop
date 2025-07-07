@@ -191,6 +191,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.clickUpdateWishlistButton();
         wishlist.verifySingleProductAndQuantity(1);
     });
+
     it('TC_WISHLIST_018: Update Wishlist Count and Quantity using Enter Key', () => {
         loginPage.accessApplication();
         searchPage.typeInSearchTextBox("3rd album");
@@ -202,7 +203,20 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.verifySingleProductAndQuantity(15);
     });
 
-
-
+    it('TC_WISHLIST_019: Add multiple items to Cart from Wishlist', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("3rd album");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.add3rdAlbumToWishlistBtn();
+        searchPage.typeInSearchTextBox("Black & White Diamond Heart");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.addBlackAndWhiteDiamondHeartToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.selectProductsToAddToCart();
+        wishlist.clickAddToCartButton();
+        wishlist.verifyWishlistCount('(0)');
+    });
 
 });

@@ -31,7 +31,8 @@
   "wishlistProductRow": ".wishlist-content tbody tr",
   "BlackandWhiteDiamondHeartwishlistBtn": "#add-to-wishlist-button-14",
   "QtyonWishlist": ".qty-input",
-  "emptyWishlistMessage" : ".wishlist-content"
-  
+  "emptyWishlistMessage" : ".wishlist-content",
+  "addToCartCheckbox": "input[type='checkbox'][name='addtocart']",
+  "addToCartButton": "input[type='submit'][value='Add to cart']"
 
 }
