@@ -18,7 +18,7 @@ class PLP {
   static DashboardVisit() {
     cy.visit('/');
   }
-
+  
   static clickOnCategory(categoryName) {
     cy.get(PLPObjects.categoryMenu).contains(categoryName).click();
   }
@@ -73,34 +73,37 @@ class PLP {
       });
     });
   }
-
-  static sortBy_lowprice(){
+  static sortBy_lowprice() {
     cy.get(PLPObjects.sort_by).select('Price: Low to High');
   }
-  static sortBy_AtoZ(){
+  static sortBy_AtoZ() {
     cy.get(PLPObjects.sort_by).select('Name: A to Z');
   }
-
-  static sortBy_ZtoA(){
+  static sortBy_ZtoA() {
     cy.get(PLPObjects.sort_by).select('Name: Z to A');
   }
-
-  static pagSize_Functionality(){
+  static pagSize_Functionality() {
     cy.get(PLPObjects.page_size).select('4');
   }
-
-  static forwardPagination(){
+  static forwardPagination() {
     cy.get(PLPObjects.nextPage_button).click();
   }
-  static backwardPagination(){
+  static backwardPagination() {
     cy.get(PLPObjects.perviousPage_button).click();
   }
-  static viewMode(){
+  static viewMode() {
     cy.get(PLPObjects.viewmode).select('Grid');
     cy.get(PLPObjects.viewmode).select('List');
   }
-  static starRatingVisible(){
+  static starRatingVisible() {
     cy.get(PLPObjects.star_rating).should('be.visible');
+  }
+  static ATCButton() {
+    cy.get(PLPObjects.item_box).each(($el) => {
+      if ($el.find(PLPObjects.stock).text().includes('Out of stock')) {
+        cy.wrap($el).find(PLPObjects.ATC_Button).should('be.disabled');
+      }
+    });
   }
 }
 

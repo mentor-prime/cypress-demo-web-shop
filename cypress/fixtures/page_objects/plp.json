@@ -21,5 +21,8 @@
     "nextPage_button" : ".next-page > a",
     "perviousPage_button" : ".previous-page > a",
     "viewmode" : "#products-viewmode",
-    "star_rating" : ".product-rating-box"
+    "star_rating" : ".product-rating-box",
+    "item_box" : ".item-box",
+    "stock" : ".stock",
+    "ATC_Button" : ".product-box-add-to-cart-button"
 }
