@@ -26,5 +26,19 @@
   "genderFemale": "input#gender-female",
   "save_button": ".buttons > .button-1",
   "first_name_error":":nth-child(2) > .field-validation-error > span",
-  "last_name_error":":nth-child(3) > .field-validation-error > span"
+  "last_name_error":":nth-child(3) > .field-validation-error > span",
+  "addresses":":nth-child(2) > .inactive",
+  "add_new_address_button":".add-button > .button-1",
+  "address_first_name":"#Address_FirstName",
+  "address_last_name":"#Address_LastName",
+  "address_email":"#Address_Email",
+  "address_country_dropdown":"#Address_CountryId",
+  "address_state":"#Address_StateProvinceId",
+  "adress_city":"#Address_City",
+  "address_1":"#Address_Address1",
+  "address_zipcode":"#Address_ZipPostalCode",
+  "address_phone":"#Address_PhoneNumber",
+  "edit_button":".edit-address-button",
+  "delete_button":".delete-address-button",
+  "address_list":".address-list > :nth-child(2)"
 }

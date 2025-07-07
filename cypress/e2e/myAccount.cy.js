@@ -182,4 +182,23 @@ describe("test", () => {
         myAccount.verifyPageTitle("My account - Customer info");
 
     });
+
+    it('TC_MyAccount_015- Verify UI Elements on the Address Page',()=>{
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickAddNewButton();
+        myAccount.enterFirstName("maan");
+        myAccount.enterLastName('6t');
+        myAccount.enterAddressEmail("user@t.com");
+        myAccount.selectCountryDropDown("United States");
+        myAccount.selectStateDropDown('Colorado');
+        myAccount.enterAddressCity("statenisland");
+        myAccount.enterAddress1('sample address');
+        myAccount.enterAddressZipCode('321828');
+        myAccount.enterAddressPhone('9713285362');
+        myAccount.clickSaveButton();
+        myAccount.verifyAddressObjectsVisible();
+    });
 });
