@@ -177,6 +177,10 @@ class Wishlist {
     static removeProductByIndex(index) {
         cy.get(WishlistObjects.remove_checkbox).eq(index).check();
     }
+    static updateQuantityWithEnterKey(index, quantity) {
+        cy.get(WishlistObjects.QtyonWishlist).eq(index).clear().type(`${quantity}{enter}`);
+  }
+    
 
 
 

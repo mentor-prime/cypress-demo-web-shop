@@ -191,6 +191,16 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.clickUpdateWishlistButton();
         wishlist.verifySingleProductAndQuantity(1);
     });
+    it('TC_WISHLIST_018: Update Wishlist Count and Quantity using Enter Key', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("3rd album");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.add3rdAlbumToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.updateQuantityWithEnterKey(0,15);
+        wishlist.verifySingleProductAndQuantity(15);
+    });
 
 
 
