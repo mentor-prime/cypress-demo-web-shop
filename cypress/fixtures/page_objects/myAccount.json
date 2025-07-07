@@ -24,7 +24,7 @@
   "emailField": "input#Email",
   "genderMale": "input#gender-male",
   "genderFemale": "input#gender-female",
-  "save_button": ".buttons > .button-1",
+  "save_button": "input[value='Save']",
   "first_name_error":":nth-child(2) > .field-validation-error > span",
   "last_name_error":":nth-child(3) > .field-validation-error > span",
   "addresses":":nth-child(2) > .inactive",
@@ -42,5 +42,6 @@
   "delete_button":".delete-address-button",
   "address_list":".address-list > :nth-child(2)",
   "shipping_address_continue_button":"#shipping-buttons-container > .button-1",
-  "shipping_method_continue_button":"#shipping-method-buttons-container > .button-1"
+  "shipping_method_continue_button":"#shipping-method-buttons-container > .button-1",
+  "address_titles":".address-list > :nth-child(1) > .title > strong"
 }

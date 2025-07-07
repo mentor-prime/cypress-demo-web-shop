@@ -230,7 +230,7 @@ class MyAccount {
     }
 
     static clickEditbutton() {
-        cy.get(MyAccountObjects.edit_button).click();
+        cy.get(MyAccountObjects.edit_button).first().click();
     }
 
     static verifyAddressObjectsVisible() {
@@ -245,6 +245,10 @@ class MyAccount {
 
     static clickShippingMethodContinueButton() {
         cy.get(MyAccountObjects.shipping_method_continue_button).click();
+    }
+
+    static verifyAddressTitle(text){
+        cy.get(MyAccountObjects.address_titles).should('contain.text', text);
     }
 
 }

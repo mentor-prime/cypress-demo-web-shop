@@ -214,4 +214,23 @@ describe("test", () => {
         myAccount.clickSaveButton();
         myAccount.verifyAddressObjectsVisible();
     });
+
+    it('TC_MyAccount_017 - Verify Editing an Existing Address',()=>{
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickEditbutton();
+        myAccount.enterFirstName("nice");
+        myAccount.enterLastName('24');
+        myAccount.enterAddressEmail("user222@t.com");
+        myAccount.selectCountryDropDown("United States");
+        myAccount.selectStateDropDown('Alabama');
+        myAccount.enterAddressCity("statenisland");
+        myAccount.enterAddress1('sample address35324');
+        myAccount.enterAddressZipCode('300001');
+        myAccount.enterAddressPhone('9713212527');
+        myAccount.clickSaveButton();
+        myAccount.verifyAddressTitle('nice');
+    });
 });
