@@ -225,7 +225,8 @@ class MyAccount {
     }
 
     static clickDeletebutton() {
-        cy.get(MyAccountObjects.delete_button).click();
+        cy.get(MyAccountObjects.delete_button).first().click();
+        cy.on('window:confirm', () => true);
     }
 
     static clickEditbutton() {
@@ -236,6 +237,14 @@ class MyAccount {
         cy.get(MyAccountObjects.delete_button).should('be.visible');
         cy.get(MyAccountObjects.edit_button).should('be.visible');
         cy.get(MyAccountObjects.address_list).should('be.visible');
+    }
+
+    static clickShippingAddressContinueButton() {
+        cy.get(MyAccountObjects.shipping_address_continue_button).click();
+    }
+
+    static clickShippingMethodContinueButton() {
+        cy.get(MyAccountObjects.shipping_method_continue_button).click();
     }
 
 }

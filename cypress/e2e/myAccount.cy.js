@@ -47,6 +47,8 @@ describe("test", () => {
         myAccount.clickTermOfServiceCheckbox();
         myAccount.clickCheckoutButton();
         myAccount.clickBillingAdressContinueButton();
+        myAccount.clickShippingAddressContinueButton();
+        myAccount.clickShippingMethodContinueButton();
         myAccount.clickPaymentMethodContinueButton();
         myAccount.clickPaymentInfoContinueButton();
         myAccount.clickConfirmButton();
@@ -66,6 +68,8 @@ describe("test", () => {
         myAccount.clickTermOfServiceCheckbox();
         myAccount.clickCheckoutButton();
         myAccount.clickBillingAdressContinueButton();
+        myAccount.clickShippingAddressContinueButton();
+        myAccount.clickShippingMethodContinueButton();
         myAccount.clickPaymentMethodContinueButton();
         myAccount.clickPaymentInfoContinueButton();
         myAccount.clickConfirmButton();
@@ -183,7 +187,16 @@ describe("test", () => {
 
     });
 
-    it('TC_MyAccount_015- Verify UI Elements on the Address Page',()=>{
+    it('TC_MyAccount_015- Verify UI Elements on the Address Page', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickDeletebutton();
+        myAccount.verifyAddressObjectsVisible();
+    });
+
+    it('TC_MyAccount_016 - Verify Adding a New Address', () => {
         myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();

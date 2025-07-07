@@ -40,5 +40,7 @@
   "address_phone":"#Address_PhoneNumber",
   "edit_button":".edit-address-button",
   "delete_button":".delete-address-button",
-  "address_list":".address-list > :nth-child(2)"
+  "address_list":".address-list > :nth-child(2)",
+  "shipping_address_continue_button":"#shipping-buttons-container > .button-1",
+  "shipping_method_continue_button":"#shipping-method-buttons-container > .button-1"
 }
