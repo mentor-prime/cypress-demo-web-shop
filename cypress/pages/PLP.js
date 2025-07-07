@@ -85,6 +85,9 @@ class PLP {
     cy.get(PLPObjects.sort_by).select('Name: Z to A');
   }
 
+  static pagSize_Functionality(){
+    cy.get(PLPObjects.page_size).select('4');
+  }
 }
 
 export default PLP;

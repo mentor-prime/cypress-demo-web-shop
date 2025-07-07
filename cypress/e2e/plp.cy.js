@@ -106,4 +106,8 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.sortBy_ZtoA();
     });
+    it('TC_PLP_020: Product are displayed within the display per page', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.pagSize_Functionality();
+    });
 });
