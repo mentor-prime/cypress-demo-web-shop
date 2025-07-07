@@ -25,7 +25,7 @@
   "genderMale": "input#gender-male",
   "genderFemale": "input#gender-female",
   "save_button": "input[value='Save']",
-  "first_name_error": ".field-validation-error[data-valmsg-for='Address.FirstName']",
+  "first_name_error": ":nth-child(2) > .field-validation-error > span",
   "last_name_error": ":nth-child(3) > .field-validation-error > span",
   "addresses": ":nth-child(2) > .inactive",
   "add_new_address_button": ".add-button > .button-1",
@@ -40,7 +40,7 @@
   "address_phone": "#Address_PhoneNumber",
   "edit_button": ".edit-address-button",
   "delete_button": ".delete-address-button",
-  "address_list": ".address-list > :nth-child(2)",
+  "address_list": ".section.address-item",
   "shipping_address_continue_button": "#shipping-buttons-container > .button-1",
   "shipping_method_continue_button": "#shipping-method-buttons-container > .button-1",
   "address_titles": ".address-list > :nth-child(1) > .title > strong"
