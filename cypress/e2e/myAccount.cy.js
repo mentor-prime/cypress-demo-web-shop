@@ -143,7 +143,7 @@ describe("test", () => {
         myAccount.VerifyEmailErrorMessage("Wrong email");
     });
 
-    it('TC_MyAccount_012  - Verify Required Fields Validation',()=>{
+    it('TC_MyAccount_012  - Verify Required Fields Validation', () => {
         myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();
@@ -156,7 +156,7 @@ describe("test", () => {
         myAccount.VerifyLastNameErrorMessage("Last name is required.");
     });
 
-    it('TC_MyAccount_013 - Verify Page Redirection After Saving Changes',()=>{
+    it('TC_MyAccount_013 - Verify Page Redirection After Saving Changes', () => {
         myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();
@@ -167,4 +167,19 @@ describe("test", () => {
         myAccount.verifyPageTitle("My account - Customer info");
     });
 
+    it('TC_MyAccount_014 - Verify Cross-Browser Compatibility', () => {
+        // this is added in package.json file so to run this run the command with the specified spec file location   
+        //  "scripts": {
+        // "test:cross": "npx cypress run --browser chrome --spec 'cypress/e2e/myAccount.cy.js' 
+        // && npx cypress run --browser edge --spec 'cypress/e2e/myAccount.cy.js' 
+        // && npx cypress run --browser firefox --spec 'cypress/e2e/myAccount.cy.js'"
+        //   }
+        //  TO RUN THESE  =>  npm run test:cross
+
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.verifyPageTitle("My account - Customer info");
+
+    });
 });
