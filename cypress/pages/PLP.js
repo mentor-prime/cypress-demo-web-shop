@@ -77,6 +77,9 @@ class PLP {
   static sortBy_lowprice(){
     cy.get(PLPObjects.sort_by).select('Price: Low to High');
   }
+  static sortBy_AtoZ(){
+    cy.get(PLPObjects.sort_by).select('Name: A to Z');
+  }
 
 }
 

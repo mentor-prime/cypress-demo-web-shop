@@ -98,5 +98,8 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.sortBy_lowprice();
     });
-
+    it('TC_PLP_018: Product sorted from A to Z  on PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.sortBy_AtoZ();
+    });
 });
