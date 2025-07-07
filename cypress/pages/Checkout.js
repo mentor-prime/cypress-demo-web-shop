@@ -177,6 +177,54 @@ class Checkout{
         cy.get(CheckoutObjects.zipError).should('contain.text', 'Zip / postal code is required');
         cy.get(CheckoutObjects.phoneNoError).should('contain.text', 'Phone is required');
     }
+    static COD_confirmationText() {
+        cy.get(CheckoutObjects.paymentConfirmationText_COD).should('have.text', 'You will pay by COD');
+    }
+    static ContinuePayment() {
+        cy.get(CheckoutObjects.continuePaymentInfo).click();
+    }
+    static OrderDetails() {
+
+    cy.log('\n ORDER SUMMARY DETAILS:');
+
+    cy.get('tr.cart-item-row').should('exist').each(($row, index) => {
+
+        cy.wrap($row).find('td.product a.product-name').invoke('text').then(productName => {
+            cy.wrap($row).find('td.unit-price span.product-unit-price').invoke('text').then(price => {
+                cy.wrap($row).find('td.qty span').eq(1).invoke('text').then(qty => {
+                    cy.wrap($row).find('td.subtotal span.product-subtotal').invoke('text').then(total => {
+
+                        cy.log(`→ Product ${index + 1}: ${productName.trim()}`);
+                        cy.log(`   Price: ${price.trim()}`);
+                        cy.log(`   Quantity: ${qty.trim()}`);
+                        cy.log(`   Total: ${total.trim()}\n`);
+                    });
+                });
+            });
+        });
+
+    });
+
+    cy.get(CheckoutObjects.subTotal).invoke('text').then(subTotal => {
+        cy.log(`Sub-Total: ${subTotal.trim()}`);
+    });
+
+    cy.get(CheckoutObjects.shipping).invoke('text').then(shipping => {
+        cy.log(`Shipping: ${shipping.trim()}`);
+    });
+
+    cy.get(CheckoutObjects.paymentFee).invoke('text').then(paymentFee => {
+        cy.log(`Payment Fee: ${paymentFee.trim()}`);
+    });
+
+    cy.get(CheckoutObjects.Total).invoke('text').then(totalAmount => {
+        cy.log(`Grand Total: ${totalAmount.trim()}`);
+    });
+}
+
+
+    
+
  
 
 

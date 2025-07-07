@@ -51,8 +51,8 @@
   "creditCard" : "input#paymentmethod_2",
   "purchaseOrderBtn" : "input#paymentmethod_3",
   "continuePayment" : "input[class='button-1 payment-method-next-step-button']",
-  "paymentConfirmationText_COD" : "//p[normalize-space()='You will pay by COD']",
-  "continuePaymentInfo" : "input[class='button-1 payment-info-next-step-button']",
+  "paymentConfirmationText_COD" : "td > p",
+  "continuePaymentInfo" : "#payment-info-buttons-container > .button-1",
 
   "cardType" : "#CreditCardType",
   "cardHolderName" : "#CardholderName",
