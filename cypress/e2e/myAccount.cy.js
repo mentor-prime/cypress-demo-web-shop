@@ -156,4 +156,15 @@ describe("test", () => {
         myAccount.VerifyLastNameErrorMessage("Last name is required.");
     });
 
+    it('TC_MyAccount_013 - Verify Page Redirection After Saving Changes',()=>{
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.updateFirstName('maan');
+        myAccount.updateLastName('6t');
+        myAccount.updateEmail('user@t.com');
+        myAccount.clickSaveButton();
+        myAccount.verifyPageTitle("My account - Customer info");
+    });
+
 });
