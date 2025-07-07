@@ -1,5 +1,8 @@
 {
   "devDependencies": {
     "cypress": "^14.5.0"
+  },
+  "scripts": {
+    "test:cross": "npx cypress run --browser chrome --spec 'cypress/e2e/myAccount.cy.js' && npx cypress run --browser edge --spec 'cypress/e2e/myAccount.cy.js' && npx cypress run --browser firefox --spec 'cypress/e2e/myAccount.cy.js'"
   }
 }

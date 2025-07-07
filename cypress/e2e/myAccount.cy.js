@@ -47,6 +47,8 @@ describe("test", () => {
         myAccount.clickTermOfServiceCheckbox();
         myAccount.clickCheckoutButton();
         myAccount.clickBillingAdressContinueButton();
+        myAccount.clickShippingAddressContinueButton();
+        myAccount.clickShippingMethodContinueButton();
         myAccount.clickPaymentMethodContinueButton();
         myAccount.clickPaymentInfoContinueButton();
         myAccount.clickConfirmButton();
@@ -60,12 +62,14 @@ describe("test", () => {
         myAccount.getOrderTotal();
     });
 
-    it('TC_MyAccount_005 - "PDF Invoice" button Test Case',()=>{
+    it('TC_MyAccount_005 - "PDF Invoice" button Test Case', () => {
         loginPage.clickOnLoginButton();
         myAccount.addFakeOrder();
         myAccount.clickTermOfServiceCheckbox();
         myAccount.clickCheckoutButton();
         myAccount.clickBillingAdressContinueButton();
+        myAccount.clickShippingAddressContinueButton();
+        myAccount.clickShippingMethodContinueButton();
         myAccount.clickPaymentMethodContinueButton();
         myAccount.clickPaymentInfoContinueButton();
         myAccount.clickConfirmButton();
@@ -76,7 +80,7 @@ describe("test", () => {
         myAccount.clickPdfInvoiceButton();
     });
 
-    it("TC_MyAccount_006 - Print button Test Case",()=>{
+    it("TC_MyAccount_006 - Print button Test Case", () => {
         loginPage.clickOnLoginButton();
         myAccount.addFakeOrder();
         myAccount.clickTermOfServiceCheckbox();
@@ -133,5 +137,81 @@ describe("test", () => {
         myAccount.verifyUpdatedDetails('Hassan', 'Ali', 'hassan.mehmood@gmail.com');
     });
 
+    it('TC_MyAccount_011 - "Verify Email Field Validation', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.verifyPageTitle("My account - Customer info");
+        myAccount.updateEmail('test@com');
+        myAccount.clickSaveButton();
+        myAccount.VerifyEmailErrorMessage("Wrong email");
+    });
 
+    it('TC_MyAccount_012  - Verify Required Fields Validation', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.updateFirstName(' ');
+        myAccount.updateLastName(' ');
+        myAccount.updateEmail(' ');
+        myAccount.clickSaveButton();
+        myAccount.VerifyEmailErrorMessage("Email is required.");
+        myAccount.VerifyFirstNameErrorMessage("First name is required.");
+        myAccount.VerifyLastNameErrorMessage("Last name is required.");
+    });
+
+    it('TC_MyAccount_013 - Verify Page Redirection After Saving Changes', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.updateFirstName('maan');
+        myAccount.updateLastName('6t');
+        myAccount.updateEmail('user@t.com');
+        myAccount.clickSaveButton();
+        myAccount.verifyPageTitle("My account - Customer info");
+    });
+
+    it('TC_MyAccount_014 - Verify Cross-Browser Compatibility', () => {
+        // this is added in package.json file so to run this run the command with the specified spec file location   
+        //  "scripts": {
+        // "test:cross": "npx cypress run --browser chrome --spec 'cypress/e2e/myAccount.cy.js' 
+        // && npx cypress run --browser edge --spec 'cypress/e2e/myAccount.cy.js' 
+        // && npx cypress run --browser firefox --spec 'cypress/e2e/myAccount.cy.js'"
+        //   }
+        //  TO RUN THESE  =>  npm run test:cross
+
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.verifyPageTitle("My account - Customer info");
+
+    });
+
+    it('TC_MyAccount_015- Verify UI Elements on the Address Page', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickDeletebutton();
+        myAccount.verifyAddressObjectsVisible();
+    });
+
+    it('TC_MyAccount_016 - Verify Adding a New Address', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickAddNewButton();
+        myAccount.enterFirstName("maan");
+        myAccount.enterLastName('6t');
+        myAccount.enterAddressEmail("user@t.com");
+        myAccount.selectCountryDropDown("United States");
+        myAccount.selectStateDropDown('Colorado');
+        myAccount.enterAddressCity("statenisland");
+        myAccount.enterAddress1('sample address');
+        myAccount.enterAddressZipCode('321828');
+        myAccount.enterAddressPhone('9713285362');
+        myAccount.clickSaveButton();
+        myAccount.verifyAddressObjectsVisible();
+    });
 });

@@ -144,7 +144,7 @@ class MyAccount {
         cy.get(MyAccountObjects.firstNameField).should('be.visible');
         cy.get(MyAccountObjects.lastNameField).should('be.visible');
         cy.get(MyAccountObjects.emailField).should('be.visible');
-        cy.get(MyAccountObjects.saveButton).should('be.visible');
+        cy.get(MyAccountObjects.save_button).should('be.visible');
     }
 
     static updateFirstName(firstName) {
@@ -164,6 +164,88 @@ class MyAccount {
         cy.get(MyAccountObjects.emailField).should('have.value', email);
     }
 
+    static clickSaveButton() {
+        cy.get(MyAccountObjects.save_button).click();
+    }
+
+    static VerifyEmailErrorMessage(message) {
+        cy.get(LoginObjects.invalid_email_error_message).should('contain.text', message);
+    }
+
+    static VerifyFirstNameErrorMessage(message) {
+        cy.get(MyAccountObjects.first_name_error).should('contain.text', message);
+    }
+
+    static VerifyLastNameErrorMessage(message) {
+        cy.get(MyAccountObjects.last_name_error).should('contain.text', message);
+    }
+
+    static clickAddresses() {
+        cy.get(MyAccountObjects.addresses).click();
+    }
+
+    static clickAddNewButton() {
+        cy.get(MyAccountObjects.add_new_address_button).click();
+    }
+
+    static enterFirstName(firstName) {
+        cy.get(MyAccountObjects.address_first_name).clear().type(firstName);
+    }
+
+    static enterLastName(lastName) {
+        cy.get(MyAccountObjects.address_last_name).clear().type(lastName);
+    }
+
+    static enterAddressEmail(email) {
+        cy.get(MyAccountObjects.address_email).clear().type(email);
+    }
+
+    static selectCountryDropDown(country) {
+        cy.get(MyAccountObjects.address_country_dropdown).select(country);
+    }
+
+    static selectStateDropDown(state) {
+        cy.get(MyAccountObjects.address_state).select(state);
+    }
+
+    static enterAddressCity(city) {
+        cy.get(MyAccountObjects.adress_city).clear().type(city);
+    }
+
+    static enterAddress1(add) {
+        cy.get(MyAccountObjects.address_1).clear().type(add);
+    }
+
+    static enterAddressZipCode(code) {
+        cy.get(MyAccountObjects.address_zipcode).clear().type(code);
+    }
+
+    static enterAddressPhone(phn) {
+        cy.get(MyAccountObjects.address_phone).clear().type(phn);
+    }
+
+    static clickDeletebutton() {
+        cy.get(MyAccountObjects.delete_button).first().click();
+        cy.on('window:confirm', () => true);
+    }
+
+    static clickEditbutton() {
+        cy.get(MyAccountObjects.edit_button).click();
+    }
+
+    static verifyAddressObjectsVisible() {
+        cy.get(MyAccountObjects.delete_button).should('be.visible');
+        cy.get(MyAccountObjects.edit_button).should('be.visible');
+        cy.get(MyAccountObjects.address_list).should('be.visible');
+    }
+
+    static clickShippingAddressContinueButton() {
+        cy.get(MyAccountObjects.shipping_address_continue_button).click();
+    }
+
+    static clickShippingMethodContinueButton() {
+        cy.get(MyAccountObjects.shipping_method_continue_button).click();
+    }
 
 }
 
