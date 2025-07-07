@@ -144,7 +144,7 @@ class MyAccount {
         cy.get(MyAccountObjects.firstNameField).should('be.visible');
         cy.get(MyAccountObjects.lastNameField).should('be.visible');
         cy.get(MyAccountObjects.emailField).should('be.visible');
-        cy.get(MyAccountObjects.saveButton).should('be.visible');
+        cy.get(MyAccountObjects.save_button).should('be.visible');
     }
 
     static updateFirstName(firstName) {
@@ -164,12 +164,20 @@ class MyAccount {
         cy.get(MyAccountObjects.emailField).should('have.value', email);
     }
 
-    static clickSaveButton(){
+    static clickSaveButton() {
         cy.get(MyAccountObjects.save_button).click();
     }
 
-    static VerifyEmailErrorMessage(message){
+    static VerifyEmailErrorMessage(message) {
         cy.get(LoginObjects.invalid_email_error_message).should('contain.text', message);
+    }
+
+    static VerifyFirstNameErrorMessage(message) {
+        cy.get(MyAccountObjects.first_name_error).should('contain.text', message);
+    }
+
+    static VerifyLastNameErrorMessage(message) {
+        cy.get(MyAccountObjects.last_name_error).should('contain.text', message);
     }
 
 

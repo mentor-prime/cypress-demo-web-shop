@@ -133,7 +133,7 @@ describe("test", () => {
         myAccount.verifyUpdatedDetails('Hassan', 'Ali', 'hassan.mehmood@gmail.com');
     });
 
-    it('TC_MyAccount_011 - "My Account - Customer Info" Module', () => {
+    it('TC_MyAccount_011 - "Verify Email Field Validation', () => {
         myAccount.enterLoginDetails("user@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();
@@ -141,6 +141,19 @@ describe("test", () => {
         myAccount.updateEmail('test@com');
         myAccount.clickSaveButton();
         myAccount.VerifyEmailErrorMessage("Wrong email");
+    });
+
+    it('TC_MyAccount_012  - Verify Required Fields Validation',()=>{
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.updateFirstName(' ');
+        myAccount.updateLastName(' ');
+        myAccount.updateEmail(' ');
+        myAccount.clickSaveButton();
+        myAccount.VerifyEmailErrorMessage("Email is required.");
+        myAccount.VerifyFirstNameErrorMessage("First name is required.");
+        myAccount.VerifyLastNameErrorMessage("Last name is required.");
     });
 
 });

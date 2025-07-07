@@ -16,14 +16,15 @@
   "order_date": ".order-details > :nth-child(1)",
   "order_status": ".order-details > :nth-child(2)",
   "order_total": ".order-total > strong",
-  "pdf_button":".pdf-order-button",
-  "print_button":".print-order-button",
+  "pdf_button": ".pdf-order-button",
+  "print_button": ".print-order-button",
   "reorderBtn": "input.button-1.re-order-button",
   "firstNameField": "input#FirstName",
   "lastNameField": "input#LastName",
   "emailField": "input#Email",
-  "saveButton": "input.button-1.save-customer-info-button",
   "genderMale": "input#gender-male",
   "genderFemale": "input#gender-female",
-  "save_button":".buttons > .button-1"
+  "save_button": ".buttons > .button-1",
+  "first_name_error":":nth-child(2) > .field-validation-error > span",
+  "last_name_error":":nth-child(3) > .field-validation-error > span"
 }
