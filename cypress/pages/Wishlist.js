@@ -141,6 +141,21 @@ class Wishlist {
             cy.log("Wishlist Message:  " + msg.text().trim());
         });
     }
+    
+    static clickOnProductTitle(){
+        cy.get(WishlistObjects.product_title).first().click();
+    }
+    static add3rdAlbumToWishlistBtn(){
+        cy.get(WishlistObjects.third_album_wishlist_button).click();
+    }
+    static updateProductQuantity(quantity) {
+        cy.get(WishlistObjects.qtyInput).clear(); // Clear existing quantity
+        cy.get(WishlistObjects.qtyInput).type(quantity.toString());
+        cy.get(WishlistObjects.third_album_wishlist_button).click();
+    }
+    static verifyWishlistCount(count) {
+        cy.get(WishlistObjects.wishlistQuantity).should('have.text', count.toString());
+    }
 
 
 }
