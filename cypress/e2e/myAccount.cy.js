@@ -233,4 +233,13 @@ describe("test", () => {
         myAccount.clickSaveButton();
         myAccount.verifyAddressTitle('nice');
     });
+
+    it('TC_MyAccount_018 - Verify Deleting an Address',()=>{
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickDeletebutton();
+        cy.log("The Page is Loaded Succesfully and the Address is Deleted ! ");
+    });
 });
