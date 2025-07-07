@@ -151,6 +151,17 @@ class Checkout{
     static emptyCart() {
         cy.get(CheckoutObjects.assertCart).should('contain.text', 'Your Shopping Cart is empty!');
     }
+    static updateProductQuantity(quantity) {
+        cy.get(CheckoutObjects.qtyInput).clear().type(quantity);
+        cy.get(CheckoutObjects.updateCartButton).click();
+    }
+    static verifyTotalPriceChanged(previousPrice) {
+        cy.get(CheckoutObjects.totalPrice).invoke('text').then(newPrice => {
+            expect(newPrice.trim()).not.eq(previousPrice.trim());
+            cy.log(`Updated Price: ${newPrice.trim()}`);
+        });
+    }
+
 }
 
 export default Checkout;
