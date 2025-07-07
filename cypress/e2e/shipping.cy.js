@@ -23,7 +23,7 @@ describe("test", () => {
         loginPage.clickOnLoginButton();
     });
 
-     it.only('TC_SHIPPING_001: Verify that basic shipping option works correctly', () => {
+     it('TC_SHIPPING_001: Verify that basic shipping option works correctly', () => {
         checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         checkout.clickOnProductName();
@@ -52,4 +52,36 @@ describe("test", () => {
         checkout.verifyOrderConfirmation();
         checkout.clickContinueLastBtn();
   });
+
+    it.only('TC_SHIPPING_002: Verify availability of express shipping options', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.selectCountry('Pakistan');
+        checkout.selectState('Other (Non US)');
+        checkout.enterZipCode('74500');
+        checkout.clickEstimateShipping();
+        checkout.verifyShippingOptionsVisible();
+        checkout.acceptTermsAndCondition();
+        checkout.proceedToCheckOut();
+        checkout.selectAddNewAddress();
+        checkout.fillBillingAddress(checkoutData.billingAddressData);
+        checkout.clickContinue();
+        checkout.clickContinueShippingSave();
+        checkout.selectShippingMethod('Next Day Air (0.00)');
+        checkout.clickContinueShippingMethod();
+        checkout.selectPaymentMethod('Credit Card');
+        checkout.clickContinuePaymentMethod();
+        checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        checkout.ContinueViaCard();
+        checkout.confirmOrder();
+        checkout.clickConfirmOrder();
+        checkout.verifyOrderConfirmation();
+        checkout.clickContinueLastBtn();
+  });
+
+
 });
