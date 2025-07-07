@@ -1,3 +1,109 @@
 {
-  "a": true
+  "a": true,
+ "shoppingCartButton" : "a[class='ico-cart'] span[class='cart-label']",
+  "goToCartButton" : "input[value='Go to cart']",
+  "addToCartBtn" : "#add-to-cart-button-43",
+  "assertProductName" : ".product-title > a",
+  "searchBoxText" : "#small-searchterms",
+  "shoppingCartPage" : "h1",
+
+  "countryDropdown" : "#CountryId",
+  "stateDropdown" : "#StateProvinceId",
+  "zipCodeField" : "#ZipPostalCode",
+  "estimateButton" : "input[value='Estimate shipping']",
+  "shippingOptions" : ".shipping-options",
+
+  "termsAndCondition" : "#termsofservice",
+  "checkOut" :  "#checkout",
+
+  "billingAddressDropdown" : "#billing-address-select",
+  "firstNameField" : "#BillingNewAddress_FirstName",
+  "lastNameField" : "#BillingNewAddress_LastName",
+  "emailField" : "#BillingNewAddress_Email",
+  "countryDropdownB" : "#BillingNewAddress_CountryId",
+  "stateDropdownB" : "#BillingNewAddress_StateProvinceId",
+  "cityField" : "#BillingNewAddress_City",
+  "address1Field" : "#BillingNewAddress_Address1",
+  "zipField" : "#BillingNewAddress_ZipPostalCode",
+  "phoneField" : "#BillingNewAddress_PhoneNumber",
+
+  "shippingAddressDropdown" : "#shipping-address-select",
+  "ShippingfirstNameField" : "#ShippingNewAddress_FirstName",
+  "ShippinglastNameField" : "#ShippingNewAddress_LastName",
+  "ShippingemailField" : "#ShippingNewAddress_Email",
+  "ShippingcountryDropdownB" : "#ShippingNewAddress_CountryId",
+  "ShippingstateDropdownB" : "#ShippingNewAddress_StateProvinceId",
+  "ShippingcityField" : "#ShippingNewAddress_City",
+  "Shippingaddress1Field" : "#ShippingNewAddress_Address1",
+  "ShippingzipField" : "#ShippingNewAddress_ZipPostalCode",
+  "ShippingphoneField" : "#ShippingNewAddress_PhoneNumber",
+
+  "continueButton" : "input[onclick='Billing.save()']",
+  "continueShippingsaveBtn" : "input[onclick='Shipping.save()']",
+
+  "groundShippingOption" : "#shippingoption_0",
+  "nextDayShippingOption" : "#shippingoption_1",
+  "secondDayShippingOption" : "#shippingoption_2",
+  "continueShippingMethod" : "input[class='button-1 shipping-method-next-step-button']",
+
+  "COD" : "input#paymentmethod_0",
+  "Check_MoneyOrder" : "input#paymentmethod_1",
+  "creditCard" : "input#paymentmethod_2",
+  "purchaseOrderBtn" : "input#paymentmethod_3",
+  "continuePayment" : "input[class='button-1 payment-method-next-step-button']",
+  "paymentConfirmationText_COD" : "//p[normalize-space()='You will pay by COD']",
+  "continuePaymentInfo" : "input[class='button-1 payment-info-next-step-button']",
+
+  "cardType" : "#CreditCardType",
+  "cardHolderName" : "#CardholderName",
+  "cardNumber" : "#CardNumber",
+  "expireMonth" : "#ExpireMonth",
+  "expireYear" : "#ExpireYear",
+  "cardCode" : "#CardCode",
+  "continuePaymentViaCard" : "input[class='button-1 payment-info-next-step-button']",
+
+  "assertConfirmOrder" : "#opc-confirm_order > .step-title > h2",
+  "confirmBtn" : "input[value='Confirm']",
+  "assertOrderConfirmation" : ".section.order-completed",
+  "lastBtn" : "input[value='Continue']",
+  "assertCart" : ".order-summary-content",
+
+  "qtyInput" : "input.qty-input",
+  "updateCartButton" : "input[name='updatecart']",
+  "totalPrice" : ".product-subtotal",
+
+  "promoCode" : "input[name='discountcouponcode']",
+  "promoBtn" : "input[value='Apply coupon']",
+  "errorMsg" : ".message",
+
+  "firstNameError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.FirstName']",
+  "lastNameError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.LastName']",
+  "emailError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.Email']",
+  "countryError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.CountryId']",
+  "cityError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.City']",
+  "streetError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.Address1']",
+  "zipError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.ZipPostalCode']",
+  "phoneNoError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.PhoneNumber']",
+
+  "confirmOrderDetails" : ".product-name",
+  "assertProduct2" : "//h2[@class='product-title']//a[contains(text(),'14.1-inch Laptop')]",
+  "addToCartBtn2" : "#add-to-cart-button-31",
+  "assertShippingAddress" : "//h2[normalize-space()='Shipping address']",
+  "CheckOrder" : "//a[normalize-space()='Click here for order details.']",
+  "OrderInfo" : "//h1[normalize-space()='Order information']",
+  "BillingEmail" :  "#BillingNewAddress_Email",
+
+  "productRowsDetails" : "tr.cart-item-row",
+  "subTotal" : "tbody tr:nth-child(1) td:nth-child(2) span:nth-child(1) span:nth-child(1)",
+  "shipping" : "body > div:nth-child(4) > div:nth-child(1) > div:nth-child(5) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ol:nth-child(1) > li:nth-child(6) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > form:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > table:nth-child(1) > tbody:nth-child(1) > tr:nth-child(2) > td:nth-child(2)",
+  "paymentFee" : "body > div:nth-child(4) > div:nth-child(1) > div:nth-child(5) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ol:nth-child(1) > li:nth-child(6) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > form:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > table:nth-child(1) > tbody:nth-child(1) > tr:nth-child(3) > td:nth-child(2)",
+  "Total" : "span[class='product-price order-total'] strong",
+
+  "pickUp" : "#PickUpInStore",
+
+  "moneyOrder" : "tbody tr p:nth-child(2)",
+  "continueMoneyOrder" : "input[class='button-1 payment-info-next-step-button']",
+
+  "purchaseOrder" : "#PurchaseOrderNumber",
+  "continueWithPurchaseOrder" : "input[class='button-1 payment-info-next-step-button']"
 }

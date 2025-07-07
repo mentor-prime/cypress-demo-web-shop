@@ -1,6 +1,6 @@
 import loginPage from '../../cypress/pages/LoginPage';
 import addToCart from '../../cypress/pages/AddToCart';
-import checkout from '../../cypress/pages/Checkout';
+import Checkout from '../../cypress/pages/Checkout';
 import dashboardPage from '../../cypress/pages/DashboardPage';
 import myAccount from '../../cypress/pages/MyAccount';
 import passwordRecovery from '../../cypress/pages/PasswordRecovery';
@@ -11,7 +11,115 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import checkoutData from '../../cypress/fixtures/test_data/checkoutData.json';
+import CheckoutObjects from '../fixtures/page_objects/checkout.json';
+
 
 describe("test", () => {
+    beforeEach(() => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+    });
+
+
+     it('Should complete checkout with valid credit card', () => {
+        // Product Search & Add to Cart
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        // Shopping Cart
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+        Checkout.selectCountry('Pakistan');
+        Checkout.selectState('Other (Non US)');
+        Checkout.enterZipCode('74500');
+        Checkout.clickEstimateShipping();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        // Billing Address
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.billingAddressData);
+        Checkout.clickContinue();
+        // Shipping
+        Checkout.clickContinueShippingSave();
+        Checkout.selectShippingMethod('Ground (0.00)');
+        Checkout.clickContinueShippingMethod();
+        // Payment
+        Checkout.selectPaymentMethod('Credit Card');
+        Checkout.clickContinuePaymentMethod();
+        Checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        Checkout.ContinueViaCard();
+        Checkout.confirmOrder();
+        Checkout.clickConfirmOrder();
+        Checkout.verifyOrderConfirmation();
+        Checkout.clickContinueLastBtn();
+    });
+
+    it('TC_CHECKOUT_002: Verify the behavior when trying to checkout with an empty cart', () => {
+        Checkout.gotoShoppingCart();
+        Checkout.emptyCart();
+    });
+
+    it('TC_CHECKOUT_003: Verify that user can update quantity during checkout', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        cy.get(CheckoutObjects.totalPrice).invoke('text').then(previousTotal => {
+            Checkout.updateProductQuantity(12);
+            Checkout.verifyTotalPriceChanged(previousTotal);
+        });
+    });
+
+    it('TC_CHECKOUT_004:Should display error for invalid promo code', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+        Checkout.invalidPromo();
+
+    });
+
+    it.only('TC_CHECKOUT_005: Verify that user can select a payment method', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+        Checkout.selectCountry('Pakistan');
+        Checkout.selectState('Other (Non US)');
+        Checkout.enterZipCode('74500');
+        Checkout.clickEstimateShipping();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.billingAddressData);
+        Checkout.clickContinue();
+        Checkout.clickContinueShippingSave();
+        Checkout.selectShippingMethod('Ground (0.00)');
+        Checkout.clickContinueShippingMethod();
+
+        Checkout.selectPaymentMethod('Credit Card');
+        Checkout.clickContinuePaymentMethod();
+        Checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        Checkout.ContinueViaCard();
+        Checkout.confirmOrder();
+
+});
+
+
+
+
 
 });

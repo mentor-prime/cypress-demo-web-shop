@@ -1,0 +1,104 @@
+{
+  "billingAddressData": {
+    "firstName": "Hassan",
+    "lastName": "Mehmood",
+    "email": "hassan.mehmood@test.com",
+    "country": "Pakistan",
+    "state": "Other (Non US)",
+    "city": "Karachi",
+    "address1": "123 Street",
+    "zip": "74000",
+    "phone": "03001234567"
+  },
+  
+  "shippingAddressData": {
+    "firstName": "Hassan",
+    "lastName": "Mehmood",
+    "email": "hassan.mehmood@test.com",
+    "country": "Pakistan",
+    "state": "Other (Non US)",
+    "city": "Karachi",
+    "address1": "123 Street",
+    "zip": "74000",
+    "phone": "03001234567"
+  },
+
+  "invalidShippingAddressData": {
+    "firstName": "Hassan",
+    "lastName": "Mehmood",
+    "email": "hassan.mehmood@test.com",
+    "country": "Pakistan",
+    "state": "Other (Non US)",
+    "city": "111i",
+    "address1": "xyz",
+    "zip": "74000",
+    "phone": "03001234567"
+  },
+
+  "missingCityInBillingAddressData": {
+    "firstName": "Hassan",
+    "lastName": "Mehmood",
+    "email": "hassan.mehmood@test.com",
+    "country": "Pakistan",
+    "state": "Other (Non US)",
+    "city": "",
+    "address1": "123 Street",
+    "zip": "74000",
+    "phone": "03001234567"
+  },
+
+  "missingFirstNameInBillingAddressData": {
+    "firstName": "",
+    "lastName": "Mehmood",
+    "email": "hassan.mehmood@test.com",
+    "country": "Pakistan",
+    "state": "Other (Non US)",
+    "city": "Karachi",
+    "address1": "123 Street",
+    "zip": "74000",
+    "phone": "03001234567"
+  },
+
+  "missingEmailInBillingAddressData": {
+    "firstName": "Hassan",
+    "lastName": "Mehmood",
+    "email": "",
+    "country": "Pakistan",
+    "state": "Other (Non US)",
+    "city": "Karachi",
+    "address1": "123 Street",
+    "zip": "74000",
+    "phone": "03001234567"
+  },
+
+  "missingLastNameInBillingAddressData": {
+    "firstName": "Hassan",
+    "lastName": "",
+    "email": "hassan.mehmood@test.com",
+    "country": "Pakistan",
+    "state": "Other (Non US)",
+    "city": "Karachi",
+    "address1": "123 Street",
+    "zip": "74000",
+    "phone": "03001234567"
+  },
+
+  "invalidBillingAddressData": {
+    "firstName": "",
+    "lastName": "",
+    "email": "",
+    "city": "",
+    "address1": "",
+    "zip": "",
+    "phone": ""
+  },
+
+  "creditCardDetails": {
+    "cardType": "Visa",
+    "holderName": "Hassan Mehmood",
+    "cardNumber": "4111111111111111",
+    "expireMonth": "12",
+    "expireYear": "2030",
+    "cardCode": "123"
+  }
+}
