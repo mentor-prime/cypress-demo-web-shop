@@ -77,7 +77,7 @@ describe("test", () => {
         });
     });
 
-    it.only('TC_CHECKOUT_004:Should display error for invalid promo code', () => {
+    it('TC_CHECKOUT_004:Should display error for invalid promo code', () => {
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -87,6 +87,37 @@ describe("test", () => {
         Checkout.invalidPromo();
 
     });
+
+    it.only('TC_CHECKOUT_005: Verify that user can select a payment method', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.assertShoppingCartPage();
+        Checkout.selectCountry('Pakistan');
+        Checkout.selectState('Other (Non US)');
+        Checkout.enterZipCode('74500');
+        Checkout.clickEstimateShipping();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.billingAddressData);
+        Checkout.clickContinue();
+        Checkout.clickContinueShippingSave();
+        Checkout.selectShippingMethod('Ground (0.00)');
+        Checkout.clickContinueShippingMethod();
+
+        Checkout.selectPaymentMethod('Credit Card');
+        Checkout.clickContinuePaymentMethod();
+        Checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        Checkout.ContinueViaCard();
+        Checkout.confirmOrder();
+
+});
+
 
 
 
