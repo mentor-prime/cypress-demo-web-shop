@@ -156,6 +156,19 @@ class Wishlist {
     static verifyWishlistCount(count) {
         cy.get(WishlistObjects.wishlistQuantity).should('have.text', count.toString());
     }
+    static verifySingleProductAndQuantity(expectedQty) {
+    // Verify only 1 product row exists in the wishlist
+    cy.get(WishlistObjects.wishlistProductRow).should('have.length', 1);
+
+    // Verify quantity is updated correctly
+    cy.get(WishlistObjects.qtyInput)
+      .invoke('val')
+      .then((qty) => {
+          expect(qty).to.equal(expectedQty.toString());
+          cy.log('Quantity after duplicate addition:', qty);
+      });
+    }
+
 
 
 }

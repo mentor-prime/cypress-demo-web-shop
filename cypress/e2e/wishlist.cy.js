@@ -137,7 +137,7 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.alertErrorMessage();
     });
     
-    it('TC_WISHLIST_013: Verify adding duplicate product(s)', () => {
+    it.only('TC_WISHLIST_013: Verify adding duplicate product(s)', () => {
         loginPage.accessApplication();
         searchPage.typeInSearchTextBox("3rd album");
         searchPage.clickSearchButton();
@@ -145,5 +145,8 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.add3rdAlbumToWishlistBtn();
         wishlist.updateProductQuantity(15);
         wishlist.verifyWishlistCount('(16)'); // The initial count was 1, so 1 + 15 = 16
+        wishlist.wishList_Hyperlink();
+        wishlist.verifySingleProductAndQuantity(16); // Verify that only one product exists and quantity is 16
+
     });
 });

@@ -27,7 +27,8 @@
   "message_alert":".content",
   "product_title":".product-title > a",
   "third_album_wishlist_button": "#add-to-wishlist-button-53",
-  "qtyInput":"input.qty-input"
+  "qtyInput":"input.qty-input",
+  "wishlistProductRow": ".wishlist-content tbody tr"
   
 
 }
