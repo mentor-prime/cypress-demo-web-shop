@@ -94,6 +94,51 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.verifyPageTitle(Categories.apparelandshoes);
     });
-
-
+    it('TC_PLP_017: Sort by price low to high', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.sortBy_lowprice();
+    });
+    it('TC_PLP_018: Product sorted from A to Z  on PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.sortBy_AtoZ();
+    });
+    it('TC_PLP_019: Product sorted from Z to A  on PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.sortBy_ZtoA();
+    });
+    it('TC_PLP_020: Product are displayed within the display per page', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.pagSize_Functionality();
+    });
+    it('TC_PLP_021: Valid forward pagination on PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.pagSize_Functionality();
+        plp.forwardPagination();
+    });
+    it('TC_PLP_022: Valid backward pagination on PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.pagSize_Functionality();
+        plp.forwardPagination();
+        plp.backwardPagination();
+    });
+    it('TC_PLP_023: Verify user is not able to navigate to next page when last page is reached', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.pagSize_Functionality();
+        plp.forwardPagination();
+        plp.forwardPagination();
+        plp.forwardPagination();
+        cy.log('Next Button is not visible on last Page');
+    });
+    it('TC_PLP_024: Grid & List View ', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.viewMode();
+    });
+    it('TC_PLP_025: Product Ratings', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.starRatingVisible();
+    });
+    it('TC_PLP_026: Valid PLP', () => {
+        plp.clickOnCategory(Categories.apparelandshoes);
+        plp.ATCButton();
+    });
 });

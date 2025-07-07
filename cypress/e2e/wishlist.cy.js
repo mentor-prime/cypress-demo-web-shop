@@ -136,4 +136,102 @@ describe("Demo Web Shop Wishlist Tests", () => {
         wishlist.clickJewelryWishLishButton();
         wishlist.alertErrorMessage();
     });
+    
+    it('TC_WISHLIST_013: Verify adding duplicate product(s)', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("3rd album");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.add3rdAlbumToWishlistBtn();
+        wishlist.updateProductQuantity(15);
+        wishlist.verifyWishlistCount('(16)'); // The initial count was 1, so 1 + 15 = 16
+        wishlist.wishList_Hyperlink();
+        wishlist.verifySingleProductAndQuantity(16); // Verify that only one product exists and quantity is 16
+    });
+
+    it('TC_WISHLIST_014: Verify Wishlist is persistent', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("3rd album");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.add3rdAlbumToWishlistBtn();
+        wishlist.verifyWishlistCount('(1)');
+        cy.reload();
+        wishlist.verifyWishlistCount('(1)');
+    });
+
+    it('TC_WISHLIST_015: Add item(s) to Wishlist', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("Black & White Diamond Heart");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.addBlackAndWhiteDiamondHeartToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.verifySingleProductAndQuantity(1);
+    });
+
+    it('TC_WISHLIST_016: Verify Empty Wishlist', () => {
+        loginPage.accessApplication();
+        wishlist.wishList_Hyperlink();
+        wishlist.verifyEmptyWishlistMessage();
+    });
+
+    it('TC_WISHLIST_017: Update Wishlist - modify quantity and remove items', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("3rd album");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.add3rdAlbumToWishlistBtn();
+        searchPage.typeInSearchTextBox("Black & White Diamond Heart");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.addBlackAndWhiteDiamondHeartToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.removeProductByIndex(0);
+        wishlist.clickUpdateWishlistButton();
+        wishlist.verifySingleProductAndQuantity(1);
+    });
+
+    it('TC_WISHLIST_018: Update Wishlist Count and Quantity using Enter Key', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("3rd album");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.add3rdAlbumToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.updateQuantityWithEnterKey(0,15);
+        wishlist.verifySingleProductAndQuantity(15);
+    });
+
+    it('TC_WISHLIST_019: Add multiple items to Cart from Wishlist', () => {
+        loginPage.accessApplication();
+        searchPage.typeInSearchTextBox("3rd album");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.add3rdAlbumToWishlistBtn();
+        searchPage.typeInSearchTextBox("Black & White Diamond Heart");
+        searchPage.clickSearchButton();
+        wishlist.clickOnProductTitle();
+        wishlist.addBlackAndWhiteDiamondHeartToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.selectProductsToAddToCart();
+        wishlist.clickAddToCartButton();
+        wishlist.verifyWishlistCount('(0)');
+    });
+
+    it('TC_WISHLIST_020: Remove multiple items from Wishlist', () => {
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        //loginPage.accessApplication();
+        //searchPage.typeInSearchTextBox("3rd album");
+        //searchPage.clickSearchButton();
+        //wishlist.clickOnProductTitle();
+        //wishlist.add3rdAlbumToWishlistBtn();
+        wishlist.wishList_Hyperlink();
+        wishlist.removeAllProducts();
+        wishlist.clickUpdateWishlistButton();
+        wishlist.verifyEmptyWishlistMessage();
+    });
+
 });

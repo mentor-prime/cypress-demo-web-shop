@@ -15,5 +15,14 @@
     "listViewProducts": ".product-list",
     "gridViewProducts": ".product-grid",
     "viewModeDropdown": "#products-viewmode",
-    "ratingStars": ".rating"
+    "ratingStars": ".rating",
+    "sort_by" : "#products-orderby",
+    "page_size" : "#products-pagesize",
+    "nextPage_button" : ".next-page > a",
+    "perviousPage_button" : ".previous-page > a",
+    "viewmode" : "#products-viewmode",
+    "star_rating" : ".product-rating-box",
+    "item_box" : ".item-box",
+    "stock" : ".stock",
+    "ATC_Button" : ".product-box-add-to-cart-button"
 }

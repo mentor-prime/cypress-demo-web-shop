@@ -141,6 +141,58 @@ class Wishlist {
             cy.log("Wishlist Message:  " + msg.text().trim());
         });
     }
+    
+    static clickOnProductTitle(){
+        cy.get(WishlistObjects.product_title).first().click();
+    }
+    static add3rdAlbumToWishlistBtn(){
+        cy.get(WishlistObjects.third_album_wishlist_button).click();
+    }
+    static updateProductQuantity(quantity) {
+        cy.get(WishlistObjects.qtyInput).clear(); // Clear existing quantity
+        cy.get(WishlistObjects.qtyInput).type(quantity.toString());
+        cy.get(WishlistObjects.third_album_wishlist_button).click();
+    }
+    static verifyWishlistCount(count) {
+        cy.get(WishlistObjects.wishlistQuantity).should('have.text', count.toString());
+    }
+    static verifySingleProductAndQuantity(expectedQty) {
+    // Verify only 1 product row exists in the wishlist
+    cy.get(WishlistObjects.wishlistProductRow).should('have.length', 1);
+
+    // Verify quantity is updated correctly
+    cy.get(WishlistObjects.qtyInput)
+      .invoke('val')
+      .then((qty) => {
+          expect(qty).to.equal(expectedQty.toString());
+          cy.log('Quantity after duplicate addition:', qty);
+      });
+    }
+    static addBlackAndWhiteDiamondHeartToWishlistBtn(){
+        cy.get(WishlistObjects.BlackandWhiteDiamondHeartwishlistBtn).click();
+    }
+    static verifyEmptyWishlistMessage() {
+        cy.get(WishlistObjects.emptyWishlistMessage).should('contain.text', 'The wishlist is empty!');
+    }
+    static removeProductByIndex(index) {
+        cy.get(WishlistObjects.remove_checkbox).eq(index).check();
+    }
+    static updateQuantityWithEnterKey(index, quantity) {
+        cy.get(WishlistObjects.QtyonWishlist).eq(index).clear().type(`${quantity}{enter}`);
+    }
+    static selectProductsToAddToCart() {
+        cy.get(WishlistObjects.addToCartCheckbox).check();
+    }
+    static clickAddToCartButton() {
+        cy.get(WishlistObjects.addToCartButton).click();
+    }
+    static removeAllProducts() {
+        cy.get(WishlistObjects.remove_checkbox).check();
+    }
+    
+    
+
+
 
 
 }
