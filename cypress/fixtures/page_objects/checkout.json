@@ -89,8 +89,8 @@
   "assertProduct2" : "//h2[@class='product-title']//a[contains(text(),'14.1-inch Laptop')]",
   "addToCartBtn2" : "#add-to-cart-button-31",
   "assertShippingAddress" : "//h2[normalize-space()='Shipping address']",
-  "CheckOrder" : "//a[normalize-space()='Click here for order details.']",
-  "OrderInfo" : "//h1[normalize-space()='Order information']",
+  "CheckOrder" : ".details > :nth-child(2) > a",
+  "OrderInfo" : "h1",
   "BillingEmail" :  "#BillingNewAddress_Email",
 
   "productRowsDetails" : "tr.cart-item-row",

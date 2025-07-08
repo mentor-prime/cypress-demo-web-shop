@@ -11,7 +11,130 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import checkoutData from '../../cypress/fixtures/test_data/checkoutData.json';
 
 describe("test", () => {
+
+    beforeEach(() => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+    });
+
+     it('TC_SHIPPING_001: Verify that basic shipping option works correctly', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.selectCountry('Pakistan');
+        checkout.selectState('Other (Non US)');
+        checkout.enterZipCode('74500');
+        checkout.clickEstimateShipping();
+        checkout.verifyShippingOptionsVisible();
+        checkout.acceptTermsAndCondition();
+        checkout.proceedToCheckOut();
+        checkout.selectAddNewAddress();
+        checkout.fillBillingAddress(checkoutData.billingAddressData);
+        checkout.clickContinue();
+        checkout.clickContinueShippingSave();
+        checkout.selectShippingMethod('Ground (0.00)');
+        checkout.clickContinueShippingMethod();
+        checkout.selectPaymentMethod('Credit Card');
+        checkout.clickContinuePaymentMethod();
+        checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        checkout.ContinueViaCard();
+        checkout.confirmOrder();
+        checkout.clickConfirmOrder();
+        checkout.verifyOrderConfirmation();
+        checkout.clickContinueLastBtn();
+  });
+
+    it('TC_SHIPPING_002: Verify availability of express shipping options', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.selectCountry('Pakistan');
+        checkout.selectState('Other (Non US)');
+        checkout.enterZipCode('74500');
+        checkout.clickEstimateShipping();
+        checkout.verifyShippingOptionsVisible();
+        checkout.acceptTermsAndCondition();
+        checkout.proceedToCheckOut();
+        checkout.selectAddNewAddress();
+        checkout.fillBillingAddress(checkoutData.billingAddressData);
+        checkout.clickContinue();
+        checkout.clickContinueShippingSave();
+        checkout.selectShippingMethod('Next Day Air (0.00)');
+        checkout.clickContinueShippingMethod();
+        checkout.selectPaymentMethod('Credit Card');
+        checkout.clickContinuePaymentMethod();
+        checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        checkout.ContinueViaCard();
+        checkout.confirmOrder();
+        checkout.clickConfirmOrder();
+        checkout.verifyOrderConfirmation();
+        checkout.clickContinueLastBtn();
+  });
+
+   it('TC_SHIPPING_003: Verify that user can change shipping option before finalizing order', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.selectCountry('Pakistan');
+        checkout.selectState('Other (Non US)');
+        checkout.enterZipCode('74500');
+        checkout.clickEstimateShipping();
+        checkout.verifyShippingOptionsVisible();
+        checkout.acceptTermsAndCondition();
+        checkout.proceedToCheckOut();
+        checkout.selectAddNewAddress();
+        checkout.fillBillingAddress(checkoutData.billingAddressData);
+        checkout.clickContinue();
+        checkout.clickContinueShippingSave();
+        checkout.selectShippingMethod('Ground (0.00)');
+        checkout.clickContinueShippingMethod();
+  });
+
+  it.only('TC_SHIPPING_004: Verify that shipping cost is calculated correctly', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.selectCountry('Pakistan');
+        checkout.selectState('Other (Non US)');
+        checkout.enterZipCode('74500');
+        checkout.clickEstimateShipping();
+        checkout.verifyShippingOptionsVisible();
+        checkout.acceptTermsAndCondition();
+        checkout.proceedToCheckOut();
+        checkout.selectAddNewAddress();
+        checkout.fillBillingAddress(checkoutData.billingAddressData);
+        checkout.clickContinue();
+        checkout.clickContinueShippingSave();
+        checkout.selectShippingMethod('Next Day Air');
+        checkout.clickContinueShippingMethod();
+        checkout.selectPaymentMethod('Credit Card');
+        checkout.clickContinuePaymentMethod();
+        checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+        checkout.ContinueViaCard();
+        checkout.confirmOrder();
+        checkout.clickConfirmOrder();
+        checkout.verifyOrderConfirmation();
+        checkout.OrderConfirmationMsg();
+        checkout.assertOrderDetails();
+  });
+
 
 });

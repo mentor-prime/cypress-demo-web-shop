@@ -33,8 +33,6 @@ class Checkout{
     static clickOnProduct2() {
         cy.get(CheckoutObjects.assertProductName).click();
     }
-
-
     static assertShoppingCartPage() {
         cy.get(CheckoutObjects.shoppingCartPage).should('contain.text', 'Shopping cart');
     }
@@ -227,15 +225,15 @@ class Checkout{
     cy.get(CheckoutObjects.Total).invoke('text').then(totalAmount => {
         cy.log(`Grand Total: ${totalAmount.trim()}`);
     });
+     }
+     static OrderConfirmationMsg() {
+        cy.get(CheckoutObjects.assertOrderConfirmation)
+            .should('contain.text', 'Your order has been successfully processed!');
+    }
+    static assertOrderDetails() {
+        cy.get(CheckoutObjects.CheckOrder).click();
+        cy.get(CheckoutObjects.OrderInfo).should('have.text', 'Order information');
 }
-
-
-    
-
- 
-
-
-   
 
 
 }
