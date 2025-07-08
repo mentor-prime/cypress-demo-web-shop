@@ -180,6 +180,10 @@ class Checkout {
         cy.get(CheckoutObjects.emailError).should('contain.text', 'Email is required');
     }
 
+    static verifyLastNameFieldError() {
+        cy.get(CheckoutObjects.lastNameError).should('contain.text', 'Last name is required');
+    }
+
 
 }
 

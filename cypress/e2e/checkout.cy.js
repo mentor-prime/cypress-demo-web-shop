@@ -148,7 +148,7 @@ describe("test", () => {
         Checkout.verifyFirstNameFieldError();
     });
 
-    it('TC_CHECKOUT_013 - Verify  the behaviour of  billing process leaving the email empty ',()=>{
+    it('TC_CHECKOUT_013 - Verify  the behaviour of  billing process leaving the email empty ', () => {
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -161,5 +161,20 @@ describe("test", () => {
         Checkout.fillBillingAddress(checkoutData.missingEmailInBillingAddressData);
         Checkout.clickContinue();
         Checkout.verifyEmailFieldError();
+    });
+
+    it('TC_CHECKOUT_014 - verify the behaviour of  billing process without entering last name in billing process', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.missingLastNameInBillingAddressData);
+        Checkout.clickContinue();
+        Checkout.verifyLastNameFieldError();
     });
 });
