@@ -5,5 +5,6 @@
   "checkoutButton" : "#checkout",
   "removing_item_checkbox" : ".remove-from-cart > input",
   "updateCart_button" : ".update-cart-button",
-  "shoppingCart_ATCbutton" : "#add-to-cart-button-2"
+  "shoppingCart_ATCbutton" : "#add-to-cart-button-2",
+  "quantity_shoppingcart" : "#addtocart_2_EnteredQuantity"
 }

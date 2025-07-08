@@ -44,4 +44,12 @@ describe("Demo Web Shop Shopping Cart Tests", () => {
         shoppingCart.addtoShoopingCart();
         ShoppingCart.itemRemoveble();
     });
+
+    it("TC_ShoppingCart_004 - Updtae Qty on cart page",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        shoppingCart.increaseQuantity('2');
+    });
 });
