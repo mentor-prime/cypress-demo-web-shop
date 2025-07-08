@@ -88,7 +88,7 @@
   "confirmOrderDetails" : ".product-name",
   "assertProduct2" : "//h2[@class='product-title']//a[contains(text(),'14.1-inch Laptop')]",
   "addToCartBtn2" : "#add-to-cart-button-31",
-  "assertShippingAddress" : "//h2[normalize-space()='Shipping address']",
+  "assertShippingAddress" : "#opc-shipping > .step-title > h2",
   "CheckOrder" : "//a[normalize-space()='Click here for order details.']",
   "OrderInfo" : "//h1[normalize-space()='Order information']",
   "BillingEmail" :  "#BillingNewAddress_Email",

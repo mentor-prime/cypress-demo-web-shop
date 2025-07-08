@@ -14,8 +14,8 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 
 
-class Checkout{
-   static gotoShoppingCart() {
+class Checkout {
+    static gotoShoppingCart() {
         cy.get(CheckoutObjects.shoppingCartButton).click();
     }
     static searchTextBox(searchTerm) {
@@ -166,7 +166,14 @@ class Checkout{
         cy.get(CheckoutObjects.promoBtn).click();
         cy.get(CheckoutObjects.errorMsg)
             .should('contain.text', "The coupon code you entered couldn't be applied to your order");
-}
+    }
+
+    static assertShippingAddress() {
+        cy.get(CheckoutObjects.assertShippingAddress).should('contain.text', 'Shipping address');
+    }
+
+
+
 
 
 }

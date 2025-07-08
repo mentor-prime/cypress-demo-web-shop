@@ -25,7 +25,7 @@ describe("test", () => {
     });
 
 
-     it('Should complete checkout with valid credit card', () => {
+    it('Should complete checkout with valid credit card', () => {
         // Product Search & Add to Cart
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
@@ -88,7 +88,7 @@ describe("test", () => {
 
     });
 
-    it.only('TC_CHECKOUT_005: Verify that user can select a payment method', () => {
+    it('TC_CHECKOUT_005: Verify that user can select a payment method', () => {
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -116,10 +116,20 @@ describe("test", () => {
         Checkout.ContinueViaCard();
         Checkout.confirmOrder();
 
-});
+    });
 
-
-
-
-
+    it('TC_CHECKOUT_011 - Verify valid billing address entry', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.billingAddressData);
+        Checkout.clickContinue();
+        Checkout.assertShippingAddress();
+    });
 });
