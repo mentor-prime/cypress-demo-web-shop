@@ -132,4 +132,19 @@ describe("test", () => {
         Checkout.clickContinue();
         Checkout.assertShippingAddress();
     });
+
+    it('TC_CHECKOUT_012 - Retrieving data. Wait a few seconds and try to cut or copy again.', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.missingFirstNameInBillingAddressData);
+        Checkout.clickContinue();
+        Checkout.verifyFirstNameFieldError();
+    });
 });

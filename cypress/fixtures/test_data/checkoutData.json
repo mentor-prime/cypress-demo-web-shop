@@ -48,7 +48,7 @@
   },
 
   "missingFirstNameInBillingAddressData": {
-    "firstName": "",
+    "firstName": " ",
     "lastName": "Mehmood",
     "email": "hassan.mehmood@test.com",
     "country": "Pakistan",
