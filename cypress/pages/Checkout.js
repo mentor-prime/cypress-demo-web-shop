@@ -184,6 +184,10 @@ class Checkout {
         cy.get(CheckoutObjects.lastNameError).should('contain.text', 'Last name is required');
     }
 
+    static verifyCityFieldError() {
+        cy.get(CheckoutObjects.cityError).should('contain.text', 'City is required');
+    }
+
 
 }
 

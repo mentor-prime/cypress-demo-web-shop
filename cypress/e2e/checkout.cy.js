@@ -177,4 +177,19 @@ describe("test", () => {
         Checkout.clickContinue();
         Checkout.verifyLastNameFieldError();
     });
+
+    it('TC_CHECKOUT_015 - Missing city during billing process',()=>{
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.missingCityInBillingAddressData);
+        Checkout.clickContinue();
+        Checkout.verifyCityFieldError();
+    });
 });
