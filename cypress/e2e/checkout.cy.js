@@ -13,6 +13,7 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 import checkoutData from '../../cypress/fixtures/test_data/checkoutData.json';
 import CheckoutObjects from '../fixtures/page_objects/checkout.json';
+import usersData from '../../cypress/fixtures/test_data/users.json';
 
 
 describe("test", () => {
@@ -209,5 +210,17 @@ describe("test", () => {
         myAccount.clickConfirmButton();
         Checkout.clickOrderDetailsLink();
         Checkout.verifyOrderDetailsVisible();
+    });
+
+    it('TC_CHECKOUT_017 - Valid Checkout',()=>{
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        myAccount.clickTermOfServiceCheckbox();
+        myAccount.clickCheckoutButton();
+        Checkout.selectAddNewAddress();
+        Checkout.VerifyBillingEmailVisible(usersData.username);
     });
 });

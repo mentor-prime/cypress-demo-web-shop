@@ -188,13 +188,21 @@ class Checkout {
         cy.get(CheckoutObjects.cityError).should('contain.text', 'City is required');
     }
 
-    static clickOrderDetailsLink(){
+    static clickOrderDetailsLink() {
         cy.get(CheckoutObjects.order_details).click();
     }
 
-    static verifyOrderDetailsVisible(){
+    static verifyOrderDetailsVisible() {
         cy.get(CheckoutObjects.order_details_area).should('be.visible');
     }
+
+    static VerifyBillingEmailVisible(expectedEmail) {
+        cy.get(CheckoutObjects.BillingEmail).should((input) => {
+            const actualEmail = input.val().toLowerCase();
+            expect(actualEmail).to.eq(expectedEmail.toLowerCase());
+        });
+    }
+
 
 
 }
