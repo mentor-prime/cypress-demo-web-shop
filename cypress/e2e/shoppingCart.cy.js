@@ -35,4 +35,13 @@ describe("Demo Web Shop Shopping Cart Tests", () => {
         ShoppingCart.validCheckout();
         cy.log('Continue shopping')
     });
+
+    it("TC_ShoppingCart_003 - Remove Item from Cart",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        shoppingCart.addtoShoopingCart();
+        ShoppingCart.itemRemoveble();
+    });
 });

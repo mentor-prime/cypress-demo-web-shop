@@ -19,6 +19,17 @@ class ShoppingCart {
         cy.get(ShoppingCartObjects.checkbox_services).check();
         cy.get(ShoppingCartObjects.checkoutButton).click();
     }
+    static addtoShoopingCart(){
+        cy.get(WishlistObjects.ATCbutton).click();
+        cy.get(WishlistObjects.recipientName_textbox).type('john')
+        cy.get(WishlistObjects.recipientEmail_textbox).type('john@example.com')
+        cy.get(ShoppingCartObjects.shoppingCart_ATCbutton).click();
+    }
+    static itemRemoveble(){
+        cy.get(ShoppingCartObjects.shoppingCart_hyperlink).click();
+        cy.get(ShoppingCartObjects.removing_item_checkbox).check();
+        cy.get(ShoppingCartObjects.updateCart_button).click();
+    }
 }
 
 export default ShoppingCart;
