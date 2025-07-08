@@ -136,6 +136,11 @@ class SearchPage {
     static selectManufacturerDropDown(categoryValue) {
         cy.get(SearchPageObjects.manufacturer).select(categoryValue);
     }
+
+    static getRandomProducts(array, count = 2) {
+        const shuffled = [...array].sort(() => 0.5 - Math.random());
+        return shuffled.slice(0, count);
+    }
 }
 
 export default SearchPage;

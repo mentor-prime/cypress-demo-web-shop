@@ -37,6 +37,9 @@ class ShoppingCart {
         cy.get(ShoppingCartObjects.quantity_shoppingcart).clear().type(num);
         cy.get(ShoppingCartObjects.shoppingCart_ATCbutton).click();
     }
+    static clickUpdateShoppingCartButton() {
+        cy.get(ShoppingCartObjects.updateCart_button).click();
+    }
 }
 
 export default ShoppingCart;

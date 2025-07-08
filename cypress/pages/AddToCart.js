@@ -14,6 +14,23 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class AddToCart{
 
+  static  verifyItemTotalCalculation() {
+    cy.get('.product-unit-price').invoke('text').then((priceText) => {
+        const price = Number(priceText.trim());
+
+        cy.get('input.qty-input').invoke('val').then((qtyValue) => {
+        const quantity = Number(qtyValue);
+        const expectedTotal = price * quantity;
+
+        cy.get('.product-subtotal').invoke('text').then((totalText) => {
+            const actualTotal = Number(totalText.trim());
+            expect(actualTotal).to.equal(expectedTotal);
+        });
+        });
+    });
+}
+
+
 }
 
 export default AddToCart;
