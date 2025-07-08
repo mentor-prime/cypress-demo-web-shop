@@ -188,6 +188,14 @@ class Checkout {
         cy.get(CheckoutObjects.cityError).should('contain.text', 'City is required');
     }
 
+    static clickOrderDetailsLink(){
+        cy.get(CheckoutObjects.order_details).click();
+    }
+
+    static verifyOrderDetailsVisible(){
+        cy.get(CheckoutObjects.order_details_area).should('be.visible');
+    }
+
 
 }
 

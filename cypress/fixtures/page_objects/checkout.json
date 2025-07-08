@@ -105,5 +105,7 @@
   "continueMoneyOrder" : "input[class='button-1 payment-info-next-step-button']",
 
   "purchaseOrder" : "#PurchaseOrderNumber",
-  "continueWithPurchaseOrder" : "input[class='button-1 payment-info-next-step-button']"
+  "continueWithPurchaseOrder" : "input[class='button-1 payment-info-next-step-button']",
+  "order_details":".details > :nth-child(2) > a",
+  "order_details_area":".order-details-area"
 }

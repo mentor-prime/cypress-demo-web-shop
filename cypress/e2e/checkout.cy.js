@@ -192,4 +192,22 @@ describe("test", () => {
         Checkout.clickContinue();
         Checkout.verifyCityFieldError();
     });
+
+    it('TC_CHECKOUT_016 - View order details after confirmed order ',()=>{
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        myAccount.clickTermOfServiceCheckbox();
+        myAccount.clickCheckoutButton();
+        myAccount.clickBillingAdressContinueButton();
+        myAccount.clickShippingAddressContinueButton();
+        myAccount.clickShippingMethodContinueButton();
+        myAccount.clickPaymentMethodContinueButton();
+        myAccount.clickPaymentInfoContinueButton();
+        myAccount.clickConfirmButton();
+        Checkout.clickOrderDetailsLink();
+        Checkout.verifyOrderDetailsVisible();
+    });
 });
