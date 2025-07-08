@@ -26,4 +26,13 @@ describe("Demo Web Shop Shopping Cart Tests", () => {
         loginPage.clickOnLoginButton();
         ShoppingCart.validCheckout();
     });
+
+    it("TC_ShoppingCart_002 - Continue shopping",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        ShoppingCart.validCheckout();
+        cy.log('Continue shopping')
+    });
 });
