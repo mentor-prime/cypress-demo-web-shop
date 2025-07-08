@@ -24,7 +24,7 @@
   "unit_product_price": ".price-value-71",
   "update_wishlist": ".update-wishlist-button",
   "wishlist_content_message": ".wishlist-content",
-  "message_alert": ".content"
+  "message_alert": ".content",
   "pendant_selection_none":":nth-child(4) > label",
   "unit_product_price":".price-value-71",
   "update_wishlist":".update-wishlist-button",

@@ -11,7 +11,19 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import ShoppingCart from '../../cypress/pages/ShoppingCart';
 
-describe("test", () => {
+describe("Demo Web Shop Shopping Cart Tests", () => {
+    beforeEach(() => {
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+    });
 
+    it("TC_ShoppingCart_001 - Valid checkout",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        ShoppingCart.validCheckout();
+    });
 });

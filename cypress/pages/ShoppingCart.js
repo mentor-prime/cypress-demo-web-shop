@@ -14,6 +14,11 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class ShoppingCart {
 
+    static validCheckout(){
+        cy.get(ShoppingCartObjects.shoppingCart_hyperlink).click();
+        cy.get(ShoppingCartObjects.checkbox_services).check();
+        cy.get(ShoppingCartObjects.checkoutButton).click();
+    }
 }
 
 export default ShoppingCart;

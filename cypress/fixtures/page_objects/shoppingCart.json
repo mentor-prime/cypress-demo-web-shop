@@ -1,3 +1,6 @@
 {
-  "a": true
+  "a": true,
+  "shoppingCart_hyperlink" : ".ico-cart > .cart-label",
+  "checkbox_services" : "#termsofservice",
+  "checkoutButton" : "#checkout"
 }
