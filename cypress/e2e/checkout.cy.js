@@ -13,6 +13,7 @@ import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 import checkoutData from '../../cypress/fixtures/test_data/checkoutData.json';
 import CheckoutObjects from '../fixtures/page_objects/checkout.json';
+import usersData from '../../cypress/fixtures/test_data/users.json';
 
 
 describe("test", () => {
@@ -25,7 +26,7 @@ describe("test", () => {
     });
 
 
-     it('Should complete checkout with valid credit card', () => {
+     it('TC_CHECKOUT_001: Should complete checkout with valid credit card', () => {
         // Product Search & Add to Cart
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
@@ -227,7 +228,7 @@ describe("test", () => {
         cy.log('Since Demo Web Shop does not have a Cancel button during checkout, user navigates manually back to the cart.');
     });
 
-    it.only('TC_CHECKOUT_010: Handles multiple items correctly with Credit Card payment', () => {
+    it('TC_CHECKOUT_010: Handles multiple items correctly with Credit Card payment', () => {
 
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
@@ -268,5 +269,108 @@ describe("test", () => {
         Checkout.clickContinueLastBtn();
     });
 
+    it('TC_CHECKOUT_011 - Verify valid billing address entry', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.billingAddressData);
+        Checkout.clickContinue();
+        Checkout.assertShippingAddress();
+    });
 
+    it('TC_CHECKOUT_012 - Retrieving data. Wait a few seconds and try to cut or copy again.', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.missingFirstNameInBillingAddressData);
+        Checkout.clickContinue();
+        Checkout.verifyFirstNameFieldError();
+    });
+
+    it('TC_CHECKOUT_013 - Verify  the behaviour of  billing process leaving the email empty ', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.missingEmailInBillingAddressData);
+        Checkout.clickContinue();
+        Checkout.verifyEmailFieldError();
+    });
+
+    it('TC_CHECKOUT_014 - verify the behaviour of  billing process without entering last name in billing process', () => {
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.missingLastNameInBillingAddressData);
+        Checkout.clickContinue();
+        Checkout.verifyLastNameFieldError();
+    });
+
+    it('TC_CHECKOUT_015 - Missing city during billing process',()=>{
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.missingCityInBillingAddressData);
+        Checkout.clickContinue();
+        Checkout.verifyCityFieldError();
+    });
+
+    it('TC_CHECKOUT_016 - View order details after confirmed order ',()=>{
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        myAccount.clickTermOfServiceCheckbox();
+        myAccount.clickCheckoutButton();
+        myAccount.clickBillingAdressContinueButton();
+        myAccount.clickShippingAddressContinueButton();
+        myAccount.clickShippingMethodContinueButton();
+        myAccount.clickPaymentMethodContinueButton();
+        myAccount.clickPaymentInfoContinueButton();
+        myAccount.clickConfirmButton();
+        Checkout.clickOrderDetailsLink();
+        Checkout.verifyOrderDetailsVisible();
+    });
+
+    it('TC_CHECKOUT_017 - Valid Checkout',()=>{
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        myAccount.clickTermOfServiceCheckbox();
+        myAccount.clickCheckoutButton();
+        Checkout.selectAddNewAddress();
+        Checkout.VerifyBillingEmailVisible(usersData.username);
+    });
 });

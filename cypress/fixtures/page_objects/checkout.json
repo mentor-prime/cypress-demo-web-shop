@@ -6,16 +6,13 @@
   "assertProductName" : ".product-title > a",
   "searchBoxText" : "#small-searchterms",
   "shoppingCartPage" : "h1",
-
   "countryDropdown" : "#CountryId",
   "stateDropdown" : "#StateProvinceId",
   "zipCodeField" : "#ZipPostalCode",
   "estimateButton" : "input[value='Estimate shipping']",
   "shippingOptions" : ".shipping-options",
-
   "termsAndCondition" : "#termsofservice",
   "checkOut" :  "#checkout",
-
   "billingAddressDropdown" : "#billing-address-select",
   "firstNameField" : "#BillingNewAddress_FirstName",
   "lastNameField" : "#BillingNewAddress_LastName",
@@ -26,7 +23,6 @@
   "address1Field" : "#BillingNewAddress_Address1",
   "zipField" : "#BillingNewAddress_ZipPostalCode",
   "phoneField" : "#BillingNewAddress_PhoneNumber",
-
   "shippingAddressDropdown" : "#shipping-address-select",
   "ShippingfirstNameField" : "#ShippingNewAddress_FirstName",
   "ShippinglastNameField" : "#ShippingNewAddress_LastName",
@@ -37,15 +33,12 @@
   "Shippingaddress1Field" : "#ShippingNewAddress_Address1",
   "ShippingzipField" : "#ShippingNewAddress_ZipPostalCode",
   "ShippingphoneField" : "#ShippingNewAddress_PhoneNumber",
-
   "continueButton" : "input[onclick='Billing.save()']",
   "continueShippingsaveBtn" : "input[onclick='Shipping.save()']",
-
   "groundShippingOption" : "#shippingoption_0",
   "nextDayShippingOption" : "#shippingoption_1",
   "secondDayShippingOption" : "#shippingoption_2",
   "continueShippingMethod" : "input[class='button-1 shipping-method-next-step-button']",
-
   "COD" : "input#paymentmethod_0",
   "Check_MoneyOrder" : "input#paymentmethod_1",
   "creditCard" : "input#paymentmethod_2",
@@ -53,7 +46,6 @@
   "continuePayment" : "input[class='button-1 payment-method-next-step-button']",
   "paymentConfirmationText_COD" : "td > p",
   "continuePaymentInfo" : "#payment-info-buttons-container > .button-1",
-
   "cardType" : "#CreditCardType",
   "cardHolderName" : "#CardholderName",
   "cardNumber" : "#CardNumber",
@@ -61,21 +53,17 @@
   "expireYear" : "#ExpireYear",
   "cardCode" : "#CardCode",
   "continuePaymentViaCard" : "input[class='button-1 payment-info-next-step-button']",
-
   "assertConfirmOrder" : "#opc-confirm_order > .step-title > h2",
   "confirmBtn" : "input[value='Confirm']",
   "assertOrderConfirmation" : ".section.order-completed",
   "lastBtn" : "input[value='Continue']",
   "assertCart" : ".order-summary-content",
-
   "qtyInput" : "input.qty-input",
   "updateCartButton" : "input[name='updatecart']",
   "totalPrice" : ".product-subtotal",
-
   "promoCode" : "input[name='discountcouponcode']",
   "promoBtn" : "input[value='Apply coupon']",
   "errorMsg" : ".message",
-
   "firstNameError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.FirstName']",
   "lastNameError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.LastName']",
   "emailError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.Email']",
@@ -84,7 +72,6 @@
   "streetError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.Address1']",
   "zipError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.ZipPostalCode']",
   "phoneNoError" : ".field-validation-error[data-valmsg-for='BillingNewAddress.PhoneNumber']",
-
   "confirmOrderDetails" : ".product-name",
   "assertProduct2" : "//h2[@class='product-title']//a[contains(text(),'14.1-inch Laptop')]",
   "addToCartBtn2" : "#add-to-cart-button-31",
@@ -92,18 +79,16 @@
   "CheckOrder" : ".details > :nth-child(2) > a",
   "OrderInfo" : "h1",
   "BillingEmail" :  "#BillingNewAddress_Email",
-
   "productRowsDetails" : "tr.cart-item-row",
   "subTotal" : "tbody tr:nth-child(1) td:nth-child(2) span:nth-child(1) span:nth-child(1)",
   "shipping" : "body > div:nth-child(4) > div:nth-child(1) > div:nth-child(5) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ol:nth-child(1) > li:nth-child(6) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > form:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > table:nth-child(1) > tbody:nth-child(1) > tr:nth-child(2) > td:nth-child(2)",
   "paymentFee" : "body > div:nth-child(4) > div:nth-child(1) > div:nth-child(5) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > ol:nth-child(1) > li:nth-child(6) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > form:nth-child(2) > div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > table:nth-child(1) > tbody:nth-child(1) > tr:nth-child(3) > td:nth-child(2)",
   "Total" : "span[class='product-price order-total'] strong",
-
   "pickUp" : "#PickUpInStore",
-
   "moneyOrder" : "tbody tr p:nth-child(2)",
   "continueMoneyOrder" : "input[class='button-1 payment-info-next-step-button']",
-
   "purchaseOrder" : "#PurchaseOrderNumber",
-  "continueWithPurchaseOrder" : "input[class='button-1 payment-info-next-step-button']"
+  "continueWithPurchaseOrder" : "input[class='button-1 payment-info-next-step-button']",
+  "order_details":".details > :nth-child(2) > a",
+  "order_details_area":".order-details-area"
 }

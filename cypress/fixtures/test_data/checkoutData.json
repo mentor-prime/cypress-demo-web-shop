@@ -41,14 +41,14 @@
     "email": "hassan.mehmood@test.com",
     "country": "Pakistan",
     "state": "Other (Non US)",
-    "city": "",
+    "city": " ",
     "address1": "123 Street",
     "zip": "74000",
     "phone": "03001234567"
   },
 
   "missingFirstNameInBillingAddressData": {
-    "firstName": "",
+    "firstName": " ",
     "lastName": "Mehmood",
     "email": "hassan.mehmood@test.com",
     "country": "Pakistan",
@@ -62,7 +62,7 @@
   "missingEmailInBillingAddressData": {
     "firstName": "Hassan",
     "lastName": "Mehmood",
-    "email": "",
+    "email": " ",
     "country": "Pakistan",
     "state": "Other (Non US)",
     "city": "Karachi",
@@ -73,7 +73,7 @@
 
   "missingLastNameInBillingAddressData": {
     "firstName": "Hassan",
-    "lastName": "",
+    "lastName": " ",
     "email": "hassan.mehmood@test.com",
     "country": "Pakistan",
     "state": "Other (Non US)",

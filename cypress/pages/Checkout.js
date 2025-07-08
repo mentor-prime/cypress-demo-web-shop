@@ -235,6 +235,42 @@ class Checkout{
         cy.get(CheckoutObjects.OrderInfo).should('have.text', 'Order information');
 }
 
+    static assertShippingAddress() {
+        cy.get(CheckoutObjects.assertShippingAddress).should('contain.text', 'Shipping address');
+    }
+
+    static verifyFirstNameFieldError() {
+        cy.get(CheckoutObjects.firstNameError).should('contain.text', 'First name is required');
+    }
+
+    static verifyEmailFieldError() {
+        cy.get(CheckoutObjects.emailError).should('contain.text', 'Email is required');
+    }
+
+    static verifyLastNameFieldError() {
+        cy.get(CheckoutObjects.lastNameError).should('contain.text', 'Last name is required');
+    }
+
+    static verifyCityFieldError() {
+        cy.get(CheckoutObjects.cityError).should('contain.text', 'City is required');
+    }
+
+    static clickOrderDetailsLink() {
+        cy.get(CheckoutObjects.order_details).click();
+    }
+
+    static verifyOrderDetailsVisible() {
+        cy.get(CheckoutObjects.order_details_area).should('be.visible');
+    }
+
+    static VerifyBillingEmailVisible(expectedEmail) {
+        cy.get(CheckoutObjects.BillingEmail).should((input) => {
+            const actualEmail = input.val().toLowerCase();
+            expect(actualEmail).to.eq(expectedEmail.toLowerCase());
+        });
+    }
+
+
 
 }
 

@@ -77,7 +77,7 @@ class MyAccount {
     }
 
     static clickBillingAdressContinueButton() {
-        cy.get(MyAccountObjects.billing_address_continue_button, ).click();
+        cy.get(MyAccountObjects.billing_address_continue_button).click();
     }
 
     static clickPaymentMethodContinueButton() {
