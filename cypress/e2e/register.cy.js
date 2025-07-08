@@ -189,4 +189,6 @@ describe("test", () => {
         registerPage.clickRegisterButton();
         registerPage.invalidEmailError();
     });
+
+
 });

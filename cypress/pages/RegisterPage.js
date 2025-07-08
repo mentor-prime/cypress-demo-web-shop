@@ -18,7 +18,21 @@ class RegisterPage {
     static accessRegistrationPage() {
         cy.visit("/register");
     }
+    static registerNewUser() {
+        const timestamp = Date.now();
+        const email = `user_${timestamp}@gmail.com`;
+        cy.visit("/register");
+        cy.get(RegisterPageObjects.gender_male).check();
+        cy.get(RegisterPageObjects.first_name).type(registerData.firstName);
+        cy.get(RegisterPageObjects.last_name).type(registerData.lastName);
+        cy.get(RegisterPageObjects.email).type(email);
+        cy.get(RegisterPageObjects.password).type(registerData.password);
+        cy.get(RegisterPageObjects.confirm_password).type(registerData.confirm_password);
+        cy.get(RegisterPageObjects.button_register).click();
+        cy.get(RegisterPageObjects.click_Continue).click();
+    }
 
+    
     // static selectGenderMale() {
     //     cy.get(RegisterPageObjects.select_gender).click();
     // }
@@ -222,6 +236,9 @@ class RegisterPage {
     static verifyOnRegistrationPage(){
         cy.url().should('eq', 'https://demowebshop.tricentis.com/register');
     }
+
+    // method for scenario_001
+
 }
 
 export default RegisterPage;

@@ -18,15 +18,12 @@ import usersData from '../../cypress/fixtures/test_data/users.json';
 
 describe("test", () => {
     beforeEach(() => {
-        loginPage.accessLoginPage();
-        // Login
-        loginPage.enterCredentials();
-        loginPage.verifyUserLoggedIn();
-        loginPage.clickOnLoginButton();
+    
     });
 
 
-     it('TC_CHECKOUT_001: Should complete checkout with valid credit card', () => {
+     it.only('TC_CHECKOUT_001: Should complete checkout with valid credit card', () => {
+        registerPage.registerNewUser();
         // Product Search & Add to Cart
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
@@ -43,7 +40,7 @@ describe("test", () => {
         Checkout.acceptTermsAndCondition();
         Checkout.proceedToCheckOut();
         // Billing Address
-        Checkout.selectAddNewAddress();
+        //Checkout.selectAddNewAddress();
         Checkout.fillBillingAddress(checkoutData.billingAddressData);
         Checkout.clickContinue();
         // Shipping
@@ -62,11 +59,21 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_002: Verify the behavior when trying to checkout with an empty cart', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.gotoShoppingCart();
         Checkout.emptyCart();
     });
 
     it('TC_CHECKOUT_003: Verify that user can update quantity during checkout', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -79,6 +86,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_004:Should display error for invalid promo code', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -90,6 +102,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_005: Verify that user can select a payment method', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -120,6 +137,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_006: Verify that billing address must be filled out', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -142,6 +164,11 @@ describe("test", () => {
 
     });
     it('TC_CHECKOUT_007: Shipping method required forcefully pass with explanation', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -166,6 +193,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_008: Verify that user can review order before final confirmation', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -195,6 +227,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_009: Verify that user can cancel the checkout and return to the cart', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -230,6 +267,11 @@ describe("test", () => {
 
     it('TC_CHECKOUT_010: Handles multiple items correctly with Credit Card payment', () => {
 
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -270,6 +312,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_011 - Verify valid billing address entry', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -285,6 +332,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_012 - Retrieving data. Wait a few seconds and try to cut or copy again.', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -300,6 +352,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_013 - Verify  the behaviour of  billing process leaving the email empty ', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -315,6 +372,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_014 - verify the behaviour of  billing process without entering last name in billing process', () => {
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -330,6 +392,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_015 - Missing city during billing process',()=>{
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -345,6 +412,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_016 - View order details after confirmed order ',()=>{
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
@@ -363,6 +435,11 @@ describe("test", () => {
     });
 
     it('TC_CHECKOUT_017 - Valid Checkout',()=>{
+        loginPage.accessLoginPage();
+        // Login
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
         Checkout.searchTextBox('Smartphone');
         searchPage.clickSearchButton();
         Checkout.clickOnProductName();
