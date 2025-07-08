@@ -11,7 +11,45 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import ShoppingCart from '../../cypress/pages/ShoppingCart';
 
-describe("test", () => {
+describe("Demo Web Shop Shopping Cart Tests", () => {
+    beforeEach(() => {
+        loginPage.accessApplication();
+        loginPage.accessLoginPage();
+    });
 
+    it("TC_ShoppingCart_001 - Valid checkout",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        ShoppingCart.validCheckout();
+    });
+
+    it("TC_ShoppingCart_002 - Continue shopping",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        ShoppingCart.validCheckout();
+        cy.log('Continue shopping')
+    });
+
+    it("TC_ShoppingCart_003 - Remove Item from Cart",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        shoppingCart.addtoShoopingCart();
+        ShoppingCart.itemRemoveble();
+    });
+
+    it("TC_ShoppingCart_004 - Updtae Qty on cart page",()=>{
+        loginPage.accessLoginPage();
+        loginPage.enterCredentials();
+        loginPage.verifyUserLoggedIn();
+        loginPage.clickOnLoginButton();
+        shoppingCart.increaseQuantity('2');
+    });
 });

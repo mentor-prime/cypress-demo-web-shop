@@ -1,3 +1,10 @@
 {
-  "a": true
+  "a": true,
+  "shoppingCart_hyperlink" : ".ico-cart > .cart-label",
+  "checkbox_services" : "#termsofservice",
+  "checkoutButton" : "#checkout",
+  "removing_item_checkbox" : ".remove-from-cart > input",
+  "updateCart_button" : ".update-cart-button",
+  "shoppingCart_ATCbutton" : "#add-to-cart-button-2",
+  "quantity_shoppingcart" : "#addtocart_2_EnteredQuantity"
 }
