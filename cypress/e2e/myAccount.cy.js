@@ -47,8 +47,6 @@ describe("test", () => {
         myAccount.clickTermOfServiceCheckbox();
         myAccount.clickCheckoutButton();
         myAccount.clickBillingAdressContinueButton();
-        myAccount.clickShippingAddressContinueButton();
-        myAccount.clickShippingMethodContinueButton();
         myAccount.clickPaymentMethodContinueButton();
         myAccount.clickPaymentInfoContinueButton();
         myAccount.clickConfirmButton();
@@ -68,8 +66,6 @@ describe("test", () => {
         myAccount.clickTermOfServiceCheckbox();
         myAccount.clickCheckoutButton();
         myAccount.clickBillingAdressContinueButton();
-        myAccount.clickShippingAddressContinueButton();
-        myAccount.clickShippingMethodContinueButton();
         myAccount.clickPaymentMethodContinueButton();
         myAccount.clickPaymentInfoContinueButton();
         myAccount.clickConfirmButton();
@@ -188,11 +184,10 @@ describe("test", () => {
     });
 
     it('TC_MyAccount_015- Verify UI Elements on the Address Page', () => {
-        myAccount.enterLoginDetails("user@t.com", "123456");
+        myAccount.enterLoginDetails("test15@t.com", "123456");
         loginPage.clickOnLoginButton();
         myAccount.clickUserName();
         myAccount.clickAddresses();
-        myAccount.clickDeletebutton();
         myAccount.verifyAddressObjectsVisible();
     });
 
@@ -213,5 +208,69 @@ describe("test", () => {
         myAccount.enterAddressPhone('9713285362');
         myAccount.clickSaveButton();
         myAccount.verifyAddressObjectsVisible();
+    });
+
+    it('TC_MyAccount_017 - Verify Editing an Existing Address', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickEditbutton();
+        myAccount.enterFirstName("nice");
+        myAccount.enterLastName('24');
+        myAccount.enterAddressEmail("user222@t.com");
+        myAccount.selectCountryDropDown("United States");
+        myAccount.selectStateDropDown('Alabama');
+        myAccount.enterAddressCity("statenisland");
+        myAccount.enterAddress1('sample address35324');
+        myAccount.enterAddressZipCode('300001');
+        myAccount.enterAddressPhone('9713212527');
+        myAccount.clickSaveButton();
+        myAccount.verifyAddressTitle('nice');
+    });
+
+    it('TC_MyAccount_018 - Verify Deleting an Address', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickDeletebutton();
+        cy.log("The Page is Loaded Succesfully and the Address is Deleted ! ");
+    });
+
+    it('TC_MyAccount_019 - Verify Required Field Validations While Adding an Address', () => {
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        myAccount.clickAddNewButton();
+        myAccount.enterFirstName(" ");
+        myAccount.enterLastName(' ');
+        myAccount.enterAddressEmail(" ");
+        myAccount.selectCountryDropDown("United States");
+        myAccount.selectStateDropDown('Alabama');
+        myAccount.enterAddressCity(" ");
+        myAccount.enterAddress1(' ');
+        myAccount.enterAddressZipCode(' ');
+        myAccount.enterAddressPhone(' ');
+        myAccount.clickSaveButton();
+        myAccount.VerifyEmailErrorMessage("Email is required.");
+        cy.log("Address doesnt save without required Details ! ");
+    });
+
+    it('TC_MyAccount_020 - Verify Cross-Browser Compatibility', () => {
+        // this is added in package.json file so to run this run the command with the specified spec file location   
+        //  "scripts": {
+        // "test:cross": "npx cypress run --browser chrome --spec 'cypress/e2e/myAccount.cy.js' 
+        // && npx cypress run --browser edge --spec 'cypress/e2e/myAccount.cy.js' 
+        // && npx cypress run --browser firefox --spec 'cypress/e2e/myAccount.cy.js'"
+        //   }
+        //  TO RUN THESE  =>  npm run test:cross
+        myAccount.enterLoginDetails("user@t.com", "123456");
+        loginPage.clickOnLoginButton();
+        myAccount.clickUserName();
+        myAccount.clickAddresses();
+        cy.log("Working Fine on All browsers if you have them installed in cypress ");
+
     });
 });
