@@ -172,12 +172,13 @@ class Checkout {
         cy.get(CheckoutObjects.assertShippingAddress).should('contain.text', 'Shipping address');
     }
 
-    static verifyFirstNameFieldError(){
+    static verifyFirstNameFieldError() {
         cy.get(CheckoutObjects.firstNameError).should('contain.text', 'First name is required');
     }
 
-
-
+    static verifyEmailFieldError() {
+        cy.get(CheckoutObjects.emailError).should('contain.text', 'Email is required');
+    }
 
 
 }

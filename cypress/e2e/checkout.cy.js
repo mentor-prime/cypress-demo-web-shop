@@ -147,4 +147,19 @@ describe("test", () => {
         Checkout.clickContinue();
         Checkout.verifyFirstNameFieldError();
     });
+
+    it('TC_CHECKOUT_013 - Verify  the behaviour of  billing process leaving the email empty ',()=>{
+        Checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        Checkout.clickOnProductName();
+        Checkout.clickOnAddtoCart();
+        Checkout.gotoShoppingCart();
+        Checkout.verifyShippingOptionsVisible();
+        Checkout.acceptTermsAndCondition();
+        Checkout.proceedToCheckOut();
+        Checkout.selectAddNewAddress();
+        Checkout.fillBillingAddress(checkoutData.missingEmailInBillingAddressData);
+        Checkout.clickContinue();
+        Checkout.verifyEmailFieldError();
+    });
 });
