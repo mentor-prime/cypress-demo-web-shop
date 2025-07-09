@@ -41,6 +41,7 @@ class ShoppingCart {
     }
 
     static addaProductToCart() {
+        cy.get(ShoppingCartObjects.itembox).first().click();
         cy.get(ShoppingCartObjects.searchitems_result).each((box) => {
             const button = box.find(ShoppingCartObjects.addtocart_productBox);
 

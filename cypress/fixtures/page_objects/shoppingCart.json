@@ -7,8 +7,9 @@
   "updateCart_button" : ".update-cart-button",
   "shoppingCart_ATCbutton" : "#add-to-cart-button-2",
   "quantity_shoppingcart" : "#addtocart_2_EnteredQuantity",
-  "addtocart_productBox" : ".product-box-add-to-cart-button",
-  "searchitems_result": ".search-results .item-box",
+  "addtocart_productBox" : ".add-to-cart-button",
+  "itembox" : ".item-box",
+  "searchitems_result": ".product-details-page",
   "searchitems" : "#small-searchterms",
   "search_button" : "form > .button-1"
 }

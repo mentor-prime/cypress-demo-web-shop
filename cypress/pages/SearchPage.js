@@ -137,13 +137,34 @@ class SearchPage {
     static selectManufacturerDropDown(categoryValue) {
         cy.get(SearchPageObjects.manufacturer).select(categoryValue);
     }
-    static getRandomItemFromCategory(categoryName, items) {
-        const category = items[categoryName];
-        if (category.subcategories) {
-            const allSubItems = Object.values(category.subcategories).flat();
-            return allSubItems[Math.floor(Math.random() * allSubItems.length)];
+        static getRandomItemFromCategory(categoryName, items) {
+
+        // First, check if the entered name is a top-level category
+        if (items[categoryName]) {
+            const category = items[categoryName];
+
+            // If the category has subcategories, combine all items from all subcategories
+            if (category.subcategories) {
+                const allSubItems = Object.values(category.subcategories).flat();
+                return allSubItems[Math.floor(Math.random() * allSubItems.length)];
+            }
+
+            // Otherwise, pick randomly from the items in the category
+            if (category.items) {
+                return category.items[Math.floor(Math.random() * category.items.length)];
+            }
         }
-        return category.items[Math.floor(Math.random() * category.items.length)];
+
+        // If not a top-level category, check all subcategories in all categories
+        for (const cat of Object.values(items)) {
+            if (cat.subcategories && cat.subcategories[categoryName]) {
+                const subItems = cat.subcategories[categoryName];
+                return subItems[Math.floor(Math.random() * subItems.length)];
+            }
+        }
+
+        // If nothing matches, return null or handle as needed
+        return null;
     }
 
     static searchAndAddRandomItem(categoryName, searchitems) {
