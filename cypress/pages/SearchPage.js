@@ -11,6 +11,7 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import searchitems from '../fixtures/searchitems.json';
 
 class SearchPage {
     static verifySearchVisible() {
@@ -44,15 +45,6 @@ class SearchPage {
 
     static typeInSearchTextBox(text) {
         cy.get(SearchPageObjects.search_textbox).type(text);
-    }
-    
-    static getRandomItemFromCategory(categoryName, items) {
-        const category = items[categoryName];
-        if (category.subcategories) {
-            const allSubItems = Object.values(category.subcategories).flat();
-            return allSubItems[Math.floor(Math.random() * allSubItems.length)];
-        }
-        return category.items[Math.floor(Math.random() * category.items.length)];
     }
 
     static clickSearchButton() {
@@ -144,6 +136,20 @@ class SearchPage {
 
     static selectManufacturerDropDown(categoryValue) {
         cy.get(SearchPageObjects.manufacturer).select(categoryValue);
+    }
+    static getRandomItemFromCategory(categoryName, items) {
+        const category = items[categoryName];
+        if (category.subcategories) {
+            const allSubItems = Object.values(category.subcategories).flat();
+            return allSubItems[Math.floor(Math.random() * allSubItems.length)];
+        }
+        return category.items[Math.floor(Math.random() * category.items.length)];
+    }
+
+    static searchAndAddRandomItem(categoryName, searchitems) {
+        const randomItem = SearchPage.getRandomItemFromCategory(categoryName, searchitems);
+        cy.get('#small-searchterms').clear().type(randomItem);
+        cy.get('form > .button-1').click();
     }
 }
 

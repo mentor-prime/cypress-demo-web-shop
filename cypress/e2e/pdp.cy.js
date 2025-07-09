@@ -11,6 +11,7 @@ import searchPage from '../../cypress/pages/SearchPage';
 import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
+import searchitems from '../fixtures/searchitems.json';
 
 describe("test", () => {
     beforeEach('', () => {
@@ -146,10 +147,7 @@ describe("test", () => {
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        cy.fixture('searchitems.json').then((items) => {
-        const randomItem = searchPage.getRandomItemFromCategory('Computers', items);
-        cy.get('#small-searchterms').type(randomItem);
-        cy.get('form > .button-1').click();});
+        searchPage.searchAndAddRandomItem('Electronics',searchitems);
         shoppingCart.addaProductToCart();
         //pdp.addRelatedProductsToCart();
     });
