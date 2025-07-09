@@ -37,6 +37,11 @@ class ShoppingCart {
         cy.get(ShoppingCartObjects.quantity_shoppingcart).clear().type(num);
         cy.get(ShoppingCartObjects.shoppingCart_ATCbutton).click();
     }
+    static verifyTermsErrorMessageDisplayed() {
+        cy.get(ShoppingCartObjects.termsErrorMessageBox).should('contain.text', 'Please accept the terms of service before the next step.');
+        console.log('Verifying terms error message is displayed');
+    }
 }
+
 
 export default ShoppingCart;

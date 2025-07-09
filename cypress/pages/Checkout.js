@@ -22,6 +22,12 @@ class Checkout{
         cy.get(CheckoutObjects.searchBoxText).clear().type(searchTerm);
     }
     static clickOnProductName() {
+        cy.get(CheckoutObjects.ProductName).click();
+    }
+    static assertProductName(){
+        cy.get(CheckoutObjects.assertProductName).should('contain.text', 'Smartphone');
+    }
+    static clickOnProductNameFromCart() {
         cy.get(CheckoutObjects.assertProductName).click();
     }
     static clickOnAddtoCart() {
