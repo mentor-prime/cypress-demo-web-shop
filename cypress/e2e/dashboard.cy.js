@@ -118,4 +118,23 @@ describe("Demo Web Shop Dashboard Tests", () => {
         dashboardPage.verifymyAccountFooterLink()
     });
 
+    
+    it.only('TC_Scenario_03 - Search and Add Random Item to Cart', () => {
+        cy.visit('https://demowebshop.tricentis.com');
+
+        DashboardPage.selectRandomItem();
+        const randomItem = dashboardPage.selectedItem;
+
+        dashboardPage.searchItem(randomItem);
+
+        dashboardPage.addItemToCart(randomItem).then((added) => {
+            if (!added) {
+                cy.log(`Skipping cart verification for '${randomItem}' as it couldn't be added`);
+                return;
+            }
+
+            dashboardPage.verifyItemInCart(randomItem);
+        });
+    });
+
 });

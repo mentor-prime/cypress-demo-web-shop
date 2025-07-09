@@ -138,22 +138,6 @@ class SearchPage {
         cy.get(SearchPageObjects.manufacturer).select(categoryValue);
     }
 
-    static getRandomItemFromCategory(categoryName, searchitems) {
-        const category = searchitems[categoryName];
-        if (category.subcategories) {
-            const allSubItems = Object.values(category.subcategories).flat();
-            return allSubItems[Math.floor(Math.random() * allSubItems.length)];
-        }
-        return category.searchitems[Math.floor(Math.random() * category.searchitems.length)];
-    }
-
-    static searchAndAddRandomItem(categoryName, searchitems) {
-        const randomItem = SearchPage.getRandomItemFromCategory(categoryName, searchitems);
-        cy.get('#small-searchterms').clear().type(randomItem);
-        cy.get('form > .button-1').click();
-    }
-
-
 }
 
 export default SearchPage;

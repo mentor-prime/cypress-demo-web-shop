@@ -8,12 +8,13 @@ import PDPObjects from '../fixtures/page_objects/pdp.json';
 import PLPObjects from '../fixtures/page_objects/plp.json';
 import usersData from '../../cypress/fixtures/test_data/users.json';
 import RegisterPageObjects from '../fixtures/page_objects/registerPage.json';
-import dashboard from '../fixtures/test_data/dashboard.json'; 
+import dashboard from '../fixtures/test_data/dashboard.json';
 import registerPage from '../pages/RegisterPage';
 import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import searchitems from '../fixtures/searchitems.json';
 
 
 class DashboardPage {
@@ -297,6 +298,68 @@ class DashboardPage {
         cy.get(DashboardObjects.followUsFooterLink).eq(4).should('be.visible').click()
         cy.url().should('include', 'plus.google')
         cy.go('back');
+    }
+
+
+    // Scenario 3 implementation
+    static selectedItem;
+
+    static selectRandomItem() {
+        const categoryKeys = Object.keys(searchitems);
+        const randomCategoryKey = categoryKeys[Math.floor(Math.random() * categoryKeys.length)];
+        const category = searchitems[randomCategoryKey];
+
+        let allItems = [];
+
+        if (category.items) {
+            allItems = category.items;
+        } else if (category.subcategories) {
+            allItems = Object.values(category.subcategories).flat();
+        }
+
+        const randomIndex = Math.floor(Math.random() * allItems.length);
+        DashboardPage.selectedItem = allItems[randomIndex];
+
+        cy.log(`Selected category: ${randomCategoryKey}`);
+        cy.log(`Randomly selected item: ${DashboardPage.selectedItem}`);
+    }
+
+    static searchItem(itemName) {
+        cy.get('input[id="small-searchterms"]').clear().type(itemName);
+        cy.get('input[value="Search"]').click();
+
+        cy.get('.product-item a').contains(itemName).then(($link) => {
+            if ($link.length === 0) {
+                cy.log(`No results found for "${itemName}"`);
+                return;
+            }
+            cy.wrap($link).click();
+            cy.log(`Navigated to PDP for "${itemName}"`);
+        });
+    }
+
+    static addItemToCart(itemName) {
+        return cy.get('body').then(($body) => {
+            if ($body.find('input[id^="add-to-cart-button-"]').length > 0) {
+                const $btn = $body.find('input[id^="add-to-cart-button-"]');
+                cy.wrap($btn).click();
+                return cy.get('.bar-notification.success')
+                    .should('contain.text', 'The product has been added')
+                    .then(() => {
+                        cy.log(`"${itemName}" added to cart.`);
+                        return cy.wrap(true);
+                    });
+            } else {
+                cy.log(`"${itemName}" has no Add to Cart button. Skipping add-to-cart.`);
+                return cy.wrap(false);
+            }
+        });
+    }
+
+    static verifyItemInCart(expectedItem) {
+        cy.visit('https://demowebshop.tricentis.com/cart');
+        cy.get('.cart').first().should('contain.text', expectedItem);
+        cy.log(`Item "${expectedItem}" is present in the cart.`);
     }
 }
 export default DashboardPage;

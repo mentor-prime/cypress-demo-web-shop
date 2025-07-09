@@ -41,7 +41,6 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_004 - Users should be able to press Enter to search.', () => {
         searchPage.typeInSearchTextBox("Mouse");
         searchPage.searchUsingEnter();
-        searchPage.searchAndAddRandomItem('Electronics',searchitems);
     });
 
     it('TC_SEARCH_005- Verify search results for valid queries.', () => {
@@ -52,8 +51,6 @@ describe("Demo Web Shop Search Tests", () => {
 
     it('TC_SEARCH_006 - Verify clicking a search result should navigate to the correct product page.', () => {
         searchPage.searched_Product('laptop');
-        searchPage.searchAndAddRandomItem('Electronics',searchitems);
-
     });
 
     it('TC_SEARCH_007 - Verify searching for a non-existent product should return an appropriate message.', () => {
@@ -97,7 +94,6 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_015 - Verify system should handle repeated queries properly.', () => {
         searchPage.searched_Product('lap');
         searchPage.searched_Product('lap');
-        searchPage.searchAndAddRandomItem('Electronics',searchitems);
     });
 
     it('TC_SEARCH_016 - Verify System should suggest products as the user types.', () => {
@@ -144,7 +140,7 @@ describe("Demo Web Shop Search Tests", () => {
         cy.log(" CYPRESS DOESNT ALLOW MULTIPLE BROWSERS SO CAN OPEN MULTIPLE AT SAME TIME");
     });
 
-    it('TC_SEARCH_022 - Verify results are filtered by manufacturers by selecting a manufacturer',()=>{
+    it('TC_SEARCH_022 - Verify results are filtered by manufacturers by selecting a manufacturer', () => {
         searchPage.typeInSearchTextBox("Desktop");
         searchPage.clickSearchButton();
         searchPage.advancedSearchCheckBox();
