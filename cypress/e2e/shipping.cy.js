@@ -150,5 +150,28 @@ describe("test", () => {
             shipping.verifyEstimatedShippingTime();
       });
 
-
+      it('TC_SHIPPING_010 - Verify that free shipping is applied when applicable',()=>{
+            checkout.searchTextBox('Smartphone');
+            searchPage.clickSearchButton();
+            checkout.clickOnProductName();
+            checkout.clickOnAddtoCart();
+            checkout.gotoShoppingCart();
+            checkout.assertShoppingCartPage();
+            checkout.selectCountry('Pakistan');
+            checkout.selectState('Other (Non US)');
+            checkout.enterZipCode('74500');
+            checkout.verifyShippingOptionsVisible();
+            checkout.acceptTermsAndCondition();
+            checkout.proceedToCheckOut();
+            checkout.selectAddNewAddress();
+            checkout.fillBillingAddress(checkoutData.billingAddressData);
+            checkout.clickContinue();
+            checkout.clickContinueShippingSave();
+            checkout.selectShippingMethod('Next Day Air (0.00)');
+            checkout.clickContinueShippingMethod()
+            checkout.clickContinuePaymentMethod();
+            checkout.ContinuePayment();
+            checkout.confirmOrder();
+            shipping.verifyShippingFree();
+      });
 });

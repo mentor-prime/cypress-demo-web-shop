@@ -18,6 +18,10 @@ class Shipping {
         cy.get(ShippingObjects.estimate_shipping).should('be.visible');
     }
 
+    static verifyShippingFree(){
+        cy.get(ShippingObjects.shipping_price).should('contain.text', '0.00');
+    }
+
 }
 
 export default Shipping;
