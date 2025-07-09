@@ -34,6 +34,10 @@ class Shipping {
     static clickOnContinuePaymentMethod() {
         cy.get(ShippingObjects.shipping_method_continue_button).click();
     }
+
+    static verifyCreditCardIsSelected() {
+        cy.get(CheckoutObjects.creditCard).should('be.checked');
+    }
 }
 
 export default Shipping;

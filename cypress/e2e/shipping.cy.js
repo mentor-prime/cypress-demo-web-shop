@@ -193,11 +193,40 @@ describe("test", () => {
             checkout.clickContinue();
             shipping.clickInStorePickUp();
             checkout.clickContinueShippingMethod();
-            checkout.selectPaymentMethod('Check');
+            checkout.selectPaymentMethod('Credit Card');
+            shipping.clickOnContinuePaymentMethod();
             // this will fail because its  always giving eroor
             // checkout.clickContinuePaymentMethod();
 
       });
-
       
+      it('TC_SHIPPING_012 - Verify user is able to select Credit Card as their payment option',()=>{
+            checkout.searchTextBox('Smartphone');
+            searchPage.clickSearchButton();
+            checkout.clickOnProductName();
+            checkout.clickOnAddtoCart();
+            checkout.gotoShoppingCart();
+            checkout.assertShoppingCartPage();
+            checkout.selectCountry('Pakistan');
+            checkout.selectState('Other (Non US)');
+            checkout.enterZipCode('74500');
+            checkout.clickEstimateShipping();
+            checkout.verifyShippingOptionsVisible();
+            checkout.acceptTermsAndCondition();
+            checkout.proceedToCheckOut();
+            checkout.selectAddNewAddress();
+            checkout.fillBillingAddress(checkoutData.billingAddressData);
+            checkout.clickContinue();
+            checkout.clickContinueShippingSave();
+            checkout.selectShippingMethod('Next Day Air');
+            checkout.clickContinueShippingMethod();
+            checkout.selectPaymentMethod('Credit Card');
+            shipping.verifyCreditCardIsSelected();
+            shipping.clickOnContinuePaymentMethod();
+            checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
+            checkout.ContinueViaCard();
+            checkout.confirmOrder();
+            checkout.clickConfirmOrder();
+      });
+
 });
