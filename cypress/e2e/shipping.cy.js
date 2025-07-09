@@ -169,7 +169,7 @@ describe("test", () => {
             checkout.clickContinueShippingSave();
             checkout.selectShippingMethod('Next Day Air (0.00)');
             checkout.clickContinueShippingMethod()
-            checkout.clickContinuePaymentMethod();
+            shipping.clickOnContinuePaymentMethod();
             checkout.ContinuePayment();
             checkout.confirmOrder();
             shipping.verifyShippingFree();
@@ -225,7 +225,7 @@ describe("test", () => {
             checkout.selectShippingMethod('Next Day Air');
             checkout.clickContinueShippingMethod();
             checkout.selectPaymentMethod('Credit Card');
-            shipping.verifyCreditCardIsSelected();
+            shipping.verifyPaymentMethodIsSelected('Credit Card');
             shipping.clickOnContinuePaymentMethod();
             checkout.PaymentViaCreditCard(checkoutData.creditCardDetails);
             checkout.ContinueViaCard();

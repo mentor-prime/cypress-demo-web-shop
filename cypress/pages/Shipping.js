@@ -48,7 +48,7 @@ class Shipping {
     }
 
     static verifyPaymentInfoMessage(){
-        cy.get(ShippingObjects.payment_info).should('be.visible');
+        cy.get(ShippingObjects.payment_info).should('be.visible')
     }
 
 }
