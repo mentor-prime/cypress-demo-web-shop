@@ -14,6 +14,10 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class Shipping {
 
+    static verifyEstimatedShippingTime(){
+        cy.get(ShippingObjects.estimate_shipping).should('be.visible');
+    }
+
 }
 
 export default Shipping;

@@ -1,3 +1,4 @@
 {
-  "a": true
+  "a": true,
+  "estimate_shipping":".shipping-results > :nth-child(1)"
 }
