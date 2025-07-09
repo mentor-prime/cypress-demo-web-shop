@@ -71,4 +71,21 @@ describe("Demo Web Shop Shopping Cart Tests", () => {
         });
     });
 
+   it('TC_ShoppingCart_007: moving to checkout without agreeing to the terms and conditions', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        // Shopping Cart
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.selectCountry('Pakistan');
+        checkout.selectState('Other (Non US)');
+        checkout.enterZipCode('74500');
+        checkout.clickEstimateShipping();
+        checkout.verifyShippingOptionsVisible();
+        checkout.proceedToCheckOut();
+        shoppingCart.verifyTermsErrorMessageDisplayed();
+    });
+
 });
