@@ -191,12 +191,16 @@ describe("test", () => {
             checkout.selectAddNewAddress();
             checkout.fillBillingAddress(checkoutData.billingAddressData);
             checkout.clickContinue();
-            shipping.clickInStorePickUp();
+            checkout.clickContinueShippingSave();
+            checkout.selectShippingMethod('Next Day Air');
             checkout.clickContinueShippingMethod();
-            checkout.selectPaymentMethod('Credit Card');
+            checkout.selectPaymentMethod('Check');
+            shipping.verifyPaymentMethodIsSelected('Check');
             shipping.clickOnContinuePaymentMethod();
-            // this will fail because its  always giving eroor
-            // checkout.clickContinuePaymentMethod();
+            shipping.verifyPaymentInfoMessage();
+            checkout.ContinuePayment();
+            checkout.confirmOrder();
+            checkout.clickConfirmOrder();
 
       });
       

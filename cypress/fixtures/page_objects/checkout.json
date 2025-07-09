@@ -43,7 +43,7 @@
   "Check_MoneyOrder" : "input#paymentmethod_1",
   "creditCard" : "input#paymentmethod_2",
   "purchaseOrderBtn" : "input#paymentmethod_3",
-  "continuePayment" : "#payment-method-buttons-container > .button-1",
+  "continuePayment" : "input[class='button-1 payment-method-next-step-button']",
   "paymentConfirmationText_COD" : "td > p",
   "continuePaymentInfo" : "#payment-info-buttons-container > .button-1",
   "cardType" : "#CreditCardType",

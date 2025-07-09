@@ -35,9 +35,22 @@ class Shipping {
         cy.get(ShippingObjects.shipping_method_continue_button).click();
     }
 
-    static verifyCreditCardIsSelected() {
-        cy.get(CheckoutObjects.creditCard).should('be.checked');
+    static verifyPaymentMethodIsSelected(method) {
+        if (method === 'COD') {
+            cy.get(CheckoutObjects.COD).should('be.checked');
+        } else if (method === 'Check') {
+            cy.get(CheckoutObjects.Check_MoneyOrder).should('be.checked');
+        } else if (method === 'Credit Card') {
+            cy.get(CheckoutObjects.creditCard).should('be.checked');
+        } else if (method === 'Purchase Order') {
+            cy.get(CheckoutObjects.purchaseOrderBtn).should('be.checked');
+        }
     }
+
+    static verifyPaymentInfoMessage(){
+        cy.get(ShippingObjects.payment_info).should('be.visible');
+    }
+
 }
 
 export default Shipping;
