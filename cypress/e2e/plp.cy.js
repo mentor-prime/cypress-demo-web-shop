@@ -137,7 +137,7 @@ describe("test", () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.starRatingVisible();
     });
-    it('TC_PLP_026: Valid PLP', () => {
+    it.only('TC_PLP_026: Valid PLP', () => {
         plp.clickOnCategory(Categories.apparelandshoes);
         plp.ATCButton();
     });

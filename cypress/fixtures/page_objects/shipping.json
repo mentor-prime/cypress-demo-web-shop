@@ -1,3 +1,4 @@
 {
-  "a": true
+  "a": true,
+  "pickup" : "#PickUpInStore"
 }
