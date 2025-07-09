@@ -128,7 +128,7 @@ class Checkout{
     }
 
     static clickContinuePaymentMethod() {
-        cy.get(CheckoutObjects.continuePayment).click();
+        cy.get('#shipping-buttons-container > .button-1').click();
     }
 
     static PaymentViaCreditCard(cardData) {

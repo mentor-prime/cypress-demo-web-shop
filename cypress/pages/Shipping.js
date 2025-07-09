@@ -16,6 +16,31 @@ class Shipping {
     static instorecheckbox(){
         cy.get(ShippingObjects.pickup).check();
     }
+
+    static verifyEstimatedShippingTime() {
+        cy.get(ShippingObjects.estimate_shipping).should('be.visible');
+    }
+
+    static verifyShippingFree() {
+        cy.get(ShippingObjects.shipping_price).should('contain.text', '0.00');
+    }
+
+    static selectExistingAddress() {
+        cy.get(CheckoutObjects.shippingAddressDropdown).select(1); // 0 = first, 1 = second
+    }
+
+    static clickInStorePickUp() {
+        cy.get(CheckoutObjects.pickUp).click();
+        cy.get(ShippingObjects.in_store_pickup_continue).click();
+    }
+
+    static clickOnContinuePaymentMethod() {
+        cy.get(ShippingObjects.shipping_method_continue_button).click();
+    }
+
+    static verifyCreditCardIsSelected() {
+        cy.get(CheckoutObjects.creditCard).should('be.checked');
+    }
 }
 
 export default Shipping;

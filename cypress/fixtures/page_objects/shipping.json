@@ -1,4 +1,8 @@
 {
   "a": true,
-  "pickup" : "#PickUpInStore"
+  "pickup" : "#PickUpInStore",
+  "estimate_shipping":".shipping-results > :nth-child(1)",
+  "shipping_price":":nth-child(2) > .cart-total-right > .nobr > .product-price",
+  "in_store_pickup_continue":"#shipping-buttons-container > .button-1",
+  "shipping_method_continue_button":"#payment-method-buttons-container > .button-1"
 }
