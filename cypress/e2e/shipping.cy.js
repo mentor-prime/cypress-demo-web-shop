@@ -156,4 +156,23 @@ describe("test", () => {
             checkout.clickContinueShippingSave();
             cy.log('Shipping Method is auto Seclected');
       });
+
+      it('TC_SHIPPING_006 - Shipping Address Verification', () => {
+            checkout.searchTextBox('Smartphone');
+            searchPage.clickSearchButton();
+            checkout.clickOnProductName();
+            checkout.clickOnAddtoCart();
+            checkout.gotoShoppingCart();
+            checkout.assertShoppingCartPage();
+            checkout.selectCountry('Pakistan');
+            checkout.selectState('Other (Non US)');
+            checkout.enterZipCode('74500');
+            checkout.clickEstimateShipping();
+            checkout.verifyShippingOptionsVisible();
+            checkout.acceptTermsAndCondition();
+            checkout.proceedToCheckOut();
+            checkout.selectAddNewAddress();
+            checkout.fillBillingAddress(checkoutData.invalidShippingAddressData);
+            cy.log('There is valiation on empty field but not on wrong address');
+      });
 });
