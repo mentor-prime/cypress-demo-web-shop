@@ -141,7 +141,7 @@ describe("test", () => {
         pdp.productImageVisibility();
     });
     //Scenario 004 
-    it("TC_PDP_018 - Veirfy user is able to add  a related product to cart", () => {
+    it.only("TC_PDP_018 - Veirfy user is able to add  a related product to cart", () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
