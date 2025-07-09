@@ -52,4 +52,9 @@ describe("Demo Web Shop Shopping Cart Tests", () => {
         loginPage.clickOnLoginButton();
         shoppingCart.increaseQuantity('2');
     });
+
+     it('TC_ShoppingCart_005: Verify the behavior when trying to checkout with an empty cart', () => {
+        checkout.gotoShoppingCart();
+        checkout.emptyCart();
+    });
 });
