@@ -14,14 +14,26 @@ import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class Shipping {
 
-    static verifyEstimatedShippingTime(){
+    static verifyEstimatedShippingTime() {
         cy.get(ShippingObjects.estimate_shipping).should('be.visible');
     }
 
-    static verifyShippingFree(){
+    static verifyShippingFree() {
         cy.get(ShippingObjects.shipping_price).should('contain.text', '0.00');
     }
 
+    static selectExistingAddress() {
+        cy.get(CheckoutObjects.shippingAddressDropdown).select(1); // 0 = first, 1 = second
+    }
+
+    static clickInStorePickUp() {
+        cy.get(CheckoutObjects.pickUp).click();
+        cy.get(ShippingObjects.in_store_pickup_continue).click();
+    }
+
+    static clickOnContinuePaymentMethod() {
+        cy.get(ShippingObjects.shipping_method_continue_button).click();
+    }
 }
 
 export default Shipping;

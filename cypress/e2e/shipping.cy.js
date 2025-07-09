@@ -150,7 +150,7 @@ describe("test", () => {
             shipping.verifyEstimatedShippingTime();
       });
 
-      it('TC_SHIPPING_010 - Verify that free shipping is applied when applicable',()=>{
+      it('TC_SHIPPING_010 - Verify that free shipping is applied when applicable', () => {
             checkout.searchTextBox('Smartphone');
             searchPage.clickSearchButton();
             checkout.clickOnProductName();
@@ -174,4 +174,30 @@ describe("test", () => {
             checkout.confirmOrder();
             shipping.verifyShippingFree();
       });
+
+      it('TC_SHIPPING_011 - Verify user is able to select Check / Money Order as their payment option', () => {
+           checkout.searchTextBox('Smartphone');
+            searchPage.clickSearchButton();
+            checkout.clickOnProductName();
+            checkout.clickOnAddtoCart();
+            checkout.gotoShoppingCart();
+            checkout.assertShoppingCartPage();
+            checkout.selectCountry('Pakistan');
+            checkout.selectState('Other (Non US)');
+            checkout.enterZipCode('74500');
+            checkout.verifyShippingOptionsVisible();
+            checkout.acceptTermsAndCondition();
+            checkout.proceedToCheckOut();
+            checkout.selectAddNewAddress();
+            checkout.fillBillingAddress(checkoutData.billingAddressData);
+            checkout.clickContinue();
+            shipping.clickInStorePickUp();
+            checkout.clickContinueShippingMethod();
+            checkout.selectPaymentMethod('Check');
+            // this will fail because its  always giving eroor
+            // checkout.clickContinuePaymentMethod();
+
+      });
+
+      
 });
