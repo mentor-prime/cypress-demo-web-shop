@@ -60,19 +60,19 @@ class SearchPage {
         cy.log('ENTER IS PRESSED');
     }
 
-    static autoSugguestion_OptionVisible(textObject){
+    static autoSugguestion_OptionVisible(textObject) {
         cy.get(SearchPageObjects.search_textbox).type(textObject);
         cy.get(SearchPageObjects.auto_sugguestion).should('be.visible');
     }
 
-    static advanceSearched_PriceTag(num1,num2){
+    static advanceSearched_PriceTag(num1, num2) {
         cy.get(SearchPageObjects.advanceBox_Checkbox).check();
         cy.get(SearchPageObjects.priceRange_From).type(num1);
         cy.get(SearchPageObjects.priceRange_TO).type(num2);
         cy.get(SearchPageObjects.advance_SearchButton).click();
     }
 
-    static advanceSearched_categorySelection(textObject){
+    static advanceSearched_categorySelection(textObject) {
         cy.get(SearchPageObjects.advanceBox_Checkbox).check();
         cy.get(SearchPageObjects.categorySelection).select(textObject);
         cy.get(SearchPageObjects.advance_SearchButton).click();
@@ -137,33 +137,25 @@ class SearchPage {
     static selectManufacturerDropDown(categoryValue) {
         cy.get(SearchPageObjects.manufacturer).select(categoryValue);
     }
-        static getRandomItemFromCategory(categoryName, items) {
+    
+    static getRandomItemFromCategory(categoryName, items) {
 
-        // First, check if the entered name is a top-level category
         if (items[categoryName]) {
             const category = items[categoryName];
-
-            // If the category has subcategories, combine all items from all subcategories
             if (category.subcategories) {
                 const allSubItems = Object.values(category.subcategories).flat();
                 return allSubItems[Math.floor(Math.random() * allSubItems.length)];
             }
-
-            // Otherwise, pick randomly from the items in the category
             if (category.items) {
                 return category.items[Math.floor(Math.random() * category.items.length)];
             }
         }
-
-        // If not a top-level category, check all subcategories in all categories
         for (const cat of Object.values(items)) {
             if (cat.subcategories && cat.subcategories[categoryName]) {
                 const subItems = cat.subcategories[categoryName];
                 return subItems[Math.floor(Math.random() * subItems.length)];
             }
         }
-
-        // If nothing matches, return null or handle as needed
         return null;
     }
 
