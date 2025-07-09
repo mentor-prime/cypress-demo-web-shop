@@ -176,7 +176,7 @@ describe("test", () => {
             cy.log('There is valiation on empty field but not on wrong address');
       });
 
-      it.only('TC_SHIPPING_007 - Shipping to Multiple Addresses', () => {
+      it('TC_SHIPPING_007 - Shipping to Multiple Addresses', () => {
             checkout.searchTextBox('Smartphone');
             searchPage.clickSearchButton();
             checkout.clickOnProductName();
@@ -197,6 +197,24 @@ describe("test", () => {
             checkout.verifyShippingOptionsVisible();
             checkout.acceptTermsAndCondition();
             checkout.proceedToCheckOut();
+      });
+
+      it('TC_SHIPPING_008 - In-Store Pickup Option', () => {
+            checkout.searchTextBox('Smartphone');
+            searchPage.clickSearchButton();
+            checkout.clickOnProductName();
+            checkout.clickOnAddtoCart();
+            checkout.gotoShoppingCart();
+            checkout.assertShoppingCartPage();
+            checkout.selectCountry('Pakistan');
+            checkout.selectState('Other (Non US)');
+            checkout.enterZipCode('74500');
+            checkout.clickEstimateShipping();
+            checkout.verifyShippingOptionsVisible();
+            checkout.acceptTermsAndCondition();
+            checkout.proceedToCheckOut();
+            checkout.clickContinue();
+            shipping.instorecheckbox();
       });
 
 });

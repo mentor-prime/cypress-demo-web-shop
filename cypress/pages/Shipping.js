@@ -13,7 +13,9 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class Shipping {
-
+    static instorecheckbox(){
+        cy.get(ShippingObjects.pickup).check();
+    }
 }
 
 export default Shipping;
