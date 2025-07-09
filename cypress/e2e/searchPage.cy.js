@@ -12,6 +12,7 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 import users from '../fixtures/test_data/users.json';
+import searchitems from '../fixtures/searchitems.json';
 
 describe("Demo Web Shop Search Tests", () => {
 
@@ -40,6 +41,7 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_004 - Users should be able to press Enter to search.', () => {
         searchPage.typeInSearchTextBox("Mouse");
         searchPage.searchUsingEnter();
+        searchPage.searchAndAddRandomItem('Electronics',searchitems);
     });
 
     it('TC_SEARCH_005- Verify search results for valid queries.', () => {
@@ -50,6 +52,8 @@ describe("Demo Web Shop Search Tests", () => {
 
     it('TC_SEARCH_006 - Verify clicking a search result should navigate to the correct product page.', () => {
         searchPage.searched_Product('laptop');
+        searchPage.searchAndAddRandomItem('Electronics',searchitems);
+
     });
 
     it('TC_SEARCH_007 - Verify searching for a non-existent product should return an appropriate message.', () => {
@@ -93,6 +97,7 @@ describe("Demo Web Shop Search Tests", () => {
     it('TC_SEARCH_015 - Verify system should handle repeated queries properly.', () => {
         searchPage.searched_Product('lap');
         searchPage.searched_Product('lap');
+        searchPage.searchAndAddRandomItem('Electronics',searchitems);
     });
 
     it('TC_SEARCH_016 - Verify System should suggest products as the user types.', () => {

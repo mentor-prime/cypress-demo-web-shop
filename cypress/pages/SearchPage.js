@@ -11,6 +11,7 @@ import SearchPageObjects from '../fixtures/page_objects/searchPage.json';
 import ShippingObjects from '../fixtures/page_objects/shipping.json';
 import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
+import searchitems from '../fixtures/searchitems.json';
 
 class SearchPage {
     static verifySearchVisible() {
@@ -59,19 +60,19 @@ class SearchPage {
         cy.log('ENTER IS PRESSED');
     }
 
-    static autoSugguestion_OptionVisible(textObject){
+    static autoSugguestion_OptionVisible(textObject) {
         cy.get(SearchPageObjects.search_textbox).type(textObject);
         cy.get(SearchPageObjects.auto_sugguestion).should('be.visible');
     }
 
-    static advanceSearched_PriceTag(num1,num2){
+    static advanceSearched_PriceTag(num1, num2) {
         cy.get(SearchPageObjects.advanceBox_Checkbox).check();
         cy.get(SearchPageObjects.priceRange_From).type(num1);
         cy.get(SearchPageObjects.priceRange_TO).type(num2);
         cy.get(SearchPageObjects.advance_SearchButton).click();
     }
 
-    static advanceSearched_categorySelection(textObject){
+    static advanceSearched_categorySelection(textObject) {
         cy.get(SearchPageObjects.advanceBox_Checkbox).check();
         cy.get(SearchPageObjects.categorySelection).select(textObject);
         cy.get(SearchPageObjects.advance_SearchButton).click();
@@ -136,6 +137,23 @@ class SearchPage {
     static selectManufacturerDropDown(categoryValue) {
         cy.get(SearchPageObjects.manufacturer).select(categoryValue);
     }
+
+    static getRandomItemFromCategory(categoryName, searchitems) {
+        const category = searchitems[categoryName];
+        if (category.subcategories) {
+            const allSubItems = Object.values(category.subcategories).flat();
+            return allSubItems[Math.floor(Math.random() * allSubItems.length)];
+        }
+        return category.searchitems[Math.floor(Math.random() * category.searchitems.length)];
+    }
+
+    static searchAndAddRandomItem(categoryName, searchitems) {
+        const randomItem = SearchPage.getRandomItemFromCategory(categoryName, searchitems);
+        cy.get('#small-searchterms').clear().type(randomItem);
+        cy.get('form > .button-1').click();
+    }
+
+
 }
 
 export default SearchPage;
