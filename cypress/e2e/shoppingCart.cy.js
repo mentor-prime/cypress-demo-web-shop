@@ -12,6 +12,7 @@ import shipping from '../../cypress/pages/Shipping';
 import shoppingCart from '../../cypress/pages/ShoppingCart';
 import wishlist from '../../cypress/pages/Wishlist';
 import ShoppingCart from '../../cypress/pages/ShoppingCart';
+import CheckoutObjects from '../../cypress/fixtures/page_objects/checkout.json';
 
 describe("Demo Web Shop Shopping Cart Tests", () => {
     beforeEach(() => {
@@ -53,8 +54,21 @@ describe("Demo Web Shop Shopping Cart Tests", () => {
         shoppingCart.increaseQuantity('2');
     });
 
-     it('TC_ShoppingCart_005: Verify the behavior when trying to checkout with an empty cart', () => {
+    it('TC_ShoppingCart_005: Verify the behavior when trying to checkout with an empty cart', () => {
         checkout.gotoShoppingCart();
         checkout.emptyCart();
     });
+
+    it('TC_ShoppingCart_006: verify whether the price of the products changing according to the quantity during shipping', () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        checkout.gotoShoppingCart();
+        cy.get(CheckoutObjects.totalPrice).invoke('text').then(previousTotal => {
+            checkout.updateProductQuantity(12);
+            checkout.verifyTotalPriceChanged(previousTotal);
+        });
+    });
+
 });
