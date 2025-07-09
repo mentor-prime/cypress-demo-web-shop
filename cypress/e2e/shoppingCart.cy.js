@@ -88,4 +88,17 @@ describe("Demo Web Shop Shopping Cart Tests", () => {
         shoppingCart.verifyTermsErrorMessageDisplayed();
     });
 
+    it.only('TC_ShoppingCart_008: Verify user is able to navigate to specific product in cart by clicking on its title',  () => {
+        checkout.searchTextBox('Smartphone');
+        searchPage.clickSearchButton();
+        checkout.clickOnProductName();
+        checkout.clickOnAddtoCart();
+        // Shopping Cart
+        checkout.gotoShoppingCart();
+        checkout.assertShoppingCartPage();
+        checkout.clickOnProductNameFromCart();
+        checkout.assertProductName();
+
+});
+
 });
