@@ -175,4 +175,28 @@ describe("test", () => {
             checkout.fillBillingAddress(checkoutData.invalidShippingAddressData);
             cy.log('There is valiation on empty field but not on wrong address');
       });
+
+      it.only('TC_SHIPPING_007 - Shipping to Multiple Addresses', () => {
+            checkout.searchTextBox('Smartphone');
+            searchPage.clickSearchButton();
+            checkout.clickOnProductName();
+            checkout.clickOnAddtoCart();
+
+            checkout.searchTextBox('14.1-inch Laptop');
+            searchPage.clickSearchButton();
+            checkout.clickOnProduct2();
+            checkout.clickOnAddtoCart2();
+
+            checkout.gotoShoppingCart();
+            checkout.assertShoppingCartPage();
+
+            checkout.selectCountry('Pakistan');
+            checkout.selectState('Other (Non US)');
+            checkout.enterZipCode('74500');
+            checkout.clickEstimateShipping();
+            checkout.verifyShippingOptionsVisible();
+            checkout.acceptTermsAndCondition();
+            checkout.proceedToCheckOut();
+      });
+
 });
