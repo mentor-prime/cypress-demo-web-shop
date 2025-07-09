@@ -13,14 +13,7 @@ import ShoppingCartObjects from '../fixtures/page_objects/shoppingCart.json';
 import WishlistObjects from '../fixtures/page_objects/wishlist.json';
 
 class AddToCart{
-    static getRandomItemFromCategory(categoryName, items) {
-        const category = items[categoryName];
-        if (category.subcategories) {
-            const allSubItems = Object.values(category.subcategories).flat();
-            return allSubItems[Math.floor(Math.random() * allSubItems.length)];
-        }
-        return category.items[Math.floor(Math.random() * category.items.length)];
-    }
+    
 }
 
 export default AddToCart;

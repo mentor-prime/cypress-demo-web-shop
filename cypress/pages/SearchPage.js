@@ -45,6 +45,15 @@ class SearchPage {
     static typeInSearchTextBox(text) {
         cy.get(SearchPageObjects.search_textbox).type(text);
     }
+    
+    static getRandomItemFromCategory(categoryName, items) {
+        const category = items[categoryName];
+        if (category.subcategories) {
+            const allSubItems = Object.values(category.subcategories).flat();
+            return allSubItems[Math.floor(Math.random() * allSubItems.length)];
+        }
+        return category.items[Math.floor(Math.random() * category.items.length)];
+    }
 
     static clickSearchButton() {
         cy.get(SearchPageObjects.search_button).click();
