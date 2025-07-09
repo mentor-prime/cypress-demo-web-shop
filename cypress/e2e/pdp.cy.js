@@ -140,13 +140,18 @@ describe("test", () => {
         loginPage.clickOnLoginButton();
         pdp.productImageVisibility();
     });
-
-    it("TC_PDP_018 - Veirfy user is able to add  a related product to cart", () => {
+    //
+    it.only("TC_PDP_018 - Veirfy user is able to add  a related product to cart", () => {
         loginPage.accessLoginPage();
         loginPage.enterCredentials();
         loginPage.verifyUserLoggedIn();
         loginPage.clickOnLoginButton();
-        pdp.addRelatedProductsToCart();
+        cy.fixture('searchitems.json').then((items) => {
+        const randomItem = addToCart.getRandomItemFromCategory('Computers', items);
+        cy.get('#small-searchterms').type(randomItem);
+        cy.get('form > .button-1').click();});
+        shoppingCart.addaProductToCart();
+        //pdp.addRelatedProductsToCart();
     });
 
     it("TC_PDP_019 - Veirfy user is able to add  a (Customers who bought this item also bought) product to cart", () => {

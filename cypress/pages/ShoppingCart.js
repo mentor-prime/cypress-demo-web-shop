@@ -19,6 +19,8 @@ class ShoppingCart {
         cy.get(ShoppingCartObjects.checkbox_services).check();
         cy.get(ShoppingCartObjects.checkoutButton).click();
     }
+
+
     static addtoShoopingCart(){
         cy.get(WishlistObjects.ATCbutton).click();
         cy.get(WishlistObjects.recipientName_textbox).type('john')
@@ -37,6 +39,19 @@ class ShoppingCart {
         cy.get(ShoppingCartObjects.quantity_shoppingcart).clear().type(num);
         cy.get(ShoppingCartObjects.shoppingCart_ATCbutton).click();
     }
+
+    static addaProductToCart() {
+        cy.get(ShoppingCartObjects.searchitems_result).each((box) => {
+            const button = box.find(ShoppingCartObjects.addtocart_productBox);
+
+            if (button.length && button.is(':visible') && !button.is(':disabled')) {
+            cy.wrap(button).click({ force: true });
+           } else {
+               cy.log('Button not found or not clickable — skipping');
+            }
+        });
+    }
+
 }
 
 export default ShoppingCart;

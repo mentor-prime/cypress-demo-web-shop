@@ -6,5 +6,9 @@
   "removing_item_checkbox" : ".remove-from-cart > input",
   "updateCart_button" : ".update-cart-button",
   "shoppingCart_ATCbutton" : "#add-to-cart-button-2",
-  "quantity_shoppingcart" : "#addtocart_2_EnteredQuantity"
+  "quantity_shoppingcart" : "#addtocart_2_EnteredQuantity",
+  "addtocart_productBox" : ".product-box-add-to-cart-button",
+  "searchitems_result": ".search-results .item-box",
+  "searchitems" : "#small-searchterms",
+  "search_button" : "form > .button-1"
 }
